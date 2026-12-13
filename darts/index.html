@@ -362,7 +362,7 @@ const keep=()=>{if(cur)LS.set('hc-live-'+cur,S)};
 function act(fn){const c=Object.assign({},S);delete c.u;S.u=S.u||[];S.u.push(JSON.stringify(c));if(S.u.length>300)S.u.shift();fn();keep();render()}
 function undo(){if(!S||!S.u||!S.u.length)return;const u=S.u,ck=S.clk;S=JSON.parse(u.pop());S.u=u;if(ck&&S.clk){S.clk=ck;if(ck.o&&!S.over){ck.o=0;ck.run=true;ck.end=Date.now()+ck.left}}keep();shut();render()}
 function dartDone(){S.dart++;if(S.dart>=3)pass()}
-function pass(){S.dart=0;const n=NP(),ord=q=>(q-S.first+n)%n,o=S.p;let q=o;for(let i=0;i<n;i++){q=(q+1)%n;if(!S.out||!S.out[q])break}S.p=q;if(ord(q)<=ord(o))S.round++}
+function pass(){S.dart=0;const n=NP(),ord=q=>(q-S.first+n)%n,o=S.p;let q=o;for(let i=0;i<n;i++){q=(q+1)%n;if(!S.out||!S.out[q]||S.rev)break}S.p=q;if(ord(q)<=ord(o))S.round++}
 const seats=()=>S.pl.map((_,p)=>p);
 function head(big,small,on){const n=NP(),col=p=>`<div class="c${p}${on===p?' on':''}${S.out&&S.out[p]?' out':''}"><div class="pn">${esc(nm(p))}</div><div class="sc">${big[p]}</div>${small?`<div class="sub2">${small[p]}</div>`:''}</div>`;
  return `<div class="hd n${n}">${n===2?col(0)+'<div class="vs">vs</div>'+col(1):seats().map(col).join('')}</div>`}
@@ -582,23 +582,24 @@ clock:{name:'Around the World',cls:'t-y',blurb:'Hit 1 through 20 in order. First
  txt:g=>g.x&&g.x.darts?`around in ${g.x.darts} darts`:''},
 
 killer:{name:'Killer',cls:'t-k',blurb:'Hit your number three times to arm up, then take their lives.',
- rules:['Each player gets a number.','Hit your own number three times to become a Killer. A single is one hit, a double two, a triple three.','Once you’re a Killer, any hit anywhere on an opponent’s number (single, double or triple) takes one of their lives. With three or four players, tap whose number you hit.','Once you’re a Killer, your own number is safe: you can’t hit yourself.','Lose all your lives and you’re out. Last player standing wins.'],
- opts:[{k:'lives',l:'Lives each',c:[[3,'3'],[5,'5']]}],
+ rules:['Each player gets a number.','Hit your own number three times to become a Killer. A single is one hit, a double two, a triple three.','Once you’re a Killer, any hit anywhere on an opponent’s number (single, double or triple) takes one of their lives. With three or four players, tap whose number you hit.','Once you’re a Killer, your own number is safe: you can’t hit yourself.','Lose all your lives and you’re out. Last player standing wins.','With “Bull to get back in” on, killed players keep taking their turns. Hit either bull (25 or 50) and you’re back in with one life. The game still ends as soon as only one player is alive.'],
+ opts:[{k:'lives',l:'Lives each',c:[[3,'3'],[5,'5']]},{k:'back',l:'Bull to get back in',c:[[1,'On'],[0,'Off']]}],
  nums:n=>{const a=[];while(a.length<n){const x=1+Math.floor(Math.random()*20);if(!a.includes(x))a.push(x)}return a},
  after:kdrop,
- init:(o,n)=>({num:T.killer.nums(n),lv:Array(n).fill(+o.lives),k:Array(n).fill(0),kh:Array(n).fill(0),out:Array(n).fill(0),L:+o.lives}),
+ init:(o,n)=>({num:T.killer.nums(n),lv:Array(n).fill(+o.lives),k:Array(n).fill(0),kh:Array(n).fill(0),out:Array(n).fill(0),L:+o.lives,rev:+o.back}),
  view(){const p=S.p,lv=q=>`<div class="lv">${Array.from({length:S.L},(_,i)=>`<i class="${i<S.lv[q]?'f':''}"></i>`).join('')}</div>${S.out[q]?'<span class="kb">KILLED</span>':S.k[q]?'<span class="kb">KILLER</span>':`<span class="kb">${(S.kh||[])[q]||0}/3</span>`}`;
   const fresh=!S.u||!S.u.length,opp=others(p).filter(q=>!S.out[q]);
-  return killerT(lv)+turn()+`${S.k[p]?`<div class="pad" style="--n:${opp.length+1}">${btn('kd',-1,'Miss')}${opp.map(q=>btn('kd',q,`${S.num[q]}<small>hit ${esc(nm(q))}</small>`,'kq c'+q)).join('')}</div>`:`<div class="pad" style="--n:4">${btn('kd',-1,'Miss')}${[1,2,3].map(m=>btn('kh',m,`${['','','D','T'][m]}${S.num[p]}<small>+${m} ${m>1?'hits':'hit'}</small>`,'k'+m)).join('')}</div>`}${fresh?`<p class="pickh">Tap a player to choose their number</p><div class="pad" style="--n:2">${seats().map(q=>btn('pick',q,`${S.num[q]}<small>${esc(nm(q))}</small>`,'kq c'+q)).join('')}</div><div class="bar">${btn('reroll',0,'Random numbers')}</div>`:''}`},
+  return killerT(lv)+turn()+`${S.out[p]?`<div class="pad" style="--n:2">${btn('kd',-1,'Miss')}${btn('kb',0,'Bull<small>25 or 50 · back in</small>','k1')}</div>`:S.k[p]?`<div class="pad" style="--n:${opp.length+1}">${btn('kd',-1,'Miss')}${opp.map(q=>btn('kd',q,`${S.num[q]}<small>hit ${esc(nm(q))}</small>`,'kq c'+q)).join('')}</div>`:`<div class="pad" style="--n:4">${btn('kd',-1,'Miss')}${[1,2,3].map(m=>btn('kh',m,`${['','','D','T'][m]}${S.num[p]}<small>+${m} ${m>1?'hits':'hit'}</small>`,'k'+m)).join('')}</div>`}${fresh?`<p class="pickh">Tap a player to choose their number</p><div class="pad" style="--n:2">${seats().map(q=>btn('pick',q,`${S.num[q]}<small>${esc(nm(q))}</small>`,'kq c'+q)).join('')}</div><div class="bar">${btn('reroll',0,'Random numbers')}</div>`:''}`},
  act(a,v){const p=S.p;
   if(a==='reroll'){S.num=T.killer.nums(NP());keep();render();return}
   if(a==='pick'){const q=+v,h={x:shut};for(let x=1;x<=20;x++)h['n'+x]=()=>{S.num[q]=x;keep();shut();render()};
    modal(`<div class="big c${q}">${esc(nm(q))}</div><p>Pick a number</p><div class="ng">${Array.from({length:20},(_,i)=>i+1).map(x=>{const t=S.num.some((n,k)=>k!==q&&n===x);return `<button data-m="n${x}" class="${S.num[q]===x?'me':''}"${t?' disabled':''}>${x}</button>`}).join('')}</div><div class="bar"><button data-m="x">Cancel</button></div>`,h);return}
   if(a==='kh'){v=+v;act(()=>{S.kh=S.kh||Array(NP()).fill(0);S.kh[p]=Math.min(3,S.kh[p]+v);if(S.kh[p]>=3)S.k[p]=1;dartDone()});return}
+  if(a==='kb'){if(!S.out[p])return;act(()=>{S.out[p]=0;S.lv[p]=1;dartDone()});return}
   if(a!=='kd')return;v=+v;
   act(()=>{if(v===-2){if(S.k[p])S.lv[p]=Math.max(0,S.lv[p]-1);else S.k[p]=1}else if(v>=0&&S.k[p])S.lv[v]=Math.max(0,S.lv[v]-1);
    seats().forEach(q=>{if(S.lv[q]<=0)S.out[q]=1});const alive=seats().filter(q=>!S.out[q]);
-   if(alive.length===1)S.over={w:alive[0]};else if(S.out[p])pass();else dartDone()});
+   if(alive.length===1)S.over={w:alive[0]};else if(S.out[p]&&!S.rev)pass();else dartDone()});
   if(S.over)winner(S.over.w,S.over.w===p?'Last one standing':nm(p)+' knocked themselves out')},
  final:()=>({s:S.lv.slice()}),
  txt:g=>`${g.s[g.w]} ${g.s[g.w]===1?'life':'lives'} left`},
