@@ -824,7 +824,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.x[data-k]');if(
 document.addEventListener('keydown',e=>{if(cur!=='x01'||!S||S.over||ov.classList.contains('on')||/INPUT/.test(document.activeElement.tagName))return;
  if(/^[0-9]$/.test(e.key))T.x01.act('k',e.key);else if(e.key==='Backspace')T.x01.act('bk');else if(e.key==='Enter'){e.preventDefault();T.x01.act('ok')}});
 $('#net').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
- if(!fdb)return toast('Online play works on heat-check-darts.netlify.app');
+ if(!fdb)return toast('Online play works at heat-check-games.github.io/Heat-Check-Games/darts');
  if(n==='host')hostRoom();else if(n==='join')joinRoom($('#jc').value);else if(n==='leave')leaveRoom()});
 $('#net').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jc')joinRoom(e.target.value)});
 
