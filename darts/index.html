@@ -478,8 +478,8 @@ const SLBOARD=(()=>{let g='';
   if(b>a){const W=15;let rails=`<line x1="${x1+nx*W}" y1="${y1+ny*W}" x2="${x2+nx*W}" y2="${y2+ny*W}"/><line x1="${x1-nx*W}" y1="${y1-ny*W}" x2="${x2-nx*W}" y2="${y2-ny*W}"/>`;
    for(let d=22;d<L-10;d+=32){const px=x1+dx*d/L,py=y1+dy*d/L;rails+=`<line x1="${px+nx*W}" y1="${py+ny*W}" x2="${px-nx*W}" y2="${py-ny*W}"/>`}
    g+=`<g class="lad">${rails}</g>`}
-  else{const col=SNAKEC[si++%SNAKEC.length],amp=Math.min(46,L/5)*(si%2?1:-1);let d='';
-   for(let k=0;k<=40;k++){const t=k/40,o=Math.sin(t*Math.PI)*amp;d+=(k?'L':'M')+(x1+dx*t+nx*o).toFixed(1)+' '+(y1+dy*t+ny*o).toFixed(1)}
+  else{const col=SNAKEC[si++%SNAKEC.length],amp=Math.min(40,L/6)*(si%2?1:-1);let d='';
+   for(let k=0;k<=40;k++){const t=k/40,o=Math.sin(t*Math.PI*2)*amp;d+=(k?'L':'M')+(x1+dx*t+nx*o).toFixed(1)+' '+(y1+dy*t+ny*o).toFixed(1)}
    g+=`<g class="snk"><path d="${d}" stroke="#1b1a17" stroke-width="40"/><path d="${d}" stroke="${col}" stroke-width="31"/><path d="${d}" stroke="#ffffff" stroke-width="9" opacity=".35"/><circle cx="${x1}" cy="${y1}" r="21" fill="${col}" stroke="#1b1a17" stroke-width="5"/><circle cx="${x1}" cy="${y1}" r="9" fill="#1b1a17" opacity=".35"/><ellipse cx="${x2}" cy="${y2}" rx="24" ry="16" fill="${col}" stroke="#1b1a17" stroke-width="5" transform="rotate(${(Math.atan2(dy,dx)*180/Math.PI+90).toFixed(1)} ${x2} ${y2})"/></g>`}});
  return g})();
 let shownSL=null,playedAnim=0;
