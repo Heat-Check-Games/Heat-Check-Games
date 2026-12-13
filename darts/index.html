@@ -270,6 +270,19 @@ h3{font-size:14px;margin:24px 0 8px;font-weight:700}
 .gbar{margin:4px 0 8px}.gbar h2{font-size:24px}#back{min-height:38px}
 .turn{margin:0 0 8px}.bar{margin-top:12px}.hd{margin:4px 0 8px}
 .vk{gap:6px;margin:0 0 6px}.vk>div{padding:4px 6px}.ml{margin:3px 0 1px}
+.vsafe{position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 8px;padding:12px 12px 12px 20px;border:3px solid var(--ink);border-radius:20px;box-shadow:-4px 4px 0 var(--ink);
+ background:radial-gradient(circle at 12px 12px,#8a7e66 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 12px) 12px,#8a7e66 0 3px,transparent 4px),radial-gradient(circle at 12px calc(100% - 12px),#8a7e66 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#8a7e66 0 3px,transparent 4px),linear-gradient(160deg,#3a3630,#24221e)}
+.vsafe::before,.vsafe::after{content:"";position:absolute;left:-9px;width:12px;height:34px;border-radius:4px;background:var(--ink)}
+.vsafe::before{top:22%}.vsafe::after{bottom:22%}
+.vsafe .vault{width:100%;margin:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.vsafe .lcd{margin:0;padding:8px 6px;background:#1b1a17;border:2.5px solid #6b6253;box-shadow:inset 0 0 0 2px #000,0 0 16px rgba(242,168,29,.12)}
+.vsafe .lcd span{font-size:11px;letter-spacing:.04em}
+.vsafe .dig{gap:4px;margin:6px 0}.vsafe .dig i{font-size:clamp(15px,4.4vw,22px);padding:8px 0;border-radius:8px}
+.vsafe .vt{display:block;margin:8px 0 0;font-size:30px;min-width:0;padding:5px 8px;background:#1b1a17;border:2.5px solid #6b6253;border-radius:12px;box-shadow:inset 0 0 0 2px #000;text-shadow:0 0 10px rgba(242,168,29,.45)}
+.vctl{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 8px}
+.vctl .note{margin:0;font-size:12px}.vctl .ghost{min-height:34px;font-size:14px}
+.vctl .last{margin:4px 0 2px;font-size:13px;text-align:center}
+.vctl .hits{margin:0;min-height:26px;flex-wrap:wrap}.vctl .hits i{font-size:12px;line-height:22px;padding:0 6px}
 .vrow{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);gap:10px;align-items:center;margin:0 0 8px}
 .vrow .vault{width:100%;margin:0}
 .vrow .vtop{margin:-22px 0 0;gap:6px}
@@ -512,7 +525,7 @@ const vbest=()=>{const sc=q=>S.ci[q]*4+S.pos[q];return seats().reduce((b,q)=>sc(
 const vcodes=d=>Array.from({length:5},()=>{const ns=[];while(ns.length<4){const x=1+Math.floor(Math.random()*20);if(!ns.includes(x))ns.push(x)}const c=ns.map(n=>({n,m:1})),sl=[0,1,2,3].sort(()=>Math.random()-.5);if(d==='normal'||d==='hard')c[sl[0]].m=2;if(d==='hard')c[sl[1]].m=3;return c});
 const dlab=d=>(d.m===2?'D':d.m===3?'T':'')+d.n;
 const VB=(()=>{const P=(r,a)=>{a=a*Math.PI/180;return[(150+r*Math.sin(a)).toFixed(1),(150-r*Math.cos(a)).toFixed(1)]};
- let g='<rect x="8" y="8" width="284" height="284" rx="20" class="vframe"/><rect x="14" y="78" width="16" height="44" rx="4" class="vbolt"/><rect x="14" y="178" width="16" height="44" rx="4" class="vbolt"/><circle cx="150" cy="150" r="126" class="vdoor"/><circle cx="150" cy="150" r="110" class="vring"/>';
+ let g='<circle cx="150" cy="150" r="126" class="vdoor"/><circle cx="150" cy="150" r="110" class="vring"/>';
  for(let i=0;i<16;i++){const[x,y]=P(118,i*22.5);g+=`<circle cx="${x}" cy="${y}" r="4" class="vbolt"/>`}
  g+='<circle cx="150" cy="150" r="46" class="vring"/>';
  for(let i=0;i<24;i++){const[x1,y1]=P(48,i*15),[x2,y2]=P(i%2?53:58,i*15);g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="vtick"/>`}
@@ -520,7 +533,7 @@ const VB=(()=>{const P=(r,a)=>{a=a*Math.PI/180;return[(150+r*Math.sin(a)).toFixe
 function vaultSvg(k){const ci=S.ci[k],code=S.codes[Math.min(ci,4)],rot=ci*360+(ci<5?S.pos[k]*90:0),from=lastVR===null?rot:lastVR;
  const lights=[-48,-24,0,24,48].map((a,i)=>{const r=a*Math.PI/180;return `<circle cx="${(150+94*Math.sin(r)).toFixed(1)}" cy="${(150-94*Math.cos(r)).toFixed(1)}" r="8" class="vl${i<ci?' ok':i===ci&&!S.over?' now':''}"/>`}).join('');
  const spokes=[0,120,240].map(a=>{const r=a*Math.PI/180,x=(150+68*Math.sin(r)).toFixed(1),y=(150-68*Math.cos(r)).toFixed(1);return `<line x1="150" y1="150" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r="11" class="knob"/>`}).join('');
- return `<svg class="vault" viewBox="0 0 300 300" role="img" aria-label="Vault door, ${Math.min(ci,5)} of 5 codes cracked">${VB}${lights}<g class="vh" data-r="${rot}" style="transform:rotate(${from}deg)">${spokes}<circle cx="150" cy="150" r="20" class="hub"/><circle cx="150" cy="150" r="6" fill="#f2a81d"/></g></svg>`}
+ return `<svg class="vault" viewBox="20 20 260 260" role="img" aria-label="Vault door, ${Math.min(ci,5)} of 5 codes cracked">${VB}${lights}<g class="vh" data-r="${rot}" style="transform:rotate(${from}deg)">${spokes}<circle cx="150" cy="150" r="20" class="hub"/><circle cx="150" cy="150" r="6" fill="#f2a81d"/></g></svg>`}
 function moveV(){const g=document.querySelector('.vh');if(!g)return;const r=+g.dataset.r;lastVR=r;requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transform=`rotate(${r}deg)`}))}
 function vaultCaught(){if(!S||S.over)return;clkStop(1);
  if(S.mode==='battle'){const w=vbest();S.over={w};keep();winner(w,`Time’s up. ${nm(w)} cracked ${S.ci[w]} of 5`)}
@@ -703,7 +716,7 @@ vault:{name:'Vault Cracker',cls:'t-k wide',blurb:'Five codes. Five minutes. Hit 
   const ml=c=>`<div class="ml">${[0,1,2,3,4].map(i=>`<i class="${i<c?'ok':''}"></i>`).join('')}</div>`;
   const panels=B?`<div class="vk" style="--n:${NP()}">${seats().map(q=>`<div class="c${q}${q===S.p&&!S.over?' on':''}${isHot(q)?' hot':''}"><div class="pn">${esc(nm(q))}</div>${ml(S.ci[q])}<small>${S.ci[q]}/5${S.ci[q]<5&&S.pos[q]?` (${S.pos[q]}/4)`:''} · ${S.dn[q]} darts</small></div>`).join('')}</div>`
    :`<div class="vk" style="--n:1"><div><div class="pn">Team vault</div>${ml(S.ci[0])}<small>${seats().map(q=>`<span class="c${q}">${esc(nm(q))} ${S.cr[q]}</span>`).join(' · ')}</small></div></div>`;
-  return panels+turn()+`<div class="vrow"><div class="vleft">`+vaultSvg(k)+`<div class="vtop"><div class="vt${S.clk.run?(l<30000?' low':''):' idle'}" id="vt">${mmss(l)}</div>${S.clk.used?btn('vpause',0,S.clk.run?'Pause':'Resume','ghost'):'<span class="note">Clock starts on the first dart</span>'}</div></div><div class="vright"><div class="lcd"><span>${done?'VAULT OPEN':(B?esc(nm(S.p)).toUpperCase()+' · ':'')+'CODE '+(ci+1)+' OF 5'}</span><div class="dig">${code.map((d,i)=>`<i class="${done||i<pos?'ok':i===pos?'now':''}">${dlab(d)}</i>`).join('')}</div><span>${done?'ALL CODES CRACKED':'NEXT: '+dlab(code[pos])}</span></div><p class="last">${esc(S.last)}</p><div class="hits">${S.th.map(x=>`<i>${x}</i>`).join('')}</div></div></div>`
+  return panels+turn()+`<div class="vsafe"><div class="vleft">`+vaultSvg(k)+`</div><div class="vright"><div class="lcd"><span>${done?'VAULT OPEN':(B?esc(nm(S.p)).toUpperCase()+' · ':'')+'CODE '+(ci+1)+' OF 5'}</span><div class="dig">${code.map((d,i)=>`<i class="${done||i<pos?'ok':i===pos?'now':''}">${dlab(d)}</i>`).join('')}</div><span>${done?'ALL CODES CRACKED':'NEXT: '+dlab(code[pos])}</span></div><div class="vt${S.clk.run?(l<30000?' low':''):' idle'}" id="vt">${mmss(l)}</div></div></div><div class="vctl">${S.clk.used?btn('vpause',0,S.clk.run?'Pause':'Resume','ghost'):'<span class="note">Clock starts on the first dart</span>'}<p class="last">${esc(S.last)}</p><div class="hits">${S.th.map(x=>`<i>${x}</i>`).join('')}</div></div>`
    +`<div class="mx${mx}"><div class="seg mx">${[[1,'Single'],[2,'Double'],[3,'Triple']].map(([v,lb])=>`<button data-a="mx" data-v="${v}" aria-pressed="${mx===v}">${lb}</button>`).join('')}</div><div class="pad dm" style="--n:5">${Array.from({length:20},(_,i)=>btn('vd',i+1,pre+(i+1),'k1')).join('')}${btn('vd',0,'Miss').replace('<button','<button style="grid-column:1/-1"')}</div></div>`},
  act(a,v){const p=S.p,B=S.mode==='battle',k=B?p:0;
   if(a==='mx'){S.mx=+v;keep();render();return}
