@@ -386,7 +386,7 @@ function pass(){S.dart=0;const n=NP(),ord=q=>(q-S.first+n)%n,o=S.p;let q=o;for(l
 const seats=()=>S.pl.map((_,p)=>p);
 function head(big,small,on){const n=NP(),col=p=>`<div class="c${p}${on===p?' on':''}${S.out&&S.out[p]?' out':''}"><div class="pn">${esc(nm(p))}</div><div class="sc">${big[p]}</div>${small?`<div class="sub2">${small[p]}</div>`:''}</div>`;
  return `<div class="hd n${n}">${n===2?col(0)+'<div class="vs">vs</div>'+col(1):seats().map(col).join('')}</div>`}
-const turn=(extra='')=>`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span><span class="dots" aria-label="${3-S.dart} darts left">${[0,1,2].map(i=>`<i class="${i<S.dart?'u':''}"></i>`).join('')}</span>${extra?`<small>${extra.replace(/^\s*·\s*/,'')}</small>`:''}</p>`;
+const turn=(extra='')=>`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span>${extra?`<small>${extra.replace(/^\s*·\s*/,'')}</small>`:''}</p>`;
 const btn=(a,v,label,cls='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${cls}"${dis?' disabled':''}>${label}</button>`;
 const others=(p)=>seats().filter(q=>q!==p);
 
