@@ -857,7 +857,8 @@ $('#area').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
  if(a==='start')return start(optsFor(cur));
  if(!S||S.over)return;T[cur].act(a,v)});
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
-$('#back').onclick=()=>{location.hash='home'};
+$('#back').onclick=()=>{if(!S){location.hash='home';return}
+ modal('<div class="big">Clear the board?</div><p>Clearing ends this game without saving. Keep it to pick up where you left off.</p><div class="bar"><button class="go" data-m="y">Clear it</button><button data-m="n">Keep it</button></div>',{y:()=>{S=null;LS.del('hc-live-'+cur);shut();location.hash='home'},n:()=>{shut();location.hash='home'}})};
 $('#cnt').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;NC=+b.dataset.c;LS.set('hc-count',NC);render()});
 $('#names').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;N[+i]=e.target.value;LS.set('hc-names',N);tiles()});
 $('#names').addEventListener('change',()=>rec($('#recall')));
