@@ -364,6 +364,12 @@ p.turn .dots i.u{background:transparent;border-color:rgba(27,26,23,.45)}
 
 /* no double-tap zoom when tapping quickly (pinch zoom still works) */
 html,body,button,a,input{touch-action:manipulation}
+
+.net.nb{background:none;border:0;box-shadow:none;padding:0}
+.net.nb button{width:100%}
+.dlg .or{margin:14px 0 6px;text-align:center;font-weight:700;color:var(--mute)}
+.dlg .nrow input{flex:1.4}
+.dlg .nrow+.bar{margin-top:14px}
 </style>
 <main>
 <div class="top"><i class="hz" aria-hidden="true"></i><svg class="stripes s1" viewBox="0 0 120 210" aria-hidden="true"><path d="M24 0 V140 Q24 200 80 200 H120" stroke="#2a8ca3"></path><path d="M44 0 V140 Q44 180 80 180 H120" stroke="#e0461f"></path><path d="M64 0 V140 Q64 160 80 160 H120" stroke="#f2a81d"></path></svg><div class="lw"><svg class="fl" viewBox="0 0 200 260" aria-hidden="true"><path class="o" d="M100 255C45 255 16 215 20 168C23 133 45 113 42 82C61 98 65 120 62 140C74 108 70 66 94 16C99 58 124 74 132 112C137 94 146 82 151 58C172 94 184 130 181 170C178 222 150 255 100 255Z"></path><path class="o" d="M28 124C24 100 36 82 54 64C46 88 40 104 28 124Z"></path><path class="o" d="M166 92C170 76 180 66 194 58C188 78 178 88 166 92Z"></path><path class="o" d="M116 12C130 22 136 34 134 50C128 38 122 26 116 12Z"></path><path class="i" d="M100 252C64 252 46 222 50 188C53 162 70 148 72 124C85 140 87 158 84 174C95 150 99 124 112 96C119 128 139 148 144 176C148 218 132 252 100 252Z"></path><path class="c" d="M100 250C79 250 71 231 74 212C77 195 90 185 94 168C103 187 121 199 123 220C124 239 115 250 100 250Z"></path><circle cx="82" cy="10" r="4"></circle><circle cx="92" cy="4" r="2"></circle><circle cx="158" cy="44" r="3.5"></circle><circle cx="14" cy="150" r="3.5"></circle><circle cx="188" cy="140" r="3"></circle><circle class="r" cx="104" cy="120" r="3"></circle><circle class="r" cx="62" cy="200" r="2.5"></circle><circle class="r" cx="150" cy="210" r="3"></circle></svg><h1 class="logo" aria-label="Heat Check Darts"><span class="hc"><span>HEAT</span><span>CHECK</span></span><span class="dt">DARTS</span></h1></div></div>
@@ -858,8 +864,8 @@ function push(){if(!roomRef||!cur)return;let c=null;if(S){c=Object.assign({},S);
  roomRef.set({t:cur,s,at:firebase.database.ServerValue.TIMESTAMP}).catch(fbErr)}
 function netView(){const e=$('#net');if(!e)return;if(cur&&!room){e.hidden=true;e.innerHTML='';return}e.hidden=false;
  if(room){e.className='net on';e.innerHTML=`<span>Online game<b>${esc(room)}</b></span><button class="ghost" data-n="leave">Leave</button>`;return}
- if(e.querySelector('#jc'))return;
- e.className='net';e.innerHTML=`<p>Play online: one phone hosts, friends open this site and type the code.</p><div class="nrow"><button data-n="host">Host</button><input id="jc" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Game code"><button class="ghost" data-n="join">Join</button></div>`}
+ e.className='net nb';e.innerHTML=`<button class="go" data-n="open">Play online</button>`}
+function onlineMenu(){modal(`<div class="big">Play online</div><p>One phone hosts. Friends open this site, tap Play online and type the code.</p><div class="bar"><button class="go" data-m="host">Host a game</button></div><p class="or">or join one</p><div class="nrow"><input id="jc" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Game code"><button data-m="join">Join</button></div><div class="bar"><button class="ghost" data-m="x">Cancel</button></div>`,{host:()=>{shut();hostRoom()},join:()=>{const c=$('#jc').value;shut();joinRoom(c)},x:shut})}
 
 /* ---------- events ---------- */
 $('#area').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
@@ -878,8 +884,8 @@ document.addEventListener('keydown',e=>{if(cur!=='x01'||!S||S.over||ov.classList
  if(/^[0-9]$/.test(e.key))T.x01.act('k',e.key);else if(e.key==='Backspace')T.x01.act('bk');else if(e.key==='Enter'){e.preventDefault();T.x01.act('ok')}});
 $('#net').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
  if(!fdb)return toast('Online play works at heat-check-games.github.io/Heat-Check-Games/darts');
- if(n==='host')hostRoom();else if(n==='join')joinRoom($('#jc').value);else if(n==='leave')leaveRoom()});
-$('#net').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jc')joinRoom(e.target.value)});
+ if(n==='open')onlineMenu();else if(n==='leave')leaveRoom()});
+dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jc'){const c=e.target.value;shut();joinRoom(c)}});
 
 /* ---------- app icon: the logo, drawn in the real font once it loads ---------- */
 function logoIcon(S,F){const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),k=S/512;x.scale(k,k);
