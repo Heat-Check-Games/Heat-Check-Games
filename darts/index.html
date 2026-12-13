@@ -386,7 +386,7 @@ function pass(){S.dart=0;const n=NP(),ord=q=>(q-S.first+n)%n,o=S.p;let q=o;for(l
 const seats=()=>S.pl.map((_,p)=>p);
 function head(big,small,on){const n=NP(),col=p=>`<div class="c${p}${on===p?' on':''}${S.out&&S.out[p]?' out':''}"><div class="pn">${esc(nm(p))}</div><div class="sc">${big[p]}</div>${small?`<div class="sub2">${small[p]}</div>`:''}</div>`;
  return `<div class="hd n${n}">${n===2?col(0)+'<div class="vs">vs</div>'+col(1):seats().map(col).join('')}</div>`}
-const turn=(extra='')=>`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span>&nbsp;to throw<span class="dots" aria-label="${3-S.dart} darts left">${[0,1,2].map(i=>`<i class="${i<S.dart?'u':''}"></i>`).join('')}</span>${extra?`<small>${extra.replace(/^\s*·\s*/,'')}</small>`:''}</p>`;
+const turn=(extra='')=>`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span><span class="dots" aria-label="${3-S.dart} darts left">${[0,1,2].map(i=>`<i class="${i<S.dart?'u':''}"></i>`).join('')}</span>${extra?`<small>${extra.replace(/^\s*·\s*/,'')}</small>`:''}</p>`;
 const btn=(a,v,label,cls='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${cls}"${dis?' disabled':''}>${label}</button>`;
 const others=(p)=>seats().filter(q=>q!==p);
 
@@ -555,7 +555,7 @@ cricket:{name:'Cricket',cls:'t-a',blurb:'Close 15 to 20 and the bull. Score on w
  view(){const n=NP(),cell=(p,i)=>{const a=S.m[p][i],hot=a<3&&others(p).some(q=>S.m[q][i]>=3);
    return `<button class="cell c${p}${a>=3?' full':''}${hot?' hot':''}" data-a="hit" data-v="${p},${i}" aria-label="${esc(nm(p))} ${CT[i]}, ${a} marks">${mk(a)}</button>`};
   const num=i=>`<div class="num${S.m.every(r=>r[i]>=3)?' dead':''}">${CT[i]==='Bull'?'B':CT[i]}</div>`;
-  return head(S.s,null,S.p)+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span>&nbsp;to throw</p><div class="bd n${n}" data-on="${S.p}">${CT.map((t,i)=>n===2?cell(0,i)+num(i)+cell(1,i):num(i)+seats().map(p=>cell(p,i)).join('')).join('')}</div><div class="bar">${btn('nx',0,'Turn done · next player','go')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three. Tap “Turn done” after each turn to pass to the next player.</p>`},
+  return head(S.s,null,S.p)+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span></p><div class="bd n${n}" data-on="${S.p}">${CT.map((t,i)=>n===2?cell(0,i)+num(i)+cell(1,i):num(i)+seats().map(p=>cell(p,i)).join('')).join('')}</div><div class="bar">${btn('nx',0,'Turn done · next player','go')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three. Tap “Turn done” after each turn to pass to the next player.</p>`},
  act(a,v){if(a==='nx'){act(()=>pass());return}
   if(a!=='hit')return;const[p,i]=v.split(',').map(Number);
   if(S.m.every(r=>r[i]>=3))return;
@@ -571,7 +571,7 @@ x01:{name:'501 / 301',cls:'t-b',blurb:'Count down to zero. Finish on a double.',
  init:(o,n)=>({start:+o.start,dout:+o.dout,din:+o.din,rem:Array(n).fill(+o.start),inn:Array(n).fill(!+o.din),h:Array.from({length:n},()=>[]),last:''}),
  view(){const av=p=>{const h=S.h[p];return h.length?'Avg '+(h.reduce((a,b)=>a+b,0)/h.length).toFixed(1):'Avg –'};
   const r=S.rem[S.p],c=S.dout?checkout(r):(r<=60?[one(r)||'']:null);
-  return dmV(seats().map(av))+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span>&nbsp;to throw<small>round ${S.round}</small></p><p class="last">${esc(S.last)}</p><p class="co">${c&&c[0]?'Finish: '+c.map(x=>`<b>${x}</b>`).join(' '):r<=170&&S.dout?'No finish from here':''}</p><div class="entry" id="ent">${E||'0'}</div><div class="pad key">${[1,2,3,4,5,6,7,8,9].map(n=>btn('k',n,n)).join('')}${btn('bk',0,'⌫')}${btn('k',0,'0')}${btn('ok',0,'Enter','k2')}</div>`},
+  return dmV(seats().map(av))+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span><small>round ${S.round}</small></p><p class="last">${esc(S.last)}</p><p class="co">${c&&c[0]?'Finish: '+c.map(x=>`<b>${x}</b>`).join(' '):r<=170&&S.dout?'No finish from here':''}</p><div class="entry" id="ent">${E||'0'}</div><div class="pad key">${[1,2,3,4,5,6,7,8,9].map(n=>btn('k',n,n)).join('')}${btn('bk',0,'⌫')}${btn('k',0,'0')}${btn('ok',0,'Enter','k2')}</div>`},
  act(a,v){if(a==='k'){if(E.length<3)E=(E==='0'?'':E)+v;upEnt();return}
   if(a==='bk'){E=E.slice(0,-1);upEnt();return}
   if(a!=='ok')return;const sc=+E||0;
