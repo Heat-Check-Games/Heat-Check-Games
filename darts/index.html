@@ -558,7 +558,7 @@ cricket:{name:'Cricket',cls:'t-a',blurb:'Close 15 to 20 and the bull. Score on w
  view(){const n=NP(),cell=(p,i)=>{const a=S.m[p][i],hot=a<3&&others(p).some(q=>S.m[q][i]>=3);
    return `<button class="cell c${p}${a>=3?' full':''}${hot?' hot':''}" data-a="hit" data-v="${p},${i}" aria-label="${esc(nm(p))} ${CT[i]}, ${a} marks">${mk(a)}</button>`};
   const num=i=>`<div class="num${S.m.every(r=>r[i]>=3)?' dead':''}">${CT[i]==='Bull'?'B':CT[i]}</div>`;
-  return head(S.s,null,S.p)+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span></p><div class="bd n${n}" data-on="${S.p}">${CT.map((t,i)=>n===2?cell(0,i)+num(i)+cell(1,i):num(i)+seats().map(p=>cell(p,i)).join('')).join('')}</div><div class="bar">${btn('nx',0,'Turn done · next player','go')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three. Tap “Turn done” after each turn to pass to the next player.</p>`},
+  return head(S.s,null,S.p)+`<p class="turn t${S.p}"><span class="tn">${esc(nm(S.p))}</span></p><div class="bd n${n}" data-on="${S.p}">${CT.map((t,i)=>n===2?cell(0,i)+num(i)+cell(1,i):num(i)+seats().map(p=>cell(p,i)).join('')).join('')}</div><div class="bar">${btn('nx',0,'Next player','go')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three. Tap “Next player” after each turn to pass to the next player.</p>`},
  act(a,v){if(a==='nx'){act(()=>pass());return}
   if(a!=='hit')return;const[p,i]=v.split(',').map(Number);
   if(S.m.every(r=>r[i]>=3))return;
