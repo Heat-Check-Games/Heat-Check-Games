@@ -329,16 +329,18 @@ p.turn .dots{margin:0 0 0 10px}
 p.turn .dots i{border-color:var(--ink);background:#fff}
 p.turn .dots i.u{background:transparent;border-color:rgba(27,26,23,.45)}
 .hd>div{transition:opacity .25s}
-.hd:has(.on)>div:not(.on):not(.vs){opacity:.45}
-.hd:has(.on)>div.out{opacity:.3}
 .hd .on .pn::after{width:60px;height:9px}
 .vp{transition:background .3s,opacity .25s,transform .25s}
-.vg:has(.vp.on) .vp:not(.on){opacity:.55}
 .vp.on{transform:translateY(-4px)}
 .vp.on.c0{box-shadow:0 0 0 4px var(--f0),-3px 3px 0 4px var(--ink)}.vp.on.c1{box-shadow:0 0 0 4px var(--f1),-3px 3px 0 4px var(--ink)}.vp.on.c2{box-shadow:0 0 0 4px var(--f2),-3px 3px 0 4px var(--ink)}.vp.on.c3{box-shadow:0 0 0 4px var(--f3),-3px 3px 0 4px var(--ink)}
 
-.bd[data-on="0"] .cell:not(.c0),.bd[data-on="1"] .cell:not(.c1),.bd[data-on="2"] .cell:not(.c2),.bd[data-on="3"] .cell:not(.c3){opacity:.5}
-.bd .cell{transition:opacity .25s}
+
+/* pulsing heat glow behind the thrower's score */
+@keyframes heat{0%,100%{opacity:.5;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes heatbg{0%,100%{background:#f6dc9a}50%{background:#f7b25c}}
+.hd .on .sc,.vp.on .sc{position:relative;z-index:0}
+.hd .on .sc::before,.vp.on .sc::before{content:"";position:absolute;left:50%;top:50%;width:130px;height:84px;margin:-42px 0 0 -65px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#ffe07a,#f2a81d 40%,rgba(224,70,31,.6) 68%,rgba(224,70,31,0));animation:heat 1.4s ease-in-out infinite;pointer-events:none}
+.vp.on,.vk>div.on{animation:heatbg 1.4s ease-in-out infinite}
 </style>
 <main>
 <div class="top"><i class="hz" aria-hidden="true"></i><svg class="stripes s1" viewBox="0 0 120 210" aria-hidden="true"><path d="M24 0 V140 Q24 200 80 200 H120" stroke="#2a8ca3"></path><path d="M44 0 V140 Q44 180 80 180 H120" stroke="#e0461f"></path><path d="M64 0 V140 Q64 160 80 160 H120" stroke="#f2a81d"></path></svg><div class="lw"><svg class="fl" viewBox="0 0 200 260" aria-hidden="true"><path class="o" d="M100 255C45 255 16 215 20 168C23 133 45 113 42 82C61 98 65 120 62 140C74 108 70 66 94 16C99 58 124 74 132 112C137 94 146 82 151 58C172 94 184 130 181 170C178 222 150 255 100 255Z"></path><path class="o" d="M28 124C24 100 36 82 54 64C46 88 40 104 28 124Z"></path><path class="o" d="M166 92C170 76 180 66 194 58C188 78 178 88 166 92Z"></path><path class="o" d="M116 12C130 22 136 34 134 50C128 38 122 26 116 12Z"></path><path class="i" d="M100 252C64 252 46 222 50 188C53 162 70 148 72 124C85 140 87 158 84 174C95 150 99 124 112 96C119 128 139 148 144 176C148 218 132 252 100 252Z"></path><path class="c" d="M100 250C79 250 71 231 74 212C77 195 90 185 94 168C103 187 121 199 123 220C124 239 115 250 100 250Z"></path><circle cx="82" cy="10" r="4"></circle><circle cx="92" cy="4" r="2"></circle><circle cx="158" cy="44" r="3.5"></circle><circle cx="14" cy="150" r="3.5"></circle><circle cx="188" cy="140" r="3"></circle><circle class="r" cx="104" cy="120" r="3"></circle><circle class="r" cx="62" cy="200" r="2.5"></circle><circle class="r" cx="150" cy="210" r="3"></circle></svg><h1 class="logo" aria-label="Heat Check Darts"><span class="hc"><span>HEAT</span><span>CHECK</span></span><span class="dt">DARTS</span></h1></div></div>
