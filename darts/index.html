@@ -593,7 +593,7 @@ cricket:{name:'Cricket',cls:'t-a',blurb:'Close 15 to 20 and the bull. Score on w
    return `<button class="cell c${p}${a>=3?' full':''}${hot?' hot':''}" data-a="hit" data-v="${p},${i}" aria-label="${esc(nm(p))} ${CT[i]}, ${a} marks">${mk(a)}</button>`};
   const num=i=>`<div class="num${S.m.every(r=>r[i]>=3)?' dead':''}">${CT[i]==='Bull'?'B':CT[i]}</div>`;
   const k=Math.ceil(n/2);
-  return head(S.s,null,S.p,n>2?k:0)+`<div class="bd n${n}" data-on="${S.p}">${CT.map((t,i)=>seats().map(p=>(p===k?num(i):'')+cell(p,i)).join('')).join('')}</div><div class="bar">${btn('nx',0,'Next player','go')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three. Tap “Next player” after each turn to pass to the next player.</p>`},
+  return head(S.s,null,-1,n>2?k:0)+`<div class="bd n${n}">${CT.map((t,i)=>seats().map(p=>(p===k?num(i):'')+cell(p,i)).join('')).join('')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three.</p>`},
  act(a,v){if(a==='nx'){act(()=>pass());return}
   if(a!=='hit')return;const[p,i]=v.split(',').map(Number);
   if(S.m.every(r=>r[i]>=3))return;
@@ -755,10 +755,10 @@ function upEnt(bad){const e=$('#ent');if(e){e.textContent=E||'0';e.classList.tog
 
 /* ---------- start, win, save ---------- */
 function starter(n){return Math.floor(Math.random()*n)}
-function start(o){lastHZ=null;lastPk=null;lastHl=null;lastDV=null;lastKT=null;lastVR=null;shownSL=null;playedAnim=0;const pl=lineup(),n=pl.length;S=T[cur].init(o||{},n);S.pl=pl;S.first=starter(n);S.p=S.first;S.dart=0;S.round=1;S.hb=hotV(S.p);S.u=[];E='';keep();render();if(n>1)toast(nm(S.p)+' throws first')}
+function start(o){lastHZ=null;lastPk=null;lastHl=null;lastDV=null;lastKT=null;lastVR=null;shownSL=null;playedAnim=0;const pl=lineup(),n=pl.length;S=T[cur].init(o||{},n);S.pl=pl;S.first=starter(n);S.p=S.first;S.dart=0;S.round=1;S.hb=hotV(S.p);S.u=[];E='';keep();render();if(n>1&&cur!=='cricket')toast(nm(S.p)+' throws first')}
 function optsFor(t){const st=LS.get('hc-opts-'+t)||{},o={};(T[t].opts||[]).forEach(q=>{o[q.k]=st[q.k]!==undefined&&q.c.some(c=>String(c[0])===String(st[q.k]))?st[q.k]:q.c[0][0]});return o}
 function setupView(){const m=T[cur],o=optsFor(cur),pl=lineup();
- return `<div class="setup"><div class="opt"><p>Players</p><p class="lineup">${pl.map((x,i)=>`<span class="c${i}">${esc(x)}</span>`).join(' · ')} <a href="#home">change</a></p></div>${(m.opts||[]).map(q=>`<div class="opt"><p>${q.l}</p><div class="seg">${q.c.map(([v,l])=>`<button data-a="opt" data-v="${q.k}|${v}" aria-pressed="${String(o[q.k])===String(v)}">${l}</button>`).join('')}</div></div>`).join('')}<button class="go" data-a="start" data-v="0">Start game</button><p class="keep">${pl.length>1?'The first thrower is picked at random.':''}</p></div>`}
+ return `<div class="setup"><div class="opt"><p>Players</p><p class="lineup">${pl.map((x,i)=>`<span class="c${i}">${esc(x)}</span>`).join(' · ')} <a href="#home">change</a></p></div>${(m.opts||[]).map(q=>`<div class="opt"><p>${q.l}</p><div class="seg">${q.c.map(([v,l])=>`<button data-a="opt" data-v="${q.k}|${v}" aria-pressed="${String(o[q.k])===String(v)}">${l}</button>`).join('')}</div></div>`).join('')}<button class="go" data-a="start" data-v="0">Start game</button><p class="keep">${pl.length>1&&cur!=='cricket'?'The first thrower is picked at random.':''}</p></div>`}
 function winner(p,line){S.over=S.over||{w:p};S.over.w=p;S.over.line=line;keep();render();
  modal(`<div class="note">${esc(line)}</div><div class="big c${p}">${S.over.title?esc(S.over.title):esc(nm(p))+' wins'}</div><div class="bar"><button class="go" data-m="save">Save result</button><button data-m="undo">Undo last</button></div>`,{save:()=>save(p),undo})}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
