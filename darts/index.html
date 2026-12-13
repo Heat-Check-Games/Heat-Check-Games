@@ -677,7 +677,7 @@ snakes:{name:'Snakes & Ladders',cls:'t-g',blurb:'Each ring rolls a die, bullseye
   if(S.over)winner(p,`Reached 100 in ${S.dn[p]} darts`)},
  final:()=>({s:S.pos.slice(),x:{darts:S.dn[S.over?S.over.w:0]}}),
  txt:g=>g.x&&g.x.darts?`reached 100 in ${g.x.darts} darts`:''},
-demolition:{name:'Demolition',cls:'t-y wide',blurb:'Start on 180 and knock it down dart by dart. Doubles and triples count. First to zero wins.',
+demolition:{name:'Demolition',cls:'t-b wide',blurb:'Start on 180 and knock it down dart by dart. Doubles and triples count. First to zero wins.',
  rules:['Everyone starts on 180 (or 301 if you pick it).','Every dart that lands takes its value off your score: a single counts once, a double twice, a triple three times. Outer bull is 25, bullseye 50.','Pick Single, Double or Triple, then tap the number the dart hit. It flips back to Single after each dart. Tap Miss for a dart off the board.','Must land exactly on zero (optional): go below zero and you bust, so your score goes back to where it was at the start of the turn and play passes.','First player to bring their score to zero wins.'],
  opts:[{k:'start',l:'Starting score',c:[[180,'180'],[301,'301']]},{k:'exact',l:'Must land exactly on zero',c:[[1,'Yes'],[0,'No']]}],
  after:dropV,
