@@ -746,7 +746,8 @@ vault:{name:'Vault Cracker',cls:'t-k wide',blurb:'Five codes. Five minutes. Hit 
    else{S.last=v?`${nm(p)} hit ${lab}, needed ${dlab(d)}`:`${nm(p)} missed`;
     if(S.pos[k]>0){if(S.fm[k]>0){S.fm[k]--;S.last+=' · free miss used'}else{S.pos[k]=0;S.last+=' · back to the start of the code'}}}
    S.dart++;if(S.dart>=3)pass()});
-  if(S.over){const w=S.over.w,t=mmss(S.clk.tot-S.clk.left);winner(w,B?`Cracked all 5 in ${t}`:`Team cracked it in ${t}. MVP: ${nm(w)}`)}},
+  if(S.over){const w=S.over.w,t=mmss(S.clk.tot-S.clk.left),ln=B?`Cracked all 5 in ${t}`:`Team cracked it in ${t}. MVP: ${nm(w)}`;winner(w,ln);
+   WIN.vault({name:B?nm(w):'Team',color:B?['#e0461f','#2a8ca3','#f2a81d','#7fc241'][w]:'#efe5cf',line:B?`Cracked all 5 codes in ${t}`:`Cracked all 5 codes in ${t} · MVP ${nm(w)}`})}},
  final:()=>{const B=S.mode==='battle',w=S.over?S.over.w:0;return{s:B?S.ci.slice():S.cr.slice(),x:{mode:S.mode,c:B?S.ci[w]:S.ci[0],t:S.clk.tot-S.clk.left}}},
  txt:g=>{const x=g.x||{};return x.mode==='collab'?(x.c>=5?`team cracked the vault in ${mmss(x.t)}, MVP`:`team caught at ${x.c}/5, MVP`):(x.c>=5?`cracked all 5 in ${mmss(x.t)}`:`${x.c} of 5 cracked`)}},
 heat:{name:'Heat Check',cls:'t-h',blurb:'One hot zone burns on an ice-cold board. Everyone gets a shot at it, then a new one lights up somewhere else.',
@@ -1120,6 +1121,55 @@ function play(key){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches
  const an=h.animate([{opacity:1},{opacity:0}],{delay:OD[k]*1000,duration:350,fill:'forwards'});an.onfinish=()=>{if(host===h)stop()}}
 return {play,stop}})();
 let introOn=false;
+/* ---------- win screens ---------- */
+const WIN=(()=>{
+const CSS=`:host{--bg:#efe5cf;--ink:#1b1a17;--a:#e0461f;--b:#2a8ca3;--y:#f2a81d;--ok:#7fc241}
+.box{position:absolute;left:50%;top:50%;width:320px;height:580px;font:500 15px/1.4 Archivo,system-ui,sans-serif;color:var(--ink)}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes slam{0%{opacity:0;transform:scale(1.8) rotate(-4deg)}100%{opacity:1;transform:none}}
+.rays{position:absolute;left:50%;top:210px;width:900px;height:900px;margin:-450px;border-radius:50%;background:repeating-conic-gradient(rgba(242,168,29,.32) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%);opacity:0;animation:rin .5s ease-out 1.05s forwards,rspin 12s linear 1.05s infinite}
+@keyframes rin{to{opacity:1}}@keyframes rspin{to{rotate:360deg}}
+.vd{position:absolute;left:55px;top:105px;width:210px;height:210px;perspective:700px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.in{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff3c4,#f2a81d 40%,#b9780a 70%,#1b1a17 72%);box-shadow:inset 0 0 0 6px #1b1a17,0 0 0 rgba(242,168,29,0);animation:glow .6s ease-out 1.05s forwards}
+@keyframes glow{to{box-shadow:inset 0 0 0 6px #1b1a17,0 0 60px 18px rgba(242,168,29,.55)}}
+.door{position:absolute;inset:0;border-radius:50%;transform-origin:0 50%;background:radial-gradient(circle at 40% 35%,#5a564e,#2b2925 70%);border:7px solid #8a7e66;box-shadow:inset 0 0 0 4px #1b1a17,-4px 4px 0 #0d0c0b;animation:swing .55s cubic-bezier(.6,0,.3,1) .85s forwards}
+@keyframes swing{to{transform:rotateY(-112deg)}}
+.bolt{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#b9ad93;border:2px solid #1b1a17}
+.hinge{position:absolute;left:-14px;width:18px;height:34px;border-radius:5px;background:#8a7e66;border:2.5px solid #1b1a17}
+.wheel{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;animation:spin .55s cubic-bezier(.4,0,.2,1) .25s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loot{position:absolute;left:160px;top:210px;width:0;height:0;z-index:3}
+.coin{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c4,#f2a81d 55%,#b9780a);border:2.5px solid var(--ink);opacity:0}
+.coin::after{content:"$";position:absolute;inset:0;display:grid;place-items:center;font:400 13px "Titan One",sans-serif;color:#b9780a}
+.bar{position:absolute;width:38px;height:18px;margin:-9px -19px;border-radius:4px;background:linear-gradient(#fff3c4,#f2a81d 45%,#b9780a);border:2.5px solid var(--ink);opacity:0}
+.cf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:0;z-index:4}
+.wt{position:absolute;left:0;right:0;top:350px;text-align:center;font:400 44px/.95 "Titan One",sans-serif;color:var(--y);text-shadow:-2px 2px 0 var(--ink),-4px 4px 0 var(--a),-6px 6px 0 var(--a);opacity:0;z-index:5;animation:slam .45s cubic-bezier(.2,1.6,.4,1) 1.2s forwards}
+.wn{position:absolute;left:0;right:0;top:455px;text-align:center;font:400 30px/1 "Titan One",sans-serif;text-shadow:-2px 2px 0 var(--ink);opacity:0;z-index:5;animation:pop .4s cubic-bezier(.2,1.6,.4,1) 1.55s forwards}
+.wl{position:absolute;left:20px;right:20px;top:496px;text-align:center;font:700 13px/1.35 Archivo,sans-serif;color:#cfc3a6;letter-spacing:.04em;opacity:0;z-index:5;animation:pop .3s ease-out 1.75s forwards}
+.tap{position:absolute;left:0;right:0;top:548px;text-align:center;font:700 11px Archivo,sans-serif;letter-spacing:.18em;color:#8a7e66;opacity:0;animation:pop .3s ease-out 2.6s forwards}
+`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let host=null,tm=[];
+function stop(){tm.forEach(clearTimeout);tm=[];if(host){host.remove();host=null}}
+function vault(o){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}stop();
+ const h=host=document.createElement('div');h.style.cssText='position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 38%,#3a3630,#1b1a17 70%)';
+ const sh=h.attachShadow({mode:'open'}),sc=Math.min(1.7,innerWidth/320,innerHeight/580);
+ const bolts=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<i class="bolt" style="left:${(98+84*Math.sin(a)).toFixed(1)}px;top:${(98-84*Math.cos(a)).toFixed(1)}px"></i>`}).join('');
+ const wheel=`<svg class="wheel" viewBox="-60 -60 120 120"><g stroke="#1b1a17" stroke-width="3"><g fill="#b9ad93">${[0,60,120].map(r=>`<rect x="-5" y="-56" width="10" height="112" rx="5" transform="rotate(${r})"/>`).join('')}</g><circle r="34" fill="none" stroke="#b9ad93" stroke-width="9"/><circle r="14" fill="#f2a81d"/>${[0,60,120,180,240,300].map(r=>`<circle cx="0" cy="-56" r="7" fill="#f2a81d" transform="rotate(${r})"/>`).join('')}</g></svg>`;
+ sh.innerHTML='<style>'+CSS+'</style><div class="box" style="transform:translate(-50%,-50%) scale('+sc.toFixed(3)+')"><div class="rays"></div><div class="vd"><div class="in"></div><div class="door">'+bolts+'<i class="hinge" style="top:44px"></i><i class="hinge" style="bottom:44px"></i>'+wheel+'</div></div><div class="loot"></div><div class="wt">VAULT<br>CRACKED!</div><div class="wn" style="color:'+o.color+'">'+esc(o.name)+'</div><div class="wl">'+esc(o.line)+'</div><div class="tap">TAP TO CONTINUE</div></div>';
+ document.body.appendChild(h);
+ const loot=sh.querySelector('.loot'),box=sh.querySelector('.box');
+ for(let i=0;i<22;i++){const e=document.createElement('i');e.className=i%5===0?'bar':'coin';loot.appendChild(e);
+  const vx=(Math.random()-.5)*300,up=120+Math.random()*170,fall=330+Math.random()*120,r=(Math.random()-.5)*900,d=1300+Math.random()*700,del=1100+i*45;
+  e.animate([{opacity:1,transform:'translate(0,0) scale(.4) rotate(0deg)'},{opacity:1,transform:`translate(${vx*.55}px,${-up}px) scale(1) rotate(${r*.5}deg)`,offset:.38,easing:'cubic-bezier(.3,0,.7,1)'},{opacity:1,transform:`translate(${vx}px,${fall}px) scale(1) rotate(${r}deg)`}],{duration:d,delay:del,easing:'cubic-bezier(0,0,.4,1)',fill:'forwards'})}
+ const C=['#e0461f','#2a8ca3','#f2a81d','#efe5cf','#7fc241'];
+ for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.left=(Math.random()*320).toFixed(0)+'px';e.style.background=C[i%C.length];box.appendChild(e);
+  const dx=(Math.random()-.5)*120,rr=Math.random()*720+360;
+  e.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:1,transform:`translate(${dx}px,640px) rotate(${rr}deg)`}],{duration:2200+Math.random()*1600,delay:1200+Math.random()*1400,easing:'linear',fill:'forwards'})}
+ h.addEventListener('click',stop);
+ const an=h.animate([{opacity:1},{opacity:0}],{delay:5200,duration:400,fill:'forwards'});an.onfinish=()=>{if(host===h)stop()}}
+return {vault,stop}})();
+
 /* ---------- online play (Firebase) ---------- */
 // Paste your Firebase web config here. With apiKey empty, online play stays off.
 const FB={apiKey:'AIzaSyDkFcbpsu61iWsqzgdm57n3LpEWXT0PnYA',authDomain:'heat-check-darts.firebaseapp.com',databaseURL:'https://heat-check-darts-default-rtdb.firebaseio.com',projectId:'heat-check-darts',storageBucket:'heat-check-darts.firebasestorage.app',messagingSenderId:'313313061677',appId:'1:313313061677:web:1233bd99b09dfa956581a4'};
