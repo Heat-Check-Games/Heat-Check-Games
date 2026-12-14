@@ -282,6 +282,11 @@ h3{font-size:14px;margin:24px 0 8px;font-weight:700}
 .vfm{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font:700 12px Archivo,sans-serif;color:#8a7e66;letter-spacing:.04em}
 .vfm .shd{width:16px;height:18px;fill:none;stroke:#8a7e66;stroke-width:2}
 .vfm.on{color:#7fc241}.vfm.on .shd{fill:#7fc241;stroke:#1b1a17}
+.vbusy{margin:0 0 8px;text-align:center;font:400 18px 'Titan One',sans-serif;color:var(--b);animation:pulse 1.2s infinite}
+#area.vturn .pad,#area.vturn .key,#area.vturn .seg.mx,#area.vturn .dpad,#area.vturn .snb,#area.vturn .bd,#area.vturn .vcp,#area.vturn .vxt{pointer-events:none;opacity:.55}
+.vghost{opacity:.6;border-style:dashed!important}
+.seg.ghl button{flex:1 1 40%;min-height:52px;line-height:1.15;padding:6px 10px}.seg.ghl button small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.setup .note{margin:8px 0 14px;font-size:13px;color:var(--mute)}
 .vsafe{position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 8px;padding:12px 12px 12px 20px;border:3px solid var(--ink);border-radius:20px;box-shadow:-4px 4px 0 var(--ink);
  background:radial-gradient(circle at 12px 12px,#8a7e66 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 12px) 12px,#8a7e66 0 3px,transparent 4px),radial-gradient(circle at 12px calc(100% - 12px),#8a7e66 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#8a7e66 0 3px,transparent 4px),linear-gradient(160deg,#3a3630,#24221e)}
 .vsafe::before,.vsafe::after{content:"";position:absolute;left:-9px;width:12px;height:34px;border-radius:4px;background:var(--ink)}
@@ -415,7 +420,7 @@ html,body,button,a,input{touch-action:manipulation}
 </main>
 <div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
 <p class="toast" id="toast" hidden=""></p>
-</template><script id="data" type="application/json">{"players":["Matt","Player 2"],"games":[{"d":"2026-12-11","w":0,"s":[109,0],"mk":[21,16],"n":["Matt","Nate"]},{"d":"2026-12-11","w":0,"s":[201,162],"mk":[21,18],"n":["Matt","Nate"]},{"t":"killer","d":"2026-12-11","w":0,"s":[1,0],"n":["Matt","Amy"]},{"t":"killer","d":"2026-12-11","w":0,"s":[2,0],"n":["Matt","Amy"]},{"t":"heat","d":"2026-12-12","w":1,"s":[0,16],"n":["Matt","Amy l"]},{"t":"killer","d":"2026-12-12","w":0,"s":[1,0],"n":["Matt","Amy l"]},{"t":"vault","d":"2026-12-12","w":1,"s":[2,4],"n":["Matt","Amy l"],"x":{"mode":"collab","c":1,"t":300000}},{"t":"heat","d":"2026-12-12","w":0,"s":[17,8],"n":["Matt","Amy l"]},{"t":"heat","d":"2026-12-13","w":1,"s":[76,0],"n":["Matt","Player 2"]},{"t":"vault","d":"2026-12-13","w":1,"s":[2,4],"n":["Matt","Player 2"],"x":{"mode":"collab","c":1,"t":300000}},{"t":"vault","d":"2026-12-13","w":0,"s":[15,15],"n":["Matt","Player 2"],"x":{"mode":"collab","c":5,"t":93919}},{"t":"vault","d":"2026-12-13","w":1,"s":[9,11],"n":["Matt","Player 2"],"x":{"mode":"collab","c":5,"t":7211}}]}</script><script id="app">
+</template><script id="data" type="application/json">{"players":["Matt","Player 2","Player 3"],"games":[{"d":"2026-12-11","w":0,"s":[109,0],"mk":[21,16],"n":["Matt","Nate"]},{"d":"2026-12-11","w":0,"s":[201,162],"mk":[21,18],"n":["Matt","Nate"]},{"t":"killer","d":"2026-12-11","w":0,"s":[1,0],"n":["Matt","Amy"]},{"t":"killer","d":"2026-12-11","w":0,"s":[2,0],"n":["Matt","Amy"]},{"t":"heat","d":"2026-12-12","w":1,"s":[0,16],"n":["Matt","Amy l"]},{"t":"killer","d":"2026-12-12","w":0,"s":[1,0],"n":["Matt","Amy l"]},{"t":"vault","d":"2026-12-12","w":1,"s":[2,4],"n":["Matt","Amy l"],"x":{"mode":"collab","c":1,"t":300000}},{"t":"heat","d":"2026-12-12","w":0,"s":[17,8],"n":["Matt","Amy l"]},{"t":"heat","d":"2026-12-13","w":1,"s":[76,0],"n":["Matt","Player 2"]},{"t":"vault","d":"2026-12-13","w":1,"s":[2,4],"n":["Matt","Player 2"],"x":{"mode":"collab","c":1,"t":300000}},{"t":"vault","d":"2026-12-13","w":0,"s":[15,15],"n":["Matt","Player 2"],"x":{"mode":"collab","c":5,"t":93919}},{"t":"vault","d":"2026-12-13","w":1,"s":[9,11],"n":["Matt","Player 2"],"x":{"mode":"collab","c":5,"t":7211}},{"t":"heat","d":"2026-12-13","w":0,"s":[260,177],"n":["Matt","Player 2"]},{"t":"heat","d":"2026-12-13","w":3,"s":[186,113,96,302],"n":["Matt","Player 2","Player 3","Medium Bot"],"rec":["hz|1|1|;hz|1|1|;hz|0|1|;hz|0|1|;hz|1|1|;hz|2|1|;hz|1|1|;hz|2|1|;hz|3|1|","hz|1|1|;hz|1|1|;hz|0|1|;hz|0|1|;hz|1|1|;hz|2|1|;hz|0|1|;hz|1|1|;hz|2|1|","hz|1|1|;hz|1|1|;hz|0|1|;hz|0|1|;hz|1|1|;hz|0|1|;hz|3|1|;hz|2|1|;hz|0|1|","hz|2|1|;hz|1|1|;hz|0|1|;hz|1|1|;hz|2|1|;hz|3|1|;hz|0|1|;hz|0|1|;hz|0|1|;hz|3|1|;hz|2|1|;hz|3|1|"],"o":{"to":250,"rule":"num","heat":1},"v":3}]}</script><script id="app">
 {
 const $=s=>document.querySelector(s);
 $('#root').append($('#ui').content.cloneNode(true));
@@ -437,7 +442,8 @@ const fillOf=name=>{const i=lineup().indexOf(name);return i<0?'var(--mute)':`var
 
 /* ---------- shared game helpers ---------- */
 const keep=()=>{if(cur)LS.set('hc-live-'+cur,S)};
-function act(fn){const c=Object.assign({},S);delete c.u;S.u=S.u||[];S.u.push(JSON.stringify(c));if(S.u.length>300)S.u.shift();fn();keep();render()}
+function act(fn){const c=Object.assign({},S);delete c.u;S.u=S.u||[];S.u.push(JSON.stringify(c));if(S.u.length>300)S.u.shift();
+ if(recPend){if(S.rec){(S.rec[S.p]=S.rec[S.p]||[]).push(recPend)}recPend=null}if(preAct){preAct();preAct=null}fn();keep();render()}
 function undo(){if(!S||!S.u||!S.u.length)return;const u=S.u,ck=S.clk;S=JSON.parse(u.pop());S.u=u;if(ck&&S.clk){S.clk=ck;if(ck.o&&!S.over){ck.o=0;ck.run=true;ck.end=Date.now()+ck.left}}keep();shut();render()}
 function dartDone(){S.dart++;if(S.dart>=3)pass()}
 function pass(){heatEnd();S.dart=0;const n=NP(),ord=q=>(q-S.first+n)%n,o=S.p;let q=o;for(let i=0;i<n;i++){q=(q+1)%n;if(!S.out||!S.out[q]||S.rev)break}S.p=q;if(ord(q)<=ord(o))S.round++;S.hb=hotV(S.p)}
@@ -446,7 +452,7 @@ const HOT={heat:[q=>S.hits[q],2],cricket:[q=>(S.tm||[])[q]||0,3],x01:[q=>S.start
 const hotV=q=>HOT[cur]?HOT[cur][0](q):0,isHot=q=>!!(S&&S.hs&&S.hs[q]>=2&&!(S.out&&S.out[q]));
 function heatEnd(){if(S.hb===undefined||!HOT[cur])return;const p=S.p;S.hs=S.hs||Array(NP()).fill(0);const was=S.hs[p]>=2;S.hs[p]=hotV(p)-S.hb>=HOT[cur][1]?S.hs[p]+1:0;if(!was&&S.hs[p]>=2)toast(nm(p)+' is heating up!')}
 const seats=()=>S.pl.map((_,p)=>p);
-function head(big,small,on,gap){const n=NP(),col=p=>`<div class="c${p}${on===p?' on':''}${isHot(p)?' hot':''}${S.out&&S.out[p]?' out':''}"><div class="pn">${esc(nm(p))}</div><div class="sc">${big[p]}</div>${small?`<div class="sub2">${small[p]}</div>`:''}</div>`;
+function head(big,small,on,gap){const n=NP(),col=p=>`<div class="c${p}${vCls(p)}${on===p?' on':''}${isHot(p)?' hot':''}${S.out&&S.out[p]?' out':''}"><div class="pn">${esc(nm(p))}</div><div class="sc">${big[p]}</div>${small?`<div class="sub2">${small[p]}</div>`:''}</div>`;
  return `<div class="hd n${n}${gap?' cg':''}">${n===2?col(0)+'<div class="vs">vs</div>'+col(1):seats().map(q=>(gap&&q===gap?'<div class="vs"></div>':'')+col(q)).join('')}</div>`}
 const turn=(extra='')=>extra?`<p class="tinfo">${extra.replace(/^\s*·\s*/,'')}</p>`:'';
 const btn=(a,v,label,cls='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${cls}"${dis?' disabled':''}>${label}</button>`;
@@ -617,7 +623,7 @@ cricket:{name:'Cricket',cls:'t-a',blurb:'Close 15 to 20 and the bull. Score on w
    return `<button class="cell c${p}${a>=3?' full':''}${hot?' hot':''}" data-a="hit" data-v="${p},${i}" aria-label="${esc(nm(p))} ${CT[i]}, ${a} marks">${mk(a)}</button>`};
   const num=i=>`<div class="num${S.m.every(r=>r[i]>=3)?' dead':''}">${CT[i]==='Bull'?'B':CT[i]}</div>`;
   const k=Math.ceil(n/2);
-  return head(S.s,null,-1,n>2?k:0)+`<div class="bd n${n}">${CT.map((t,i)=>seats().map(p=>(p===k?num(i):'')+cell(p,i)).join('')).join('')}</div><p class="note">Tap a player’s box once per mark: single one tap, double two, triple three.</p>`},
+  return head(S.s,null,-1,n>2?k:0)+`<div class="bd n${n}">${CT.map((t,i)=>seats().map(p=>(p===k?num(i):'')+cell(p,i)).join('')).join('')}</div>${S.vs&&!S.over?`<div class="bar">${btn('vbot',0,'🤖 '+esc(nm(S.vs.seat))+' throws','go')}</div>`:''}<p class="note">Tap a player’s box once per mark: single one tap, double two, triple three.${S.vs?' Tap the bot’s button when it’s the bot’s turn.':''}</p>`},
  act(a,v){if(a==='nx'){act(()=>pass());return}
   if(a!=='hit')return;const[p,i]=v.split(',').map(Number);
   if(S.m.every(r=>r[i]>=3))return;
@@ -726,7 +732,7 @@ vault:{name:'Vault Cracker',cls:'t-k wide',blurb:'Five codes. Five minutes. Hit 
  init:(o,n)=>{const t=(+o.mins||5)*60000,C=o.mode==='collab';return{mode:C?'collab':'battle',diff:o.diff,codes:vcodes(o.diff),ci:Array(C?1:n).fill(0),pos:Array(C?1:n).fill(0),fm:Array(C?1:n).fill(0),th:[],mx:1,cr:Array(n).fill(0),dn:Array(n).fill(0),clk:{left:t,tot:t,end:0,run:false,used:0},last:''}},
  view(){const B=S.mode==='battle',k=B?S.p:0,ci=S.ci[k],done=ci>=5,fm=(S.fm||[])[k]||0,code=S.codes[Math.min(ci,4)],pos=S.pos[k],l=clkLeft(),mx=S.mx||1,pre=['','','D','T'][mx];
   const ml=c=>`<div class="ml">${[0,1,2,3,4].map(i=>`<i class="${i<c?'ok':''}"></i>`).join('')}</div>`;
-  const panels=B?`<div class="vk" style="--n:${NP()}">${seats().map(q=>`<div class="c${q}${q===S.p&&!S.over?' on':''}${isHot(q)?' hot':''}"><div class="pn">${esc(nm(q))}</div>${ml(S.ci[q])}<small>${S.ci[q]}/5${S.ci[q]<5&&S.pos[q]?` (${S.pos[q]}/4)`:''} · ${S.dn[q]} darts${(S.fm||[])[q]?` · 🛡${S.fm[q]}`:''}</small></div>`).join('')}</div>`
+  const panels=B?`<div class="vk" style="--n:${NP()}">${seats().map(q=>`<div class="c${q}${vCls(q)}${q===S.p&&!S.over?' on':''}${isHot(q)?' hot':''}"><div class="pn">${esc(nm(q))}</div>${ml(S.ci[q])}<small>${S.ci[q]}/5${S.ci[q]<5&&S.pos[q]?` (${S.pos[q]}/4)`:''} · ${S.dn[q]} darts${(S.fm||[])[q]?` · 🛡${S.fm[q]}`:''}</small></div>`).join('')}</div>`
    :`<div class="vk" style="--n:1"><div><div class="pn">Team vault</div>${ml(S.ci[0])}<small>${seats().map(q=>`<span class="c${q}">${esc(nm(q))} ${S.cr[q]}</span>`).join(' · ')}</small></div></div>`;
   return panels+turn()+`<div class="vsafe"><div class="vleft">`+vaultSvg(k)+`</div><div class="vright"><div class="lcd"><span>${done?'VAULT OPEN':(B?esc(nm(S.p)).toUpperCase()+' · ':'')+'CODE '+(ci+1)+' OF 5'}</span><div class="dig">${code.map((d,i)=>`<i class="${done||i<pos?'ok':i===pos?'now':''}">${dlab(d)}</i>`).join('')}</div><span>${done?'ALL CODES CRACKED':'NEXT: '+dlab(code[pos])}</span></div><div class="vt${S.clk.run?(l<30000?' low':''):' idle'}" id="vt">${mmss(l)}</div><div class="vfm${fm?' on':''}"><svg class="shd" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1L19 4.5V10c0 6-4.2 9.6-9 11C5.2 19.6 1 16 1 10V4.5Z"/></svg><span>${fm} free miss${fm===1?'':'es'}</span></div></div></div><div class="vctl">${S.clk.used?btn('vpause',0,S.clk.run?'Pause':'Resume','ghost'):'<span class="note">Clock starts on the first dart</span>'}<p class="last">${esc(S.last)}</p><div class="hits">${S.th.map(x=>`<i>${x}</i>`).join('')}</div></div>`
    +`<div class="pad vcp" style="--n:4">${code.map((d,i)=>{const st=done||i<pos?'ok':i===pos?'now':'';return `<button data-a="vd" data-v="${d.n}|${d.m}" class="${st}"${st==='now'?'':' disabled'}>${dlab(d)}<small>${st==='ok'?'cracked':st==='now'?(d.m===1?'single':d.m===2?'+1 free miss':'+2 free misses'):'next up'}</small></button>`}).join('')}</div>`
@@ -783,10 +789,12 @@ function upEnt(bad){const e=$('#ent');if(e){e.textContent=E||'0';e.classList.tog
 
 /* ---------- start, win, save ---------- */
 function starter(n){return Math.floor(Math.random()*n)}
-function start(o){lastHZ=null;lastPk=null;lastHl=null;lastDV=null;lastKT=null;lastVR=null;shownSL=null;playedAnim=0;const pl=lineup(),n=pl.length;S=T[cur].init(o||{},n);S.pl=pl;S.first=starter(n);S.p=S.first;S.dart=0;S.round=1;S.hb=hotV(S.p);S.u=[];E='';keep();render();if(n>1&&cur!=='cricket')toast(nm(S.p)+' throws first')}
+function start(o){lastHZ=null;lastPk=null;lastHl=null;lastDV=null;lastKT=null;lastVR=null;shownSL=null;playedAnim=0;const pl=lineup(),V=vsChosen();if(V){if(V.k==='ghost')o=Object.assign({},o,V.g.o);pl.push(V.k==='bot'?LVL[V.lvl].n+' Bot':'Ghost '+V.name)}const n=pl.length;S=T[cur].init(o||{},n);S.pl=pl;S.o=o;S.rec=pl.map(()=>[]);
+ if(V){S.vs=V.k==='bot'?{k:'bot',lvl:V.lvl,seat:n-1}:{k:'ghost',seat:n-1,darts:V.darts,i:0,won:V.won};if(V.k==='ghost'&&cur==='vault'&&V.g.codes)S.codes=JSON.parse(JSON.stringify(V.g.codes))}
+ S.first=starter(n);S.p=S.first;S.dart=0;S.round=1;S.hb=hotV(S.p);S.u=[];E='';keep();render();if(n>1&&cur!=='cricket')toast(nm(S.p)+' throws first');vTick()}
 function optsFor(t){const st=LS.get('hc-opts-'+t)||{},o={};(T[t].opts||[]).forEach(q=>{o[q.k]=st[q.k]!==undefined&&q.c.some(c=>String(c[0])===String(st[q.k]))?st[q.k]:q.c[0][0]});return o}
-function setupView(){const m=T[cur],o=optsFor(cur),pl=lineup();
- return `<div class="setup"><div class="opt"><p>Players</p><p class="lineup">${pl.map((x,i)=>`<span class="c${i}">${esc(x)}</span>`).join(' · ')} <a href="#home">change</a></p></div>${(m.opts||[]).map(q=>`<div class="opt"><p>${q.l}</p><div class="seg">${q.c.map(([v,l])=>`<button data-a="opt" data-v="${q.k}|${v}" aria-pressed="${String(o[q.k])===String(v)}">${l}</button>`).join('')}</div></div>`).join('')}<button class="go" data-a="start" data-v="0">Start game</button><p class="keep">${pl.length>1&&cur!=='cricket'?'The first thrower is picked at random.':''}</p></div>`}
+function setupView(){const m=T[cur],o=optsFor(cur),pl=lineup(),V=vsChosen(),gh=V&&V.k==='ghost';
+ return `<div class="setup"><div class="opt"><p>Players</p><p class="lineup">${pl.map((x,i)=>`<span class="c${i}">${esc(x)}</span>`).join(' · ')}${V?` · <span class="c${pl.length}">${V.k==='bot'?'🤖 '+LVL[V.lvl].n+' Bot':'👻 Ghost '+esc(V.name)}</span>`:''} <a href="#home">change</a></p></div>${vsSetup()}${gh?'':(m.opts||[]).map(q=>`<div class="opt"><p>${q.l}</p><div class="seg">${q.c.map(([v,l])=>`<button data-a="opt" data-v="${q.k}|${v}" aria-pressed="${String(o[q.k])===String(v)}">${l}</button>`).join('')}</div></div>`).join('')}<button class="go" data-a="start" data-v="0">Start game</button><p class="keep">${pl.length>1&&cur!=='cricket'?'The first thrower is picked at random.':''}</p></div>`}
 function winner(p,line){S.over=S.over||{w:p};S.over.w=p;S.over.line=line;keep();render();
  try{if(S.over.title!=='Caught!'&&!(cur==='vault'&&Math.max(...S.ci)<5))WIN.play(cur,cur==='vault'&&S.mode==='collab'?'Team':nm(p),line)}catch(e){}
 
@@ -794,6 +802,7 @@ function winner(p,line){S.over=S.over||{w:p};S.over.w=p;S.over.line=line;keep();
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 async function save(p){const f=T[cur].final();
  D.players=lineup();const g={t:cur,d:today(),w:p,s:f.s,n:S.pl.slice()};if(f.mk)g.mk=f.mk;if(f.x)g.x=f.x;
+ if(S.rec&&GHOST_GAMES.includes(cur)){g.rec=S.rec.map(a=>(a||[]).join(';'));g.o=S.o||{};if(S.vs)g.v=S.vs.seat;if(cur==='vault')g.codes=S.codes}
  if(cur==='cricket')delete g.t;D.games.push(g);
  S=null;LS.del('hc-live-'+cur);
  modal('<div class="big">Saving…</div><p>Updating the record.</p>',{});
@@ -817,7 +826,7 @@ function doc(d){const j=JSON.stringify(d).replace(/</g,'\\u003c'),X='script';
 const ov=$('#ov'),dlg=$('#dlg');let MH={};
 function modal(html,h){MH=h;dlg.innerHTML=html;ov.classList.add('on');const f=dlg.querySelector('button');f&&f.focus()}
 function shut(){ov.classList.remove('on')}
-function ask(q,yes,no,fy,fn){modal(`<div class="big">${q}</div><p></p><div class="bar"><button class="go" data-m="y">${yes}</button><button data-m="n">${no}</button></div>`,{y:()=>{shut();fy()},n:()=>{shut();fn()}})}
+function ask(q,yes,no,fy,fn){if(S&&S.vs&&S.p===S.vs.seat&&VAq.length){const y=VAq.shift();return y?fy():fn()}modal(`<div class="big">${q}</div><p></p><div class="bar"><button class="go" data-m="y">${yes}</button><button data-m="n">${no}</button></div>`,{y:()=>{shut();fy()},n:()=>{shut();fn()}})}
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&MH[b.dataset.m])MH[b.dataset.m]()});
 ov.addEventListener('click',e=>{if(e.target===ov&&!/Saving/.test(dlg.textContent))shut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
@@ -861,12 +870,85 @@ function render(){
  let h='';
  if(!S)h=setupView();
  else{h=(S.over?`<div class="won"><b>${S.over.title?esc(S.over.title):esc(nm(S.over.w))+' wins'}</b><div class="bar"><button class="go" data-a="save" data-v="0">Save result</button><button data-a="undo" data-v="0">Undo last</button></div></div>`:'')+m.view()+`<div class="bar">${btn('undo',0,'Undo')}${btn('end',0,'End game')}${btn('new',0,'New game')}</div>`}
- $('#area').innerHTML=h;if(S&&m.after)m.after();rec($('#recg'),cur)}
+ const vt=!!(S&&S.vs&&!S.over&&((S.p===S.vs.seat&&cur!=='cricket')||vBusy));if(vt)h=`<p class="vbusy">${S.vs.k==='ghost'?'👻':'🤖'} ${esc(nm(S.vs.seat))} is throwing…</p>`+h;
+ $('#area').innerHTML=h;$('#area').classList.toggle('vturn',vt);if(S&&m.after)m.after();rec($('#recg'),cur);vTick()}
 function route(){const h=location.hash.slice(1),prevCur=cur;cur=T[h]?h:null;if(!cur)INTRO.stop();else if(introOn&&cur!==prevCur)INTRO.play(cur);introOn=true;E='';lastHZ=null;lastPk=null;lastHl=null;lastDV=null;lastKT=null;lastVR=null;shownSL=null;playedAnim=S&&S.anim?S.anim.id:0;shut();
  if(cur){S=LS.get('hc-live-'+cur);if(S&&!S.pl)S=null;if(S&&!S.u)S.u=[]}
  if(cur&&room&&roomData&&roomData.t===cur){const s=roomData.s||'';try{S=s?JSON.parse(s):null}catch(e){}lastSync=s}
  render();window.scrollTo(0,0)}
 
+
+/* ---------- bots and ghosts ---------- */
+const VS_GAMES=['heat','cricket','x01','clock','killer','demolition','vault','snakes'],GHOST_GAMES=['heat','x01','clock','demolition','vault','snakes'];
+const DART_ACTS={heat:['hz'],clock:['d'],snakes:['sl'],demolition:['dm'],vault:['vd'],x01:['ok'],killer:['kd','kh','kb'],cricket:['hit']};
+const LVL={easy:{n:'Easy',p:.3},medium:{n:'Medium',p:.5},pro:{n:'Pro',p:.72}};
+let recPend=null,preAct=null,VAq=[],vT=null,vBusy=false;
+const vsGet=t=>Object.assign({k:'none',lvl:'medium',g:''},LS.get('hc-vs-'+t)||{});
+const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+const nb=n=>{const i=RING.indexOf(n);return i<0?pick(RING):RING[(i+(R()<.5?1:19))%20]};
+function ghostRuns(t){const out=[];for(let gi=D.games.length-1;gi>=0&&out.length<8;gi--){const g=D.games[gi];if(typ(g)!==t||!g.rec||!g.o)continue;if(t==='vault'&&(g.o.mode!=='battle'||!g.codes))continue;
+ g.rec.map((r,si)=>si).sort((x,y)=>(y===g.w)-(x===g.w)).forEach(si=>{const r=g.rec[si];if(!r||si===g.v)return;const n=(g.n||[])[si];if(!n||/(^Ghost |^(Easy|Medium|Pro) Bot$)/.test(n))return;out.push({gi,si,n,d:g.d,w:g.w===si})})}return out.slice(0,8)}
+const isV=q=>!!(S&&S.vs&&S.vs.seat===q),vCls=q=>isV(q)?(S.vs.k==='ghost'?' vghost':' vbot'):'';
+function doAct(a,v){recPend=(DART_ACTS[cur]||[]).includes(a)?[a,v,S.mx||1,E].join('|'):null;T[cur].act(a,v)}
+function vTick(){clearTimeout(vT);if(!S||S.over||!S.vs||S.p!==S.vs.seat||cur==='cricket'||vBusy)return;
+ vT=setTimeout(()=>{if(!S||S.over||!S.vs||S.p!==S.vs.seat||$('#ov').classList.contains('on'))return vTick();vDart()},S.dart===0?1000:700)}
+function vDart(){const q=S.vs.seat,P=LVL[S.vs.lvl]||LVL.medium,p=P.p;let a,v,m=1,e='';VAq=[];
+ if(S.vs.k==='ghost'){const x=S.vs.darts[S.vs.i];preAct=()=>{S.vs.i++};
+  if(x){[a,v,m,e]=x.split('|');m=+m||1;if(cur==='x01')VAq=[true,!!(S.vs.won&&S.vs.i>=S.vs.darts.length-1)]}
+  else{a=DART_ACTS[cur][0];v=cur==='x01'?0:cur==='vault'?'0':0;e='0'}}
+ else{const r=BOT[cur](q,p);a=r[0];v=r[1];m=r[2]||1;e=r[3]||'';VAq=r[4]||[]}
+ S.mx=m;E=String(e);doAct(a,String(v))}
+const BOT={
+ heat:(q,p)=>{const z=S.z;if(R()>=p)return['hz',0];if(S.rule!=='num')return['hz',1];return['hz',z.n===25?(R()<.3?2:1):(R()<.6?1:R()<.5?2:3)]},
+ clock:(q,p)=>{const t=S.pos[q];if(t===21)return['d',R()<p*.45?1:0];if(R()>=p)return['d',0];return['d',S.skip?(R()<.75?1:R()<.5?2:3):1]},
+ snakes:(q,p)=>{const pos=S.pos[q],need=100-pos;let d=0;
+  if(need<=6)d=need;else{for(let k=6;k>=1;k--){const t=pos+k;if(SL[t]&&SL[t]>t){d=k;break}}}
+  const bad=k=>{const t=pos+k;return SL[t]&&SL[t]<t};
+  if(d&&R()<p*.6)return['sl',d];if(R()<.12)return['sl',0];let k,tries=0;do{k=1+Math.floor(R()*6)}while(bad(k)&&R()<p&&++tries<6);return['sl',k]},
+ demolition:(q,p)=>{const r=S.rem[q],ex=S.exact;let n=20,mm=3;
+  if(ex){if(r<=20){n=r;mm=1}else if(r<=40&&r%2===0){n=r/2;mm=2}else if(r===50){n=25;mm=2}else if(r<=60&&r%3===0){n=r/3;mm=3}else if(r<60){n=Math.min(20,r-20>0?r-20:r);mm=1}}
+  if(R()<p)return['dm',n,mm];if(R()<.2)return['dm',0,1];if(n===25)return['dm',R()<.5?25:0,1];
+  const nn=R()<.55?n:nb(n),m2=R()<.8?1:(mm===3?3:2);if(ex&&nn*m2>r)return['dm',0,1];return['dm',nn,m2]},
+ vault:(q,p)=>{const k=S.mode==='battle'?q:0,d=S.codes[Math.min(S.ci[k],4)][S.pos[k]];
+  if(R()<p*(d.m>1?.55:.9)){const mm=d.m>1?d.m:(R()<.1?3:R()<.15?2:1);return['vd',`${d.n}|${mm}`]}return['vd','0']},
+ killer:(q,p)=>{if(S.out[q])return S.rev&&R()<p*.4?['kb',0]:['kd',-1];
+  if(!S.k[q])return R()<p?['kh',R()<.7?1:R()<.5?2:3]:['kd',-1];
+  const opp=others(q).filter(x=>!S.out[x]).sort((x,y)=>S.lv[y]-S.lv[x]);return R()<p&&opp.length?['kd',opp[0]]:['kd',-1]},
+ x01:(q,p)=>{let r=S.rem[q],t=0,op=!S.din||S.inn[q],lastD=false;const dout=S.dout;
+  for(let k=0;k<3;k++){lastD=false;let val=0;
+   if(!op){if(R()<p*.6){op=true;val=40;lastD=true}r-=val;t+=val;continue}
+   if(dout&&(r===50||(r<=40&&r%2===0))){if(R()<p*.55){val=r;lastD=true}else val=R()<.5?(r===50?25:r/2):0}
+   else if(!dout&&r<=20){val=R()<p+.15?r:nb(r)}
+   else if(r>60||!dout){val=R()<p?60:pick([20,20,20,1,5,1,5,3,15,0])}
+   else{let s0=r>40?Math.min(20,r-40>0?r-32:20):(r%2?1:2);if(s0<1||s0>20)s0=20;val=R()<p+.15?s0:nb(s0)}
+   if(val>r&&!dout)val=0;r-=val;t+=val;
+   if(r<0||(dout&&r===1)||r===0)break}
+  return['ok',0,1,String(t),[op,lastD]]},
+};
+function vCricket(){if(!S||S.over||!S.vs||vBusy)return;vBusy=true;$('#area').classList.add('vturn');const q=S.vs.seat,p=(LVL[S.vs.lvl]||LVL.medium).p;let dn=0;
+ const aim=()=>{const opp=others(q),mine=S.m[q],openFor=i=>opp.some(o=>S.m[o][i]<3),maxOpp=Math.max(...opp.map(o=>S.s[o]));
+  for(let i=0;i<7;i++)if(mine[i]>=3&&openFor(i)&&S.s[q]<=maxOpp)return i;
+  for(let i=0;i<7;i++)if(mine[i]<3&&!S.m.every(r=>r[i]>=3))return i;
+  for(let i=0;i<7;i++)if(openFor(i))return i;return 0};
+ const dart=()=>{if(!S||S.over||dn>=3){vBusy=false;render();return}dn++;const i=aim();
+  let marks=R()<p?(i===6?(R()<.75?1:2):(R()<.7?1:R()<.5?2:3)):0;
+  const tap=()=>{if(!S||S.over){vBusy=false;render();return}if(marks>0){marks--;doAct('hit',`${q},${i}`);$('#area').classList.add('vturn');setTimeout(tap,260)}else setTimeout(dart,650)};
+  if(!marks){toast(nm(q)+' missed');setTimeout(dart,650)}else tap()};
+ setTimeout(dart,400)}
+function vsSetup(){if(!VS_GAMES.includes(cur))return'';const vs=vsGet(cur),full=lineup().length>=4,gok=GHOST_GAMES.includes(cur);
+ const seg=(a,list,on)=>`<div class="seg">${list.map(([v,l])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(on)===String(v)}">${l}</button>`).join('')}</div>`;
+ let h=`<div class="opt vsopt"><p>Opponent</p>${seg('vs',[['none','Just us'],['bot','🤖 Bot']].concat(gok?[['ghost','👻 Ghost']]:[]),vs.k)}</div>`;
+ if(vs.k!=='none'&&full)return h+`<p class="note">Bots and ghosts need a free seat. Pick 3 players or fewer on the home screen.</p>`;
+ if(vs.k==='bot')h+=`<div class="opt"><p>Bot level</p>${seg('vsl',Object.entries(LVL).map(([k,o])=>[k,o.n]),vs.lvl)}</div>`;
+ if(vs.k==='ghost'){const runs=ghostRuns(cur);
+  h+=runs.length?`<div class="opt"><p>Race the ghost of…</p><div class="seg ghl">${runs.map((r,ri)=>`<button data-a="vsg" data-v="${r.gi}|${r.si}" aria-pressed="${vs.g===r.gi+'|'+r.si||(ri===0&&!runs.some(x=>vs.g===x.gi+'|'+x.si))}">${esc(r.n)}<small>${dd(r.d)}${r.w?' · won':''}</small></button>`).join('')}</div><p class="note">The ghost replays every dart from that game, with the same settings${cur==='vault'?' and codes':''}.</p></div>`
+   :`<p class="note">No ghosts yet. Ghosts are recorded from games saved from now on: play a game, save it, and it’ll show up here.</p>`}
+ return h}
+function vsChosen(){if(!VS_GAMES.includes(cur)||lineup().length>=4)return null;const vs=vsGet(cur);
+ if(vs.k==='bot')return{k:'bot',lvl:vs.lvl};
+ if(vs.k==='ghost'&&GHOST_GAMES.includes(cur)){const r=ghostRuns(cur).find(r=>vs.g===r.gi+'|'+r.si)||ghostRuns(cur)[0];if(!r)return null;const g=D.games[r.gi];
+  return{k:'ghost',g,si:r.si,darts:String(g.rec[r.si]).split(';').filter(Boolean),won:g.w===r.si,name:g.n[r.si]}}
+ return null}
 
 /* ---------- game intros ---------- */
 const INTRO=(()=>{
@@ -1381,7 +1463,9 @@ $('#area').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
  if(a==='undo')return undo();if(a==='end')return endGame();if(a==='new')return newGame();if(a==='save')return S&&S.over&&save(S.over.w);
  if(a==='opt'){const[k,val]=v.split('|'),o=optsFor(cur);o[k]=isNaN(+val)?val:+val;LS.set('hc-opts-'+cur,o);render();return}
  if(a==='start')return start(optsFor(cur));
- if(!S||S.over)return;T[cur].act(a,v)});
+ if(a==='vs'||a==='vsl'||a==='vsg'){const o=vsGet(cur);o[{vs:'k',vsl:'lvl',vsg:'g'}[a]]=v;LS.set('hc-vs-'+cur,o);render();return}
+ if(!S||S.over)return;if(a==='vbot')return vCricket();
+ if(S.vs&&S.p===S.vs.seat&&cur!=='cricket')return;if(vBusy)return;doAct(a,v)});
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('#back').onclick=()=>{if(!S){location.hash='home';return}
  modal('<div class="big">Clear the board?</div><p>Clearing ends this game without saving. Keep it to pick up where you left off.</p><div class="bar"><button class="go" data-m="y">Clear it</button><button data-m="n">Keep it</button></div>',{y:()=>{S=null;LS.del('hc-live-'+cur);shut();location.hash='home'},n:()=>{shut();location.hash='home'}})};
