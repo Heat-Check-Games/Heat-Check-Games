@@ -80,6 +80,8 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 .cd.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px)}
 .cd.bk>*{display:none}
 .cd.nw{animation:deal .32s ease-out both}
+.cd.fl2{animation:unflip .45s ease-out both}
+@keyframes unflip{from{transform:scaleX(0)}}
 @keyframes deal{from{transform:translate(60px,-80px) rotate(14deg);opacity:0}}
 .msg{text-align:center;font:400 22px/1.2 "Titan One",sans-serif;min-height:34px;margin:8px 0;color:var(--y);text-shadow:-2px 2px 0 var(--ink)}
 .hands{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
@@ -146,7 +148,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:
 const START=1000,KEY='hc-bj';
 const fresh=()=>({bank:START,bet:0,last:0,shoe:[],hands:[],dl:[],ph:'bet',act:0,ins:0,msg:'',st:{h:0,w:0,l:0,p:0,bj:0,peak:START,rebuys:0}});
 let G=LS.get(KEY)||fresh();if(!G.st)G=fresh();
-let busy=false,seen=new Set(),hintTxt='',cid=0;
+let busy=false,seen=new Set(),hintTxt='',cid=0,flipId='';
 const save=()=>LS.set(KEY,G);
 
 /* ---------- cards ---------- */
@@ -179,8 +181,8 @@ function fly(from,to,vals,fade,hide){const a=RC(from),b=RC(to);if(!a||!b||!vals.
 const handBs=i=>`#ph .hand[data-i="${i}"] .bs`;
 
 /* ---------- views ---------- */
-function cardH(c,down){const f=face(c),r=rk(f),s=su(f),red=s==='♥'||s==='♦',id=c.split('|')[1],nw=!seen.has(id+(down?'d':''));seen.add(id+(down?'d':''));
- return `<span class="cd${red?' red':''}${down?' bk':''}${nw?' nw':''}" aria-label="${down?'Face-down card':esc(r+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[s])}"><i>${esc(r)}</i><em>${s}</em></span>`}
+function cardH(c,down){const f=face(c),r=rk(f),s=su(f),red=s==='♥'||s==='♦',id=c.split('|')[1],fl=!down&&id===flipId,nw=!fl&&!seen.has(id+(down?'d':''));seen.add(id+(down?'d':''));if(fl)flipId='';
+ return `<span class="cd${red?' red':''}${down?' bk':''}${nw?' nw':''}${fl?' fl2':''}" aria-label="${down?'Face-down card':esc(r+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[s])}"><i>${esc(r)}</i><em>${s}</em></span>`}
 function totTxt(cs){const {t,soft}=tot(vals(cs));return soft&&t<21?`${t-10} / ${t}`:t}
 function render(){
  $('#bank').textContent=fmt(G.ph==='bet'?G.bank-G.bet:G.bank);$('#betv').textContent=fmt(G.ph==='bet'?G.bet:G.hands.reduce((a,h)=>a+h.bet,0));
@@ -216,18 +218,21 @@ async function deal(){if(busy||!G.bet||G.bet>G.bank)return;
  busy=false;const up=cv(face(G.dl[0]));
  if(up===11&&!isBJ(G.hands[0])){G.ph='ins';save();render();return}
  await afterPeek()}
+async function reveal(){const el=document.querySelector('#dc .cd.bk');
+ if(el&&!RM())await el.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:450,easing:'ease-in',fill:'forwards'}).finished;
+ if(G.dl[1])flipId=G.dl[1].split('|')[1];G.ph='dealer';render();await sleep(500)}
 async function afterPeek(){const up=cv(face(G.dl[0])),dBJ=G.dl.length===2&&tot(vals(G.dl)).t===21;
- if((up===11||up===10)&&dBJ){G.msg='Dealer has blackjack';if(G.ins)G.bank+=G.ins*3;return settle()}
+ if((up===11||up===10)&&dBJ){busy=true;render();await sleep(400);await reveal();await sleep(1000);busy=false;G.msg='Dealer has blackjack';if(G.ins)G.bank+=G.ins*3;return settle()}
  if(G.ins){G.msg='No dealer blackjack. Insurance lost';}
- if(isBJ(G.hands[0]))return settle();
+ if(isBJ(G.hands[0])){busy=true;render();await sleep(400);await reveal();await sleep(1000);busy=false;return settle()}
  G.ph='play';save();render()}
 function next(){const h=G.hands[G.act];h.done=true;hintTxt='';
  if(G.act<G.hands.length-1){G.act++;const n=G.hands[G.act];if(n.c.length<2)n.c.push(draw());if(n.sa){n.done=true;return next()}save();render();return}
  dealerPlay()}
-async function dealerPlay(){busy=true;G.ph='dealer';render();await sleep(450);
+async function dealerPlay(){busy=true;render();await sleep(400);if(G.ph!=='dealer')await reveal();
  const live=G.hands.some(h=>tot(vals(h.c)).t<=21);
- if(live){while(true){const {t}=tot(vals(G.dl));if(t>=17)break;G.dl.push(draw());render();await sleep(500)}}
- busy=false;settle()}
+ if(live){while(true){const {t}=tot(vals(G.dl));if(t>=17)break;G.dl.push(draw());render();await sleep(600)}}
+ await sleep(1000);busy=false;settle()}
 function settle(){const rs=[...document.querySelectorAll('#ph .bs')].map(e=>e.getBoundingClientRect()),dR=$('#dc').getBoundingClientRect();const d=tot(vals(G.dl)).t,dBJ=G.dl.length===2&&d===21;let net=0;G.st.h++;
  for(const h of G.hands){const t=tot(vals(h.c)).t;let k,txt,pay=0;
   if(isBJ(h)&&!dBJ){const bw=Math.floor(h.bet*1.5);pay=h.bet+bw;k='w';txt='Blackjack! +'+fmt(bw);G.st.bj++;G.st.w++}
