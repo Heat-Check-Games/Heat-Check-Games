@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat Check Casino</title>
-<meta name="claude:search" content="A casino game hub with a playable blackjack table where the app deals the cards. Place chip bets, then hit, stand, double or split against the dealer on a green felt table, with a strategy hint button. Chips and session stats are kept between visits. Retro cream poster style with a flame logo and rainbow stripes.">
+<meta name="claude:search" content="A casino game hub with a playable blackjack table where the app deals the cards. Chips fly from your stack to the bet circle, then you hit, stand, double or split against the dealer on a green felt table, with a strategy hint button. Chips and session stats are kept between visits. Retro cream poster style with a flame logo and rainbow stripes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,15 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 .stats b{display:block;font:400 26px "Titan One",sans-serif;color:var(--ink)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--mute)}
 .rules{font-size:13px;color:var(--mute);margin:14px 0 0}
+.ch{display:block;width:34px;height:34px;border-radius:50%;border:3px dashed rgba(255,255,255,.9);box-shadow:0 0 0 2px var(--ink),0 3px 0 2px rgba(0,0,0,.35);flex:none}
+.ch.c1{background:#8b8375}.ch.c5{background:var(--a)}.ch.c25{background:var(--b)}.ch.c100{background:var(--ink);border-color:rgba(239,229,207,.85)}.ch.c500{background:var(--y);border-color:rgba(27,26,23,.6)}
+.stk{display:flex;flex-direction:column-reverse;align-items:center}.stk .ch+.ch{margin-bottom:-29px}
+.rack{display:flex;justify-content:center;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:16px;min-height:74px;padding-top:12px;border-top:2px dashed rgba(239,229,207,.25)}
+.rk{display:flex;flex-direction:column;align-items:center;gap:4px}.rk small{font-weight:700;font-size:12px;color:#cfe3d5;min-height:1.2em}
+.spot{width:120px;height:120px;border-radius:50%;border:3px dashed rgba(239,229,207,.55);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:16px;margin:4px auto;font-weight:700;font-size:13px;color:#cfe3d5;text-align:center}
+.spot b{font:400 18px "Titan One",sans-serif;color:var(--bg)}
+.bs{display:flex;align-items:flex-end;gap:7px;min-height:40px;font-weight:700;font-size:13px;color:#cfe3d5}
+.fly{position:fixed;left:0;top:0;z-index:8;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .25s;max-width:92vw;text-align:center;z-index:9}
 #toast.on{transform:translate(-50%,0)}
 </style>
@@ -112,6 +121,7 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
  <div class="row"><div class="lbl" id="dl">Dealer</div><div class="cards" id="dc"></div></div>
  <div class="msg" id="msg" aria-live="polite"></div>
  <div class="hands" id="ph"></div>
+ <div class="rack" id="rack" aria-label="Your chips"></div>
 </div>
 <div class="ctl" id="ctl"></div>
 <div class="stats" id="stats"></div>
@@ -151,18 +161,37 @@ const draw=()=>{if(!G.shoe.length)newShoe();return G.shoe.pop()+'|'+(++cid)};
 const face=c=>c.split('|')[0];
 const vals=cs=>cs.map(face);
 
+/* ---------- chips ---------- */
+const DEN=[500,100,25,5,1];
+function brk(n){n=Math.max(0,Math.floor(n));const o=[];for(const d of DEN)while(n>=d&&o.length<60){o.push(d);n-=d}return o}
+const disc=v=>`<span class="ch c${v}"></span>`;
+const stack=(n,max=12)=>{const c=brk(n);return c.length?`<span class="stk">${c.slice(0,max).map(disc).join('')}</span>`:''};
+function rack(n){const c=brk(n),g={};c.forEach(v=>g[v]=(g[v]||0)+1);
+ return DEN.filter(d=>g[d]).map(d=>`<span class="rk" data-v="${d}"><span class="stk">${Array.from({length:Math.min(g[d],10)},()=>disc(d)).join('')}</span><small>${g[d]>1?'×'+g[d]:''}</small></span>`).join('')||'<small style="color:#cfe3d5;font-weight:700">No chips left</small>'}
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RC=x=>{if(typeof x==='string')x=document.querySelector(x);return x&&x.getBoundingClientRect?x.getBoundingClientRect():x};
+function fly(from,to,vals,fade,hide){const a=RC(from),b=RC(to);if(!a||!b||!vals.length||RM())return Promise.resolve();
+ const he=typeof hide==='string'?document.querySelector(hide):hide;if(he)he.style.visibility='hidden';
+ return Promise.all(vals.slice(0,10).map((v,i)=>{const e=document.createElement('span');e.className='ch fly c'+v;document.body.append(e);
+  const x0=a.left+a.width/2-17,y0=a.top+a.height/2-17-i*5,x1=b.left+b.width/2-17,y1=b.top+b.height/2-17-i*5;
+  const an=e.animate([{transform:`translate(${x0}px,${y0}px)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-50}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px)`,opacity:fade?0:1}],{duration:500,delay:i*60,easing:'ease-in-out',fill:'both'});
+  return an.finished.then(()=>e.remove(),()=>e.remove())})).then(()=>{if(he)he.style.visibility=''})}
+const handBs=i=>`#ph .hand[data-i="${i}"] .bs`;
+
 /* ---------- views ---------- */
 function cardH(c,down){const f=face(c),r=rk(f),s=su(f),red=s==='♥'||s==='♦',id=c.split('|')[1],nw=!seen.has(id+(down?'d':''));seen.add(id+(down?'d':''));
  return `<span class="cd${red?' red':''}${down?' bk':''}${nw?' nw':''}" aria-label="${down?'Face-down card':esc(r+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[s])}"><i>${esc(r)}</i><em>${s}</em></span>`}
 function totTxt(cs){const {t,soft}=tot(vals(cs));return soft&&t<21?`${t-10} / ${t}`:t}
 function render(){
- $('#bank').textContent=fmt(G.bank);$('#betv').textContent=fmt(G.ph==='bet'?G.bet:G.hands.reduce((a,h)=>a+h.bet,0));
+ $('#bank').textContent=fmt(G.ph==='bet'?G.bank-G.bet:G.bank);$('#betv').textContent=fmt(G.ph==='bet'?G.bet:G.hands.reduce((a,h)=>a+h.bet,0));
  const hide=G.ph==='play'||G.ph==='ins';
  $('#dc').innerHTML=G.dl.map((c,i)=>cardH(c,hide&&i===1)).join('');
  $('#dl').innerHTML=G.dl.length?`Dealer<b>${hide?tot(vals([G.dl[0]])).t:totTxt(G.dl)}</b>`:'Dealer';
  $('#msg').textContent=G.msg;
  const multi=G.hands.length>1;$('#ph').className='hands'+(multi?' multi':'');
- $('#ph').innerHTML=G.hands.map((h,i)=>`<div class="hand${i===G.act&&G.ph==='play'?' on':''}"><div class="cards">${h.c.map(c=>cardH(c)).join('')}</div><div class="lbl">${multi?'Hand '+(i+1):'You'}<b>${totTxt(h.c)}</b></div>${h.res?`<span class="tag ${h.res.k}">${esc(h.res.t)}</span>`:`<span class="tag">Bet ${fmt(h.bet)}</span>`}</div>`).join('');
+ $('#ph').innerHTML=G.ph==='bet'?`<div class="spot" id="bspot"><span id="bstk">${stack(G.bet)}</span>${G.bet?`<b>${fmt(G.bet)}</b>`:'Place your bet'}</div>`:
+  G.hands.map((h,i)=>`<div class="hand${i===G.act&&G.ph==='play'?' on':''}" data-i="${i}"><div class="cards">${h.c.map(c=>cardH(c)).join('')}</div><div class="lbl">${multi?'Hand '+(i+1):'You'}<b>${totTxt(h.c)}</b></div>${h.res?`<span class="tag ${h.res.k}">${esc(h.res.t)}</span>`:`<span class="bs">${stack(h.bet)}<span>${fmt(h.bet)}</span></span>`}</div>`).join('');
+ $('#rack').innerHTML=rack(G.ph==='bet'?G.bank-G.bet:G.bank);
  ctl();stats();
  $('#bjsum').textContent=G.st.h?`${fmt(G.bank)} chips · ${G.st.h} hands played`:'1,000 chips to start'}
 function ctl(){const c=$('#ctl');
@@ -199,7 +228,7 @@ async function dealerPlay(){busy=true;G.ph='dealer';render();await sleep(450);
  const live=G.hands.some(h=>tot(vals(h.c)).t<=21);
  if(live){while(true){const {t}=tot(vals(G.dl));if(t>=17)break;G.dl.push(draw());render();await sleep(500)}}
  busy=false;settle()}
-function settle(){const d=tot(vals(G.dl)).t,dBJ=G.dl.length===2&&d===21;let net=0;G.st.h++;
+function settle(){const rs=[...document.querySelectorAll('#ph .bs')].map(e=>e.getBoundingClientRect()),dR=$('#dc').getBoundingClientRect();const d=tot(vals(G.dl)).t,dBJ=G.dl.length===2&&d===21;let net=0;G.st.h++;
  for(const h of G.hands){const t=tot(vals(h.c)).t;let k,txt,pay=0;
   if(isBJ(h)&&!dBJ){const bw=Math.floor(h.bet*1.5);pay=h.bet+bw;k='w';txt='Blackjack! +'+fmt(bw);G.st.bj++;G.st.w++}
   else if(t>21){k='l';txt='Bust −'+fmt(h.bet);G.st.l++}
@@ -207,14 +236,18 @@ function settle(){const d=tot(vals(G.dl)).t,dBJ=G.dl.length===2&&d===21;let net=
   else if(d>21||t>d){pay=h.bet*2;k='w';txt='Win +'+fmt(h.bet);G.st.w++}
   else if(t===d){pay=h.bet;k='p';txt='Push';G.st.p++}
   else{k='l';txt='Lose −'+fmt(h.bet);G.st.l++}
-  G.bank+=pay;net+=pay-h.bet;h.res={k,t:txt}}
+  G.bank+=pay;net+=pay-h.bet;h.res={k,t:txt,pay}}
  if(G.ins&&!dBJ)net-=G.ins;
  if(!G.msg||G.msg.startsWith('No dealer'))G.msg=d>21?'Dealer busts!':net>0?'You win '+fmt(net):net<0?'You lose '+fmt(-net):'Push';
- G.st.peak=Math.max(G.st.peak,G.bank);G.ph='done';G.ins=0;save();render()}
+ G.st.peak=Math.max(G.st.peak,G.bank);G.ph='done';G.ins=0;save();render();
+ G.hands.forEach((h,i)=>{const r=rs[i];if(!r||!h.res)return;const won=Math.floor(h.res.pay-h.bet);
+  if(h.res.k==='w')fly(dR,r,brk(won)).then(()=>fly(r,'#rack',brk(h.res.pay),false,'#rack'));
+  else if(h.res.k==='p')fly(r,'#rack',brk(h.bet),false,'#rack');
+  else fly(r,dR,brk(h.bet),true)})}
 function hit(){const h=G.hands[G.act];h.c.push(draw());hintTxt='';const t=tot(vals(h.c)).t;save();render();if(t>=21)setTimeout(next,t>21?650:350)}
-function dbl(){const h=G.hands[G.act];if(G.bank<h.bet)return;G.bank-=h.bet;h.bet*=2;h.c.push(draw());save();render();setTimeout(next,650)}
+function dbl(){const h=G.hands[G.act];if(G.bank<h.bet)return;const amt=h.bet,i=G.act;G.bank-=amt;h.bet*=2;h.c.push(draw());save();render();fly('#rack',handBs(i),brk(amt),false,handBs(i));setTimeout(next,750)}
 function split(){const h=G.hands[G.act];if(G.bank<h.bet)return;G.bank-=h.bet;const aces=rk(face(h.c[0]))==='A';
- const nh={c:[h.c.pop()],bet:h.bet,sp:1,sa:aces};h.sp=1;h.sa=aces;h.c.push(draw());G.hands.splice(G.act+1,0,nh);hintTxt='';save();render();
+ const nh={c:[h.c.pop()],bet:h.bet,sp:1,sa:aces};h.sp=1;h.sa=aces;h.c.push(draw());G.hands.splice(G.act+1,0,nh);hintTxt='';save();render();fly('#rack',handBs(G.act+1),brk(nh.bet),false,handBs(G.act+1));
  if(aces)setTimeout(next,500)}
 
 /* ---------- strategy hint (6 decks, dealer stands on soft 17, double after split) ---------- */
@@ -237,9 +270,9 @@ function advice(){const h=G.hands[G.act],cs=vals(h.c),{t,soft}=tot(cs),u=cv(face
 
 /* ---------- events ---------- */
 $('#ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const id=b.id;
- if(b.dataset.chip){const v=+b.dataset.chip;if(G.bet+v<=G.bank){G.bet+=v;save();render()}return}
- if(id==='clr'){G.bet=0;save();render()}
- else if(id==='rebet'){G.bet=G.last;save();render()}
+ if(b.dataset.chip){const v=+b.dataset.chip;if(G.bet+v<=G.bank){const r=b.getBoundingClientRect();G.bet+=v;save();render();fly(r,'#bstk',[v],false,'#bstk')}return}
+ if(id==='clr'){const r=RC('#bstk'),v=brk(G.bet);G.bet=0;save();render();fly(r,'#rack',v,false,'#rack')}
+ else if(id==='rebet'){G.bet=G.last;save();render();fly('#rack','#bstk',brk(G.bet),false,'#bstk')}
  else if(id==='deal')deal();
  else if(id==='again'){G.bet=G.last;G.hands=[];G.dl=[];G.msg='';G.ph='bet';deal()}
  else if(id==='newbet'){G.hands=[];G.dl=[];G.msg='';G.ph='bet';G.bet=0;save();render()}
