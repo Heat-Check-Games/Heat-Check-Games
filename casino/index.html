@@ -57,7 +57,7 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 </style>
 <section id="home">
 <div class="tiles">
-<a class="tile big" href="#blackjack"><b class="t">Blackjack</b><span>The app deals. Beat the dealer to 21 without going over.</span><small id="bjsum">1,000 chips to start</small><span class="fan" aria-hidden="true"><span class="cd ace"><i>A<small>♠</small></i><em>♠</em></span><span class="cd red face"><i>K<small>♥</small></i><svg viewBox="0 0 60 86" aria-hidden="true"><use href="#fK"/></svg></span></span></a>
+<a class="tile big" href="#blackjack"><b class="t">Blackjack</b><span>The app deals. Beat the dealer to 21 without going over.</span><small id="bjsum">1,000 chips to start</small><span class="fan" aria-hidden="true"><span class="cd ace"><i>A<small>♠</small></i><em>♠</em></span><span class="cd red face"><i>K<small>♥</small></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fK"/></svg></span></span></a>
 <div class="tile soon"><b class="t">Roulette</b><span>Red, black, or your lucky number.</span><small>Coming soon</small></div>
 <div class="tile soon"><b class="t">Poker</b><span>Texas Hold’em with friends.</span><small>Coming soon</small></div>
 </div>
@@ -77,7 +77,10 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 .cd i{position:absolute;left:6px;top:3px;font:400 18px/1 "Titan One",sans-serif;font-style:normal}
 .cd em{font-style:normal;line-height:1}
 .cd.red{color:var(--a)}
-.cd.face svg{position:absolute;left:5px;right:5px;top:5px;bottom:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
+.cd.face{overflow:hidden}
+.cd.face svg{position:absolute;left:14%;top:17%;width:80%;height:58%}
+.cd.face::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:11px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
+.tile.big .fan .cd.face::after{bottom:5px;height:8px}
 .cd.face i,.cd.ace i{z-index:1;background:#fffdf6;padding:0 2px 2px 0;border-radius:4px;text-align:center}
 .cd.face i small,.cd.ace i small{display:block;font:400 11px/1 Archivo,sans-serif}
 .cd.ace{background:radial-gradient(circle at 35% 28%,#fff3c4,#f6cf5c 38%,#e3a21f 75%,#b9780a);border-color:#6b4a06}
@@ -137,29 +140,12 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 <div class="foot"><span>Chips save on this phone.</span><button class="ghost" id="reset">Reset chips</button></div>
 <p class="rules">6 decks · dealer stands on soft 17 · blackjack pays 3 to 2 · double on any two cards · split up to 4 hands · split aces get one card · insurance pays 2 to 1.</p>
 </section>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<g id="hK" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
- <path d="M21 15 L22 7 L26 11 L30 5 L34 11 L38 7 L39 15 Z"/><circle cx="30" cy="5" r="1"/>
- <path d="M24 16 Q24 25 30 26 Q36 25 36 16"/><path d="M27 20 h1.5 M31.5 20 h1.5"/><path d="M26 23 Q30 31 34 23"/>
- <path d="M10 43 L13 35 Q17 29 30 28 Q43 29 47 35 L50 43"/><path d="M18 33 L42 43"/><path d="M22 36 l2 1 M28 38.5 l2 1 M34 41 l2 1"/>
- <path d="M47 4 L47 34"/><path d="M43 27 h8"/><path d="M45 4 L47 1 L49 4"/><circle cx="47" cy="37" r="2.2"/>
-</g>
-<g id="hQ" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
- <path d="M23 14 L25 8 L28 12 L30 7 L32 12 L35 8 L37 14 Z"/><circle cx="25" cy="7" r=".9"/><circle cx="30" cy="5.8" r=".9"/><circle cx="35" cy="7" r=".9"/>
- <path d="M23 15 Q20 24 22 32 M37 15 Q40 24 38 32"/><path d="M25 16 Q25 25 30 26 Q35 25 35 16"/><path d="M27.5 20 h1 M31.5 20 h1"/><path d="M28.5 23.5 Q30 24.5 31.5 23.5"/>
- <path d="M10 43 L13 36 Q17 30 30 29 Q43 30 47 36 L50 43"/><path d="M42 31 L18 43"/><path d="M24 33 Q30 37 36 33"/>
- <path d="M14 38 L14 10"/><path d="M14 18 Q9 16 9 12 M14 24 Q19 22 19 18 M14 30 Q9 28 9 24"/><circle cx="14" cy="7.5" r="2.6"/><circle cx="14" cy="7.5" r=".8"/>
-</g>
-<g id="hJ" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
- <path d="M21 15 Q22 7 31 7 Q39 8 39 15 Z"/><path d="M21 15 h18"/><path d="M33 8 Q41 2 47 5 Q41 6 36 10"/>
- <path d="M24 16 Q24 25 30 26 Q36 25 36 16"/><path d="M27 20 h1.5 M31.5 20 h1.5"/><path d="M28 23.5 Q30 25 32 23.5"/>
- <path d="M10 43 L13 35 Q17 29 30 28 Q43 29 47 35 L50 43"/><path d="M22 31 L30 43 L38 31"/><circle cx="30" cy="36" r="1"/>
- <path d="M13 40 L13 6"/><path d="M13 6 Q20 9 13 16 Q8 11 13 6 Z"/>
-</g>
-<symbol id="fK" viewBox="0 0 60 86"><use href="#hK"/><use href="#hK" transform="rotate(180 30 43)"/><path d="M8 46 L52 40" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
-<symbol id="fQ" viewBox="0 0 60 86"><use href="#hQ"/><use href="#hQ" transform="rotate(180 30 43)"/><path d="M8 46 L52 40" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
-<symbol id="fJ" viewBox="0 0 60 86"><use href="#hJ"/><use href="#hJ" transform="rotate(180 30 43)"/><path d="M8 46 L52 40" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pf"><path d="M70 38 L73 52 L86 65 L75 69 Q78 84 64 88 Q56 90 50 89" fill="none" stroke="#1b1a17" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="hr"><path d="M22 37 H47 V68 Q47 94 26 94 Q7 94 7 80 Q7 65 23 67 Q28 67 28 60 Z" fill="currentColor"/></g>
+<symbol id="fQ" viewBox="0 0 100 100"><use href="#hr"/><use href="#pf"/><circle cx="62" cy="51" r="4.5" fill="#1b1a17"/><path d="M22 10 H78 L68 30 H32 Z" fill="#f2a81d" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/><path d="M36 17 H64 L60 24 H40 Z" fill="#fffdf6"/></symbol>
+<symbol id="fJ" viewBox="0 0 100 100"><use href="#hr"/><use href="#pf"/><path d="M55 49 Q61 46 67 49 Q61 52 55 49 Z" fill="#1b1a17" stroke="#1b1a17" stroke-width="2"/><path d="M24 22 Q52 22 74 12 Q72 4 80 3 Q90 3 89 13 Q88 22 78 32 H28 Z" fill="#f2a81d" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="fK" viewBox="0 0 100 100"><use href="#hr"/><use href="#pf"/><path d="M55 49 Q61 46 67 49 Q61 52 55 49 Z" fill="#1b1a17" stroke="#1b1a17" stroke-width="2"/><path d="M64 74 Q72 75 77 69 Q79 79 66 80 Z" fill="#1b1a17"/><path d="M20 33 V12 L35 22 L50 5 L65 22 L80 12 V33 Z" fill="#f2a81d" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <div id="toast" role="status"></div>
 <script>
@@ -213,7 +199,7 @@ const handBs=i=>`#ph .hand[data-i="${i}"] .bs`;
 
 /* ---------- views ---------- */
 function cardH(c,down){const f=face(c),r=rk(f),s=su(f),red=s==='♥'||s==='♦',id=c.split('|')[1],fl=!down&&id===flipId,nw=!fl&&!seen.has(id+(down?'d':''));seen.add(id+(down?'d':''));if(fl)flipId='';
- const fc=['J','Q','K'].includes(r),ac=r==='A';return `<span class="cd${red?' red':''}${fc?' face':''}${ac?' ace':''}${down?' bk':''}${nw?' nw':''}${fl?' fl2':''}" aria-label="${down?'Face-down card':esc({J:'Jack',Q:'Queen',K:'King',A:'Ace'}[r]||r)+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[s]}"><i>${esc(r)}${fc||ac?`<small>${s}</small>`:''}</i>${fc?`<svg viewBox="0 0 60 86" aria-hidden="true"><use href="#f${r}"/></svg>`:`<em>${s}</em>`}</span>`}
+ const fc=['J','Q','K'].includes(r),ac=r==='A';return `<span class="cd${red?' red':''}${fc?' face':''}${ac?' ace':''}${down?' bk':''}${nw?' nw':''}${fl?' fl2':''}" aria-label="${down?'Face-down card':esc({J:'Jack',Q:'Queen',K:'King',A:'Ace'}[r]||r)+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[s]}"><i>${esc(r)}${fc||ac?`<small>${s}</small>`:''}</i>${fc?`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#f${r}"/></svg>`:`<em>${s}</em>`}</span>`}
 function totTxt(cs){const {t,soft}=tot(vals(cs));return soft&&t<21?`${t-10} / ${t}`:t}
 function render(){
  $('#bank').textContent=fmt(G.ph==='bet'?G.bank-G.bet:G.bank);$('#betv').textContent=fmt(G.ph==='bet'?G.bet:G.hands.reduce((a,h)=>a+h.bet,0));
