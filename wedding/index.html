@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding venue shortlist</title>
+<meta name="claude:search" content="An interactive wedding venue comparison page with photo galleries and tour dates for five Chicago-area venues. Set the wedding date, guest count, bar hours and ceremony, pick each venue's package, and see estimated costs side by side as bars and itemized breakdowns. Each venue has a collapsible checklist of tour questions with notes and items to clarify, plus a notes box that saves automatically. A second tab compares caterers with typical prices and an estimate for the guest count. Warm cream styling with rust, burnt orange, ochre, olive and teal accents, one per venue with full-bleed photo galleries and a lightbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4e8d6,#12282b);--ink:light-dark(#2a1d12,#f4e8d6);--soft:light-dark(#6e5a43,#b9c8c4);--plum:#143a3f;--card:light-dark(#fbf4e8,#1a3337);--line:light-dark(#e3cfb1,#2d4a4d);--coral:light-dark(#b8501d,#e8873a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--soft);max-width:46ch;margin:12px 0 22px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inputs label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.inputs input,.inputs select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+.inputs .chk{display:flex;align-items:center;gap:10px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;color:var(--ink);cursor:pointer}
+.inputs .sub{grid-column:1/-1;margin:10px 0 -4px;font-weight:700;color:var(--ink)}
+.inputs .chk input{width:20px;height:20px;accent-color:#1f5c63}
+.bars{display:grid;gap:14px;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center;text-decoration:none}
+.bar b{font-weight:700;font-size:15px}
+.bar small{display:block;color:var(--soft);font-size:13px}
+.track{display:block;position:relative;height:38px;background:light-dark(#eadcc4,#1f3a3d);border-radius:8px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--c);border-radius:8px;transition:width .4s}
+.bar:hover .fill,.bar:focus-visible .fill{filter:brightness(1.12)}
+.amt{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:700;color:#fff;white-space:nowrap}
+.amt.out{color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.hero h2{font-size:22px;margin-bottom:14px;color:light-dark(#1f5c63,#8fc3c6)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr)}.bar small{display:inline;margin-left:6px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Wedding venue shortlist</h1>
+      <p>Five venues, priced for your date and guest count. Change the details here, pick packages below, and every estimate updates.</p>
+      <form class="inputs" id="f" onsubmit="return false">
+        <label>Wedding date<input type="date" id="date" value="2028-05-27"></label>
+        <label>Guests<input type="number" id="guests" min="10" max="400" step="5" value="150"></label>
+        <label>Bar hours<input type="number" id="hours" min="2" max="8" step="1" value="5"></label>
+        <label>Ceremony<span class="chk"><input type="checkbox" id="cer" checked> On-site</span></label>
+        <p class="sub">Estimates where a venue has no price</p>
+        <label>Catering, per plate<input type="number" id="plate" min="0" step="5" value="130"></label>
+        <label>Alcohol you buy, per drink<input type="number" id="drink" min="0" step="0.25" value="3.5"></label>
+        <label>Bartender, per hour<input type="number" id="bt" min="0" step="5" value="50"></label>
+        <label>Day-of coordinator, if required<input type="number" id="coord" min="0" step="100" value="1500"></label>
+      </form>
+      <p class="note" id="day"></p>
+    </div>
+    <div>
+      <h2>Estimated cost so far</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note">Before sales tax. Where a venue doesn't price catering, alcohol or bartenders, the bars use the estimates on the left; anything still unpriced is listed under each venue.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:0 max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;text-decoration:none;font-weight:700;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:light-dark(#1f5c63,#8fc3c6)}
+.tabs small{font-weight:500;font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+<nav class="tabs" aria-label="Sections"><a href="#venues" id="tab-venues">Venues <small>5</small></a><a href="#catering" id="tab-catering">Catering <small id="cat-count"></small></a></nav>
+<div id="view-venues">
+<style>
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:clamp(140px,22vw,260px)}
+.strip a{position:relative;overflow:hidden;display:block;background:var(--plum)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.strip a:hover img{transform:scale(1.05)}
+.strip span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(10,30,32,.85));color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:clamp(14px,1.6vw,19px);line-height:1.15}
+.strip .ph{display:grid;place-items:center;height:100%;background:#2c5d62;color:#f4e8d6;font-family:"Playfair Display",Georgia,serif;font-size:22px;text-align:center;padding:12px}
+@media(max-width:600px){.strip{grid-template-columns:repeat(5,70vw);overflow-x:auto;scroll-snap-type:x mandatory}.strip a{scroll-snap-align:start}}
+</style>
+<nav class="strip" id="strip" aria-label="Venues"></nav>
+
+<style>
+.venue{border-bottom:1px solid var(--line)}
+.venue:nth-of-type(even){background:var(--card)}
+.venue .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px)}
+.venue h2,.venue .facts b{color:light-dark(var(--c),var(--c2))}
+.venue h2{font-size:clamp(30px,4vw,44px)}
+.where{color:var(--soft);margin:6px 0 14px}
+.tour{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:6px 14px;border-radius:99px;background:light-dark(var(--c),var(--c2));color:light-dark(#fff,#12282b);font-weight:700;font-size:15px}
+.tour.past{background:transparent;color:var(--soft);border:1px solid var(--line);font-weight:500}
+.strip em{display:block;font-family:Karla,sans-serif;font-style:normal;font-size:13px;opacity:.9;margin-top:2px}
+.gal{position:relative}
+.scroller{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller button{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:#000;cursor:zoom-in;border-radius:14px;overflow:hidden;aspect-ratio:3/2}
+.scroller img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 72px;height:52px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-current=true]{border-color:var(--coral)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.arrow{position:absolute;top:calc(50% - 32px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,244,232,.92);color:#143a3f;font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.nophoto{aspect-ratio:3/2;border-radius:14px;background:var(--plum);color:#f4e8d6;display:grid;place-items:center;text-align:center;padding:24px}
+.nophoto h3{font-size:30px;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{font-size:15px}
+.facts b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;line-height:1.2}
+.opts{display:grid;gap:10px;margin:4px 0 18px}
+.opts label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.opts select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.cost{list-style:none;margin:0;padding:0}
+.cost li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cost li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cost .est span:first-child::after{content:" (estimate)";color:var(--soft);font-size:14px}
+.cost .est span:last-child{color:var(--soft)}
+.cost .tot{border:0;font-weight:700;font-size:20px;padding-top:12px}
+.cost .tot span:last-child{color:var(--coral)}
+.missing{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.missing span{font-size:13px;border:1px dashed var(--soft);border-radius:99px;padding:4px 10px}
+.flags{margin:12px 0 0;padding-left:18px;color:var(--coral);font-size:15px}
+.src{font-size:14px;color:var(--soft);margin-top:16px}
+@media(max-width:820px){.venue .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.qa{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-top:8px}
+.venue:nth-of-type(even) .qa{background:var(--card)}
+.qa summary{cursor:pointer;padding:16px 18px;font-family:"Playfair Display",Georgia,serif;font-size:22px;display:flex;justify-content:space-between;gap:12px;align-items:center;list-style:none;min-height:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:Karla,sans-serif;font-size:26px;color:light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6))}
+.qa[open] summary::after{content:"\2013"}
+.qa summary small{font-family:Karla,sans-serif;font-size:14px;color:var(--soft);margin-left:auto}
+.qa .in{padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 36px}
+.qa h4{font-size:15px;margin:14px 0 6px;color:light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6))}
+.qa ul{margin:0;padding-left:18px;font-size:15px}.qa li{margin-bottom:6px}
+.qa .ask{grid-column:1/-1}
+.qa .ask ol{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:36px}
+.qa .ask li{break-inside:avoid;margin-bottom:4px}
+.qa label{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:6px 0;cursor:pointer}
+.qa input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6))}
+.qa input:checked+span{color:var(--soft);text-decoration:line-through}
+.qa .tip{font-size:14px;color:var(--soft);font-style:italic}
+.allq{background:var(--card)}.allq h2{font-size:clamp(28px,3.6vw,40px);color:light-dark(#1f5c63,#8fc3c6)}
+.allq p{max-width:70ch;color:var(--soft)}
+.allq .qa{--c:#1f5c63;--c2:#8fc3c6;background:var(--bg)}
+.cats{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.cats li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,2.4fr);gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cats b{font-weight:700}.cats .pr{font-weight:700;color:light-dark(var(--c),var(--c2))}
+.cats small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+@media(max-width:700px){.cats li{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:700}
+.notes{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:light-dark(#fffaf1,#1f383c)}
+.notes h3{font-size:22px;margin:0 0 4px}
+.notes p.h{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.notes textarea{display:block;width:100%;min-height:130px;font:16px/1.5 Karla,system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.notes textarea:focus-visible{outline:3px solid light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6));outline-offset:1px}
+.notes .st{font-size:13px;color:var(--soft);margin:6px 0 0;min-height:1.2em}
+.allq .notes{margin-top:20px;--c:#1f5c63;--c2:#8fc3c6}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.mgrid .box+.box{margin-top:0}
+.mbox h4{display:block}
+.mp{display:block;margin-top:4px;font-family:Karla,sans-serif;font-weight:700;font-size:18px;color:light-dark(var(--c),var(--c2));white-space:nowrap}.mp small{font-weight:400;font-size:13px;color:var(--soft)}
+.mbox.sel{border:2px solid light-dark(var(--c),var(--c2))}
+.mbox.sel .mp::after{content:"Selected";display:inline-block;vertical-align:2px;margin-left:10px;font-size:12px;font-weight:700;color:light-dark(#fff,#12282b);background:light-dark(var(--c),var(--c2));border-radius:99px;padding:2px 9px}
+.qa .in2{padding:4px 18px 20px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 32px;align-items:start}
+@media(max-width:900px){.qa .in2{grid-template-columns:minmax(0,1fr)}}
+.qa h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);margin:6px 0 10px}
+.qa h4 small{font-family:Karla,sans-serif;font-size:14px;color:var(--soft);font-weight:400;margin-left:8px}
+.ql{list-style:none;margin:0;padding:0;counter-reset:q}
+.ql li{counter-increment:q;border-top:1px solid var(--line)}
+.ql li:last-child{border-bottom:1px solid var(--line)}
+.ql label{display:grid;grid-template-columns:24px 28px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 4px;cursor:pointer;font-size:15px;line-height:1.5}
+.ql label:hover{background:light-dark(rgba(0,0,0,.025),rgba(255,255,255,.04))}
+.ql label::before{content:counter(q);grid-column:2;grid-row:1;font-weight:700;color:light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6));text-align:right;font-variant-numeric:tabular-nums}
+.ql input{grid-column:1;grid-row:1;width:22px;height:22px;margin:0;accent-color:light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6))}
+.ql .t{grid-column:3;grid-row:1}
+.ql .t strong{display:block;font-weight:700;color:var(--ink)}
+.ql .t span{display:block;color:var(--soft);margin-top:2px}
+.ql input:checked~.t{text-decoration:line-through;opacity:.55}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px;background:light-dark(#fffaf1,#1f383c)}
+.box+.box{margin-top:16px}
+.box h4{font-size:18px;margin-top:0}
+.box ul{list-style:none;padding:0;margin:0}
+.box li{font-size:14.5px;line-height:1.5;padding:8px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0;padding-top:0}
+.qa .tip{margin:8px 0 10px}
+</style>
+<main id="venues"></main>
+<section class="band allq" id="all-venues"><div class="wrap"><h2>Questions for every venue</h2><p id="intro"></p><div id="allq"></div></div></section>
+
+</div>
+<div id="view-catering" hidden>
+<style>
+.cat{border-bottom:1px solid var(--line)}
+.cat .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+@media(max-width:860px){.cat .wrap{grid-template-columns:minmax(0,1fr)}}
+.cat h2{font-size:clamp(30px,4vw,44px);color:light-dark(var(--c),var(--c2))}
+.cat .rate{font-weight:700;margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.chips li{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--card)}
+.cat h3{font-size:20px;margin:22px 0 8px}
+.cat ul.l{margin:0;padding-left:18px}.cat ul.l li{margin-bottom:6px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 28px}
+.pbox{border:1px solid var(--line);border-radius:14px;padding:18px;background:light-dark(#fffaf1,#1f383c)}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.prow .tr{height:12px;border-radius:6px;background:light-dark(#eadcc4,#2d4a4d);overflow:hidden}
+.prow .tr i{display:block;height:100%;background:light-dark(var(--c),var(--c2))}
+.prow b{font-variant-numeric:tabular-nums}
+.est{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.est .big{font-family:"Playfair Display",Georgia,serif;font-size:34px;font-weight:600;color:light-dark(var(--c),var(--c2));line-height:1.1}
+.est p,.pbox p.n{font-size:14px;color:var(--soft);margin:6px 0 0}
+.cat .notes{grid-column:1/-1}
+.cat .links a{display:block;margin:4px 0}
+.catintro p{max-width:70ch;color:var(--soft);margin:8px 0 0}.catintro h2{font-size:clamp(30px,4vw,44px)}
+</style>
+<section class="band catintro"><div class="wrap"><h2>Caterers</h2><p>Caterers you're considering, with typical prices and an estimate for your guest count. Estimates use the guest count at the top of the page and are before tax, service charge and rentals.</p></div></section>
+<div id="caterers"></div>
+</div>
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(8,22,24,.9)}
+dialog img{max-height:84vh;width:auto;margin-inline:auto;border-radius:8px}
+dialog p{color:#f4e8d6;text-align:center;margin:10px 0 0}
+.lbx{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fbf4e8;color:#143a3f;font-size:24px;cursor:pointer}
+dialog .arrow{position:fixed;top:50%}
+footer{background:var(--card);color:var(--soft);border-top:1px solid var(--line);font-size:14px}
+footer p{max-width:70ch;margin:0 0 8px}
+</style>
+<dialog id="lb"><button class="lbx" id="lbx" aria-label="Close">×</button><button class="arrow l" id="lbp" aria-label="Previous photo">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="arrow r" id="lbn" aria-label="Next photo">›</button></dialog>
+
+<footer class="band"><div class="wrap">
+<p>Estimates follow the same math as your venue comparison sheet, using each venue's brochure or website prices. Photos come from the venues' brochures, plus the Cheney Mansion photos you saved. Quotes you enter in the sheet (catering, venue fees, minimums) aren't pulled in here.</p>
+<p>Sales tax, gratuity and anything a venue only quotes on request are not included.</p>
+<p>Estimates for venues without pricing: catering at your $130 per plate; alcohol you buy yourself at one drink per guest per hour, about $3.50 a drink; bartenders at about $50 an hour each, one per 50 guests, for the bar hours plus an hour of setup and breakdown; a $1,500 day-of coordinator where the venue requires one and doesn't provide it. Change any of these at the top.</p>
+<p>Tour questions: your Wedding Venues notes, expanded with <a href="https://www.herecomestheguide.com/wedding-ideas/questions-to-ask-your-wedding-venue">Here Comes The Guide’s venue questions</a> and <a href="https://www.theknot.com/content/wedding-venue-site-tour-questions-to-ask">The Knot’s 64 venue tour questions</a>.</p>
+</div></footer>
+
+<script type="application/json" id="qadata">{"intro": "Ask every venue to provide an itemized, written estimate for the same wedding scenario (date/season, guest count, ceremony, cocktail hour, dinner, dancing and bar hours).", "river-room": {"notes": ["Rental: Friday $9,000; Saturday $13,000. Ceremony at the venue is +$500.", "Listed inclusions: 1,200-sq.-ft. outdoor deck, private suite/green room, room-divider curtains, dimmable chandeliers, 10 round tables and chairs, 20 farm tables, glassware, champagne bookcase, metal arch/arbor ceremony backdrops, house sound system, projector/screen, on-site venue manager, room flip, one-hour rehearsal run by coordinator, bathrooms, Wi-Fi and free parking.", "Outside catering is allowed. Preferred caterers are recommended; other caterers may be considered case by case. Preferred vendors are also recommended for DJ, florist and photographer.", "Wedding coordinator is required and is an additional cost.", "Bar packages: Bronze $56/person (5 hours) or $61 (6); Silver $61/$66; Gold $69/$75. Gold notes Hendrick’s and Woodford; package details and included mixers are in your notes.", "For 100+ guests or cash bar: bartender $43/hour (3-hour minimum; one per additional 50 guests); busser $28/hour (3-hour minimum; one per additional 100 guests). Satellite bar required at 175+ guests ($500).", "Deposit is collected at signing and is based on 50% of space rental and 50% of estimated beverage-package costs. Beverage package, final guest count and final payment due two weeks before.", "Required event liability insurance: $1M–$2M limit; estimated cost in notes is $175. Latest end time midnight, plus one hour for cleanup. Notes state “no noise ordinance.”", "Add-ons noted: Feather and Tail getting-ready/after-party option, satellite bar/extra bar staff, uplighting/disco ball, valet, heat lamps, s’mores/fire pit and brewery buyout."], "clarify": [], "qs": ["What is the correct all-in rental fee for our date, and how many hours are included for vendor load-in, ceremony, reception and breakdown? What are overtime charges?", "For our guest count, what is the exact required coordinator role? What does the coordinator do, how many hours are included, and what is the full cost? Can we hire our own planner/coordinator?", "Which outside caterers are approved? What does “case by case” approval involve, and is there a kitchen/prep space? Can you provide sample full-service quotes for our guest count? What is the average cost for your preferred caterers?", "Does catering pricing include delivery, setup, staff, bussing, dinnerware, flatware, glassware, water service, cake cutting, cleanup and gratuity? What rentals must we source separately?", "Which tables and chairs are included, in what quantities and sizes? Are long banquet tables, serpentine/snake layouts or custom floor plans possible? Are linens and napkins included?", "For our guest count, how many bartenders and bussers are required and what is the estimated total labor charge? Are service charge, tax and gratuity additional?", "Can we customize the bar (specifically Woodford, Hendrick’s, wine selections, beer and signature drinks)? What are substitution/add-on costs and any bar minimums?", "Is the satellite bar mandatory at our expected guest count? What does the $500 include, and are additional staff charges separate?", "What are the exact end-time, music-volume, outdoor-deck and fire-pit rules? Are there restrictions despite the note saying no noise ordinance?", "Is the event fully accessible? How many restrooms are available? Is parking sufficient for our guest count, and is valet optional or required?", "What is the rain/weather plan for the deck and ceremony? Are heat lamps included or extra? What happens if the outdoor space cannot be used?", "Can we bring our own décor, candles/open flames, signage and rentals? What setup/breakdown is included, and when can vendors access the space?", "What is the cancellation/refund policy after the first seven days, and what happens to payments if we cancel within nine months? What payment methods and installment options are accepted?", "Can you provide a sample contract and a complete itemized estimate including venue, coordinator, catering, bar, labor, taxes, fees, insurance and optional rentals?"]}, "galleria-marchetti": {"notes": ["Your notes list $235 per guest, or $35,250 for 150 guests, and a $1,000 ceremony fee.", "The listed experience includes four passed hors d’oeuvres, five-hour Tenuta bar, one signature cocktail, passed white and sparkling wine, tableside wine service, sparkling-wine toast, one signature moment, one signature/chef experience and a three-course dinner (salad, main and dessert or wedding-cake service).", "Listed inclusions also include floor-length linens, stage, Chiavari chairs and preferred pricing on lighting enhancements; live greenery is excluded.", "Food and beverage are in-house / package-based. Your notes say vendors are included in the package.", "Initial retainer is non-refundable; installment due 180 days before; remaining balance due 15 business days before. A 25% taxable production fee applies to all food and beverage charges.", "Your estimated total is $65,000–$75,000."], "clarify": ["Your notes refer to three Wedding Experience packages and ask whether a couple must select one or can customize the food and beverage package.", "The $20,000 food and beverage minimum for La Pergola in May 2027 is not confirmed, nor whether Oro automatically satisfies it.", "“Vendors included” is vague: establish which vendors/services are actually included versus simply coordinated or offered at preferred pricing.", "The 25% taxable production fee is noted, but the precise calculation base and whether tax, gratuity, staffing or other fees are also added need confirmation."], "qs": ["For La Pergola in May 2027 and our expected guest count, which Wedding Experience packages are available? Is Oro required, optional or customizable?", "Does La Pergola have a $20,000 food and beverage minimum for our date? Does the Oro package satisfy it automatically? If our selected package exceeds or falls short of the minimum, how is the difference handled?", "Is the $235/person figure the Oro price, another package price or a planning estimate? What exactly is included in that per-person price, and are there guest-count or seasonal adjustments?", "Please itemize the 25% production fee: which charges does it apply to, is it taxable, and are sales tax, service charge, gratuity, labor or administrative fees added separately?", "Which bar brands, wine labels, beer and spirits are included in the Tenuta bar? Can we request Woodford, Hendrick’s or specific wines? What are upgrades, substitutions and additional-hour costs?", "Are bar staff, bartenders, servers, bussers, setup and cleanup included in the package and production fee?", "Which vendors are included by name/service: planner or coordinator, DJ, photographer, florist, lighting, rentals? Are these actual services in the price or preferred-vendor recommendations?", "Are tables, chairs, floor-length linens, napkins, chargers, dinnerware, flatware, glassware, cocktail tables and all other tabletop items included? What is excluded?", "Is a dance floor included? What are the stage dimensions and DJ/band requirements? Are microphones, ceremony sound and reception AV included?", "What getting-ready rooms are available, when can we access them, and are they included?", "How many hours are included for ceremony, cocktail hour and reception? What is the earliest vendor load-in and latest end time? What are overtime and breakdown fees?", "Is the ceremony fee exactly $1,000 for La Pergola? What ceremony setup, chairs, sound, rehearsal and weather backup does it include?", "What is the indoor/outdoor rain plan for La Pergola, and does the backup space accommodate our full guest count without extra cost?", "What is the cancellation/refund schedule for the non-refundable retainer and later installments? What payment methods are accepted?", "Can you provide a full itemized proposal for our guest count, including all taxes, fees, production charges, upgrades and optional services?"]}, "cheney-mansion": {"notes": ["Your document says no brochure was provided before the tour. No rental price, package, capacity, inclusions, payment terms, catering/bar details or policies are recorded."], "clarify": [], "qs": ["What dates are available for our preferred season/year, and what is the rental fee for our date and guest count? Does pricing vary by day, month or season?", "What is the maximum seated dinner capacity indoors and outdoors? What capacity applies with a dance floor, DJ/band, buffet and ceremony setup?", "Can both ceremony and reception take place on site? Is there an additional ceremony fee, and what ceremony spaces, chairs, sound and rehearsal time are included?", "How many hours does the rental include? What are vendor load-in, guest access, event end and breakdown times? What are overtime fees?", "What spaces are included (getting-ready rooms, cocktail-hour area, outdoor areas, rain-plan space)? Are any areas shared, restricted or available only at extra cost?", "What is the weather contingency for an outdoor ceremony/reception? Can the indoor backup accommodate our entire guest count and desired layout? Is a tent required or available, and who pays?", "What tables, chairs, linens, napkins, dinnerware, flatware, glassware, bars, staging and dance-floor equipment are included? What must be rented?", "Can we use long banquet tables, round tables, serpentine/snake tables or a custom floor plan? Can we see sample layouts for our guest count?", "Is catering in-house, preferred-list-only or fully open? Can we bring an outside caterer? Are there kitchen, prep, refrigeration and loading facilities? Are there outside-caterer fees?", "Is there a food and beverage minimum? Please provide sample menus and a full-service estimate for our guest count, including staff, setup, bussing, rentals and cleanup.", "What bar packages are offered, for how many hours and at what per-person price? Can we customize spirits (including Woodford and Hendrick’s), beer, wine and signature cocktails?", "Are bartenders, barbacks, glassware, mixers, ice, non-alcoholic drinks, taxes, service charges and gratuity included? Are consumption or cash-bar options available?", "Is a wedding planner or day-of coordinator required? Is one included? What are the responsibilities, hours and additional costs?", "Which vendors are required or preferred? Can we hire our own DJ, band, photographer, florist, rentals and décor vendors? Are there vendor fees or insurance requirements?", "What sound system, microphones, projector, lighting and electrical capacity are available? Can the venue accommodate a DJ or live band? Are there noise restrictions or a curfew?", "What décor is included, and what can we bring? Are candles/open flames, hanging installations, confetti, sparklers, signage and outdoor décor allowed? Who handles setup and teardown?", "How many restrooms are available? Is the property accessible for guests with mobility needs? What parking is available, how many spaces and at what cost?", "Are there nearby hotels and reliable rideshare/public transportation options? Can the venue recommend hotel blocks or transportation providers?", "What are the deposit amount and due date, payment schedule, cancellation/refund policy and accepted payment methods?", "Are liability insurance and vendor certificates of insurance required? What coverage limits and estimated costs apply?", "Are there any additional fees (site, staffing, security, cleaning, ceremony, rentals, cake cutting, vendor access, service charge, tax or gratuity) not reflected in the initial quote?", "Can you walk us through a typical wedding-day timeline and provide a complete sample contract and itemized estimate?"]}, "colvin-house": {"notes": ["Saturday rental is listed at $9,000 for a seven-hour event, plus three hours setup, one hour cleanup and one hour rehearsal. Day-of coordinator is listed at $1,500.", "Capacity in notes: indoor cocktail-style 150; outdoor seated 150; indoor seated 85. Outdoor space is approximately 4,000 sq. ft. and includes a lighted courtyard. Notes say the event can move entirely indoors in inclement weather, with additional lounge spaces.", "Additional spaces/features: access across the street to the beach; covered, open-air Coach House with built-in bar; three getting-ready rooms (including Lake View Wedding Suite and Something Blue Room).", "Listed items: vintage folding chairs, outdoor patio/lounge furniture, house sound system, projector/screen, on-site venue manager, room flip, one-hour rehearsal run by coordinator, bathrooms, Wi-Fi and free parking.", "No food and beverage minimum. In-house catering menus are listed at $11,250–$28,050; any fully licensed outside caterer may be used.", "Bar estimates: Sheridan about $5,700; Edgewater about $6,300; Ward about $7,800. Signature cocktails may be added at $6–$12/person ($900–$1,800).", "Your estimated total is $36,000–$70,000."], "clarify": ["Indoor seated capacity is only 85 in your notes, while the outdoor seated capacity is 150. The stated indoor rain move needs a precise layout/capacity explanation for a 150-person seated dinner.", "The $1,500 day-of coordinator fee is listed, but the scope, hours and whether the coordinator is mandatory are not clear.", "The bar package totals are noted, but package duration, brand selection, bartender labor, service fees, tax and gratuity are not.", "Tables, linens, dinnerware, flatware, glassware and table décor are not clearly itemized in your notes.", "Your questions already flag ceremony fees, end-time/noise/rehearsal, bar customization, tableware and table shapes; keep these as priority tour topics."], "qs": ["Is there a separate ceremony fee? What exactly is included in ceremony setup, chairs, sound, rehearsal and ceremony coordination?", "For 150 guests, show us the actual indoor seated floor plan and rain plan. If the outdoor event must move inside, can all 150 guests have seated dinner plus a dance floor? If not, what is the alternative and cost?", "What are the seven event hours measured from (guest arrival, ceremony start or another time)? Are the three setup hours and one cleanup hour guaranteed? What are overtime fees and the absolute end time/noise limits?", "Is the $1,500 day-of coordinator required? What duties and hours does the fee cover? Is there a separate venue manager, and how do those roles differ?", "Which tables and chairs are included, and in what quantities? Are linens, napkins, dinnerware, flatware, glassware, chargers, cocktail tables and bar equipment included or rented separately?", "Can we use long banquet tables, serpentine/snake tables or other custom layouts? Can the Coach House and courtyard be used simultaneously, and are there additional fees?", "Can you provide sample full-service in-house catering quotes for our guest count? What is included in the menu price: staffing, setup, bussing, rentals, cake service, cleanup, tax, service charge and gratuity?", "If we use an outside caterer, are there kitchen/prep facilities, insurance requirements, access rules or additional fees? Does the caterer need to be licensed in a particular way?", "What is included in each bar package (hours, liquor brands, beer, wine, mixers, ice, glassware, bartenders and barbacks)? Are staff and service fees included in the quoted package totals?", "Can we customize liquor and wine selections, specifically add Woodford and Hendrick’s? What substitutions, upgrades or signature-cocktail costs apply?", "Can the bar run longer than the package duration? What are additional-hour and consumption-bar options? Are non-alcoholic options included?", "What are the rules for using the beach, Coach House, courtyard and outdoor spaces? Are there permits, access restrictions, weather cutoffs or additional staffing/security costs?", "Are heat lamps, umbrellas or tenting available? What is the cost, and who makes the weather decision and by what time?", "What décor is included? Can we bring our own florals, candles/open flames, hanging décor and signage? Who sets up and removes décor and rentals?", "Can a DJ or live band be accommodated? What microphones, speakers, power outlets, lighting and dance-floor options are available?", "How many restrooms are available, and is the property accessible for guests with mobility needs? Is the parking capacity adequate for our guest count?", "What are the deposit, payment schedule, cancellation/refund policy, liability insurance requirements and any additional taxes/fees?", "Can you provide an itemized estimate with coordinator, ceremony, catering, bar, staffing, rentals, taxes and optional add-ons separated?"]}, "morgans-on-fulton": {"notes": ["Saturday rental is listed at $8,000, with a $1,000 ceremony fee.", "Included: bridal nook; glassware, tableware, tables, chairs, furnishings and napkins. Full table linens are not included. Complimentary tasting is offered.", "On-site ceremony includes a six-hour block; load-in is three hours before and load-out is one hour after.", "Parking is not provided in your notes; options noted are metered street parking, rideshare, SpotHero and contracted valet.", "Certificate of insurance is required; notes say it may be discounted upon request.", "Date is secured with 33% deposit at contract signing; remaining payments are split into two installments before the date. Additional taxes and fees apply.", "$20,000 food and beverage minimum. Full outside catering is allowed with a $3,000 fee. Outside late-night snacks/desserts allowed with an additional $200 per vendor.", "Food noted: passed hors d’oeuvres for one hour (4 pieces $24; 6 pieces $30, assumed per person); family-style $84/person; buffet options $68–$88/person.", "Four-hour bar packages: Premier $65/person (one specialty cocktail); Prestige $75/person (two specialty cocktails, additional red/white wine, High Noon and an additional rotating beer). Both list soft drinks, house wines, sparkling, Michelob Ultra, Stella Artois and seasonal hard cider; non-alcoholic options available."], "clarify": ["The $24/$30 hors d’oeuvre prices are assumed to be per person in your notes; confirm this and what “4” or “6” means.", "The package prices and sample totals in your notes do not establish whether the $20,000 minimum is met. Clarify whether the minimum includes food and bar only, and how upgrades, taxes and fees count.", "A day-of coordinator is required according to your notes, but whether the venue provides one, whether the fee is included and what the role covers are unknown.", "The six-hour ceremony block and load-in/load-out timing need to be reconciled with the full reception timeline and any separate setup access.", "The bar packages list brands and duration, but staffing, service charge, tax, gratuity and additional-hour pricing are not confirmed."], "qs": ["Is the $20,000 food and beverage minimum before or after tax/service charge? Which charges count toward it (food, bar, late-night snacks, upgrades)? What happens if our selections fall below it?", "For our guest count, please prepare a sample food and beverage order that satisfies the minimum and itemize food, bar, taxes, service charge, gratuity and staffing.", "Are passed hors d’oeuvres priced at $24/$30 per person? How many pieces per guest, how many selections and how long is service? Are servers and setup included?", "Can the menus be customized? Can we select Woodford, Hendrick’s or particular wines? What are liquor/wine upgrades, substitutions and signature cocktail costs?", "Do the Premier and Prestige bar packages include bartenders, barbacks, mixers, ice, glassware, setup, service charge and gratuity? What is the cost to extend the four-hour bar?", "Is a cash/consumption bar available, or must we choose one of the packages? Are non-alcoholic specialty drinks included or extra?", "Is the required day-of coordinator provided by Morgan’s or must we hire one? What is the fee, scope, hours and minimum experience/insurance requirement?", "What is included in the $8,000 rental and $1,000 ceremony fee? Are there additional fees for setup, cleanup, security, staffing, ceremony chairs, sound or room flip?", "What tables and chairs are available and in what quantities? Are tablecloths, runners, napkins beyond those noted, chargers, flatware, dinnerware and serving pieces included? What linen rental options are available?", "Can we use long banquet tables, serpentine/snake tables or custom layouts? Is a dance floor included, and can the room fit our guest count, dinner and dancing comfortably?", "What getting-ready space is available beyond the bridal nook? Is there a separate room for the other partner or wedding party, and when can we access it?", "What is the rain plan if any ceremony or guest activity is outdoors? Is there an indoor ceremony backup and does it accommodate our full guest count?", "What are the venue’s end time, music/noise restrictions and rules for DJs/live bands? What sound system, microphones and electrical capacity are included?", "What are the outside-caterer and late-night vendor requirements? Does the $3,000 outside-catering fee include kitchen access or any rentals/staff? Is the $200 fee per vendor or per delivery?", "What is the parking/valet plan and estimated cost? How many nearby spaces are practical for guests, and is rideshare pickup straightforward?", "What décor is allowed (candles/open flames, hanging installations, confetti, signage)? What setup and teardown services are included?", "What insurance limits are required for us and each vendor? Can the COI fee discount be confirmed in writing?", "What are the exact installment due dates, cancellation/refund terms, accepted payment methods and all additional taxes/fees?", "Can we receive a complete itemized estimate showing how the food and beverage minimum is met and the final total after all fees?"]}, "all": [["Availability", "Is our preferred date available? How far ahead can we book? Are there price differences by Friday/Saturday, season or time of year?"], ["Capacity and layout", "What is the comfortable seated capacity with ceremony, dinner and dancing—not just the maximum standing capacity? Can we see floor plans for our guest count?"], ["Full event timeline", "What hours are included for vendor access, setup, ceremony, cocktail hour, dinner, dancing and cleanup? What are overtime rates and hard stop times?"], ["True all-in price", "Please list every venue, food, bar, staffing, rental, tax, service, gratuity, insurance, security, cleaning and vendor fee. Identify what is optional versus mandatory."], ["Coordinator/planner", "Is a professional wedding planner or day-of coordinator required? What is included in the venue manager/coordinator role, and who runs the rehearsal and wedding-day timeline?"], ["Food", "Is tasting available, when, how many people can attend and is there a fee? Can menus accommodate allergies, dietary restrictions and children? Is cake included, outside cake allowed and is there a cake-cutting fee?"], ["Alcohol", "What are the package hours, brands, quantities, service style and upgrade options? Are there bar minimums, corkage fees, outside alcohol rules or additional staff charges?"], ["Vendors", "Are outside vendors allowed? Are preferred lists mandatory or optional? Are there outside-vendor fees, insurance requirements, loading rules or exclusive-provider contracts?"], ["Décor and rentals", "What is supplied, what can be moved, what can be brought in, and who sets up and breaks down? Ask about candles, open flames, hanging items, confetti, sparklers and signage."], ["Guest experience", "Number of restrooms, accessibility, parking, rideshare, nearby hotels, coat check, secure gift storage and weather backup."], ["Operations", "Is another event happening at the same time? Is the venue private/exclusive? Who is the point of contact during planning and on the wedding day?"], ["Contract", "Request a sample contract and written cancellation, postponement, force majeure, payment, damage, insurance and refund policies before paying a retainer."]]}</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+const V=[
+{id:'river-room',tour:['2026-12-16','5:15 PM'],col:'#8e3218',col2:'#e58a6a',name:'River Room',where:'At Burning Bush Brewery · 2028 rates',
+caterers:[
+['Green Spoon Kitchen','$150+ per person','Food starts at $150/person; bar service from $35/person (Zola). Evanston-based, full-service boutique caterer.','https://www.zola.com/wedding-vendors/wedding-catering/green-spoon-kitchen','(312) 241-2416 · monica@greenspoonkitchen.com'],
+['Paramount Events','$175–$250 per person','Their stated average range for off-premise weddings; they put Chicago overall at $150–$350 per person (Paramount blog).','https://paramounteventschicago.com/?p=15799','(773) 880-8044 · jvahle@paramounteventschicago.com'],
+['Lula Cafe','About $100–$120 per person','Average plated $120, buffet or stations $100, hors d’oeuvres $16 per person (WeddingWire).','https://www.weddingwire.com/biz/lula-cafe/4d52f10b1d042504.html','(773) 489-9554 · events@lulacafe.com'],
+['Cocina Fusion (Wedding Catering Chicago)','About $100–$110 per person','Average plated $110, buffet $100, stations $110; bar from $30 per person (WeddingWire). Zola lists food from $80 per person and a $10,000 minimum. Latin, Mexican and Italian fusion.','https://www.weddingwire.com/biz/cocina-fusion-chicago/ff3fbce50a1b242d.html','(773) 430-4328 · juliana@cocinafusionchicago.com'],
+['Maison Cuisine','$75+ per person','Food starts at $75/person; bar service from $25/person; $2,250 minimum (Zola).','https://www.zola.com/wedding-vendors/wedding-catering/maison-cuisine','(312) 315-4479 · danielle@maisoncuisine.com'],
+['Jordan’s Food of Distinction (jfod.com)','Not published','Full-service Chicago caterer at 1551 W Thomas St; no wedding pricing listed online. Ask for a quote.',null,'(773) 278-8111 · info@jfod.com'],
+['4 Star Restaurant Group','Not published','Chicago restaurant group with full-service and drop-off catering; no wedding pricing listed online. Ask for a quote.','https://4starrestaurantgroup.getbento.com/catering','(773) 772-1697 · catering@4srg.com'],
+['Fitoor Catering','Not published','Full-service caterer with a wide range of cuisines (Indian, Mediterranean, Latin and more); well reviewed on Zola, no pricing listed. Ask for a quote.','https://www.zola.com/wedding-vendors/wedding-catering/fitoor-catering','(630) 566-2081 · events@fitoorcatering.com']
+],
+ imgs:[['rr1','Reception hall with greenery and candlelit long tables'],['rr2','Outdoor ceremony exit'],['rr3','Photo booth van at night']],
+ src:['River Room 2028 packages (PDF)','https://prod.3se.at/assets/146/253/584/2028_River_Room_Full_Event_Packages.pdf'],
+ facts:[['6 hours','reception, access from noon'],['$500','ceremony within the 6 hours'],['8','approved outside caterers'],['100+','guests needed on peak Saturdays']],
+ opts:[['pkg','Drink package',['Bronze','Silver','Gold','Beer & Wine only'],'Silver']],
+ calc(I,o){
+  const m=I.d.getMonth()+1,dd=I.d.getDate(),w=I.d.getDay();
+  const cat=(m==12&&(dd==24||dd==31))?'Saturday':({6:'Saturday',5:'Friday',0:'Sunday'})[w]||'Mon–Thu';
+  const md=m*100+dd,peak=md>=416&&md<=1115;
+  const rent={'Mon–Thu':[5000,3500],Friday:[9000,5500],Saturday:[13000,7500],Sunday:[6000,4500]}[cat][peak?0:1];
+  const R={Bronze:[46,51,56,61],Silver:[51,56,61,66],Gold:[57,63,69,75],'Beer & Wine only':[35,40,45,50]}[o.pkg];
+  const h=Math.max(3,I.h),g=I.g;
+  const staff=g<=100?0:(2+Math.ceil((g-100)/50)+(g>=175?2:0))*43*h+(1+Math.ceil((g-100)/100))*28*h;
+  return{lines:[[`Venue rental (${cat}, ${peak?'peak':'non-peak'})`,rent],['Ceremony',I.c?500:0],[`${o.pkg} drinks, ${clamp(I.h,3,6)} hours`,R[clamp(I.h,3,6)-3]*g],['Bar staff, est.',staff],['Satellite bar',g>=175?500:0],[`Catering, $${I.p}/plate`,I.p*g,1],['Day-of coordinator (required at 100+ guests)',g>=100?I.co:0,1]],
+   missing:[],
+   flags:[...(cat=='Saturday'&&peak&&g<100?['Peak Saturdays need 100+ guests']:[]),...(I.h<3||I.h>6?['Drink packages run 3–6 hours']:[]),...(g>100?['Bar staff above 100 guests is my estimate from hourly rates: confirm']:[])]};
+ }},
+{id:'colvin-house',tour:['2026-12-18','12:30 PM'],col:'#c25a1e',col2:'#ec9450',name:'Colvin House',where:'Edgewater, near Lake Michigan · 2026 rates',
+menus:[
+['Romantic Art Nouveau Brunch',50,[['Signature cocktails · $25 pp','Mimosas and Bellinis; Bloody Mary and Bloody Maria bar with all the fixings; Irish coffee with vegan Bailey’s; coffee station with vegan creamers'],['Outdoor brunch · $50 pp','Skillet potatoes with rosemary and olive oil; crème brûlée French toast; tofu scramble with peppers, tomatoes and onions; pancakes with berries, berry sauce and vegan butter; vegan yogurt with fruit and granola; green salad with fall roasted vegetables; wild rice salad with pomegranate, butternut squash, kale, pepitas and vegan feta']]],
+['Vintage Summer under the Stars',75,[['Signature cocktails + Sheridan bar · $48 pp','The Karis (lavender French 75); The Rachel (dark ’n’ stormy with hibiscus, jasmine, ginger, lime and dark rum)'],['Cocktail hour · $25 pp','Fresh and dried fruit, nuts, jam, salami and prosciutto; brie, sharp cheddar and pimento cheese; artichoke asiago dip with crudités and beet hummus'],['Outdoor food stations · $50 pp','Beef, chicken and veggie empanadas; mac ’n’ cheese pancakes; marinated chicken skewers; arancini; ham croquettes; Spanish tortilla with chorizo and potatoes. Vegan option: pasta cups with roasted cauliflower, butter beans, caramelized onion, balsamic and arugula; pickled green beans and beets; ginger rainbow carrots; roasted vegetables']]],
+['Vibrant & Bright',110,[['Signature cocktails + Edgewater bar · $53 pp','B.Rob’s Potion (white rum, Captain Morgan, pear, cardamom, cinnamon); Rebel’s Legato (mezcal margarita with lime and strawberries)'],['Cocktail hour · $30 pp','Jambalaya skewers with chorizo, shrimp and onions; jalapeño poppers; veggie and steak skewers; crudités with chipotle ranch'],['Plated salad + family-style dinner · $80 pp','Arugula, spinach and kale salad with shaved fennel, tomatoes, red onion, feta and croutons; red-wine buttermilk brisket with root vegetables; mashed potatoes with green onion and bacon; fried tilapia with rémoulade, wild rice and asparagus; spicy shrimp and cheesy grits']]],
+["Enchanted Winter's Night",125,[['Signature cocktails + Ward 48 bar · $62 pp','Madison’s Hot Whiskey (whiskey, hot water, maple, cinnamon); Collin’s Collins (gin, grapefruit, raspberry, soda)'],['Cocktail hour · $35 pp','Charcuterie table with crudités, hummus and dips; potato and sauerkraut pierogis with chive sour cream'],['Plated dinner · $90 pp','Winter Glow salad (greens, roasted sweet potato, caramelized onion, pepitas, dried cranberries and cherries, goat cheese, citrus-herb balsamic); creamy wine-sauce chicken with mushrooms and mozzarella; red-wine buttermilk braised brisket; rosemary potatoes; bacon maple Brussels sprouts; North Carolina collards; vegetarian ratatouille with creamy polenta']]]
+],
+ imgs:[['ch1','Courtyard ceremony with vintage sofas'],['ch2','Dinner in the courtyard'],['ch3','Ceremony under string lights'],['ch4','Photos on the Lake Michigan beach'],['ch5','Wedding party at the front steps'],['ch6','Grand staircase'],['ch7','In-house catering spread'],['ch8','Indoor ceremony'],['ch9','Champagne coupes in the garden']],
+ src:['colvinevents.com','https://www.colvinevents.com'],
+ facts:[['100','indoor seated capacity'],['7 hours','Saturday event (6 Sun, 5 weeknights)'],['None','food and beverage minimum'],['2','getting-ready rooms']],
+ opts:[['bar','Bar package',['The Thorndale','The Sheridan','The Edgewater','The Ward 48'],'The Sheridan'],['menu','Sample menu',['Romantic Art Nouveau Brunch','Vintage Summer under the Stars','Vibrant & Bright',"Enchanted Winter's Night"],'Vintage Summer under the Stars'],['plan','Planning package',['None','Day of Coordinator+','Partial Planning'],'Day of Coordinator+']],
+ calc(I,o){
+  const w=I.d.getDay(),m=I.d.getMonth()+1,peak=m>=4&&m<=11,g=I.g;
+  const slot=w==6?'Saturday':w==0?'Sunday':w==5?'Friday evening':w==2?null:'Mon, Wed, Thu evening';
+  const T={Saturday:[9000,6000,7],Sunday:[8000,5000,6],'Friday evening':[7000,4000,5],'Mon, Wed, Thu evening':[4000,3000,5]}[slot];
+  const B={'The Thorndale':[20,24,28,32,36],'The Sheridan':[22,26,30,34,38],'The Edgewater':[26,30,34,38,42],'The Ward 48':[33,38,42,48,52]}[o.bar];
+  const M={'Romantic Art Nouveau Brunch':50,'Vintage Summer under the Stars':75,'Vibrant & Bright':110,"Enchanted Winter's Night":125}[o.menu];
+  const P={None:0,'Day of Coordinator+':1500,'Partial Planning':2000}[o.plan];
+  return{lines:[[`Venue rental (${slot||'Tuesday'}, ${peak?'peak':'off-peak'})`,T?T[peak?0:1]:0],[`${o.bar.replace('The ','')} bar, ${clamp(I.h,2,6)} hours`,B[clamp(I.h,2,6)-2]*g],[`Catering: ${o.menu} ($${M}/guest)`,M*g],[o.plan,P],[`Bartenders, ${Math.ceil(g/50)} × ${I.h+1} hrs`,barEst(I),1]],
+   missing:['Catering service staff'],
+   flags:[...(g>100?['Over the 100-guest indoor seated capacity']:[]),...(!T?['No Tuesday rate listed']:[]),...(T&&I.h>T[2]?['Bar hours run past the event length']:[])]};
+ }},
+{id:'galleria-marchetti',tour:['2026-12-17','11:00 AM'],col:'#b07c22',col2:'#e6b46a',name:'Galleria Marchetti',where:'Near downtown, River West · all-inclusive tiers',
+ imgs:[['gm1','The Pavilion tented ballroom set for a ceremony'],['gm2','Garden ceremony in Il Cortile, from above'],['gm3','La Pergola with its retractable roof'],['gm4','Candlelit tables under crystal chandeliers'],['gm5','Passed hors d’oeuvres'],['gm6','Wood-fired Neapolitan pizza station'],['gm7','Moroccan lantern on the garden wall']],
+ src:['galleriamarchetti.com','https://galleriamarchetti.com'],
+ facts:[['425','seated in The Pavilion (375 with dance floor)'],['180','seated in La Pergola (150 with dance floor)'],['5-hour','bar in every tier'],['25%','production fee on food and drink']],
+ opts:[['tier','Wedding Experience',['Argento','Oro','Platino'],'Oro'],['space','Space',['The Pavilion','La Pergola'],'The Pavilion']],
+ calc(I,o){
+  const p={Argento:190,Oro:235,Platino:280}[o.tier],S={'The Pavilion':[2000,1725,375],'La Pergola':[1000,625,150]}[o.space],g=I.g,pk=p*g;
+  return{lines:[[`Ceremony fee, ${o.space}`,I.c?S[0]:0],[`${o.tier} package ($${p}/guest)`,pk],['Production fee (25%)',pk*.25],['White dance floor',o.tier=='Platino'?0:S[1]]],
+   missing:['Venue fee','Food and beverage minimum','Sales tax'],
+   flags:[...(g>S[2]?[`Over ${S[2]} seated with a dance floor in ${o.space}`]:[]),...(I.h>5?['Packages include a 5-hour bar']:[])]};
+ }},
+{id:'morgans-on-fulton',tour:['2026-12-19','12:00 PM'],col:'#6b6530',col2:'#c2ba78',name:"Morgan's on Fulton",where:'Fulton Market penthouse · 2027 menu prices',
+ imgs:[['mf1','Penthouse dinner under hanging greenery'],['mf2','Speech on the outdoor terrace'],['mf3','Aerial view of the glass penthouse'],['mf4','Long tables with flowers'],['mf5','Ceremony in The Loft'],['mf6','The Loft set for a ceremony'],['mf7','Passed sliders'],['mf8','Champagne tower toast'],['mf9','Dinner in the glass enclosure']],
+ src:["Morgan's on Fulton 2027 wedding brochure (PDF you shared)",null],
+ facts:[['150','seated in The Penthouse (250 cocktail)'],['6 hours','with an on-site ceremony'],['26%','service + admin fees'],['11.75%','sales tax, also on fees']],
+ opts:[['bar','Bar package (4 hours)',['Reserve','Premier','Prestige'],'Reserve'],['menu','Dinner',['Plated menu','Family style menu','Farm Stand buffet','Tuscan Table buffet','Butcher Block buffet'],'Plated menu'],['hors','Passed hors d’oeuvres',['None','Choice of 4','Choice of 6'],'Choice of 4']],
+ calc(I,o){
+  const [r,x]={Reserve:[55,13],Premier:[65,15],Prestige:[75,17]}[o.bar],g=I.g;
+  const menu={'Plated menu':88,'Family style menu':84,'Farm Stand buffet':76,'Tuscan Table buffet':68,'Butcher Block buffet':88}[o.menu],h={None:0,'Choice of 4':24,'Choice of 6':30}[o.hors];
+  const dr=r*g+Math.max(0,I.h-4)*x*g,fd=(menu+h)*g;
+  return{lines:[[`${o.bar} bar, ${I.h} hours`,dr],[`${o.menu}${h?' + hors d’oeuvres':''}`,fd],['Service 22% + admin 4%',.26*(dr+fd)],['Day-of coordinator (required)',I.co,1]],
+   missing:['Rental fee','Minimum spend','Table linens','Sales tax'],
+   flags:g>150?['Over 150 seated in The Penthouse']:[]};
+ }},
+{id:'cheney-mansion',tour:['2026-12-17','2:00 PM'],col:'#1f5c63',col2:'#8fc3c6',name:'Cheney Mansion',where:'Oak Park · Park District historic house · 2026 contract rates',
+ imgs:[['cm1','Tented reception on the lawn at dusk'],['cm5','Garden dinner beside the house'],['cm3','Greenhouse sweetheart table'],['cm11','Plated dinner in the main room'],['cm2','Candlelit long table in the sunroom'],['cm4','Lawn ceremony under the trees'],['cm9','Ceremony on the grounds'],['cm7','Couple at the front of the mansion'],['cm6','Woodland garden portrait'],['cm8','Wedding party in the greenhouse'],['cm10','Groom lifted by the guests']],
+ src:['cheneymansion.com/pricing','https://cheneymansion.com/pricing/'],
+ facts:[['150–170','seated indoors'],['80–115','dancing indoors'],['300','chairs included, plus tables and patio tent'],['11 PM','events end (outdoor music 10 PM)']],
+ opts:[['slot','Time slot',['Morning','Evening','Full day'],'Evening'],['cat','Caterer',['Preferred caterer','Non-preferred caterer'],'Preferred caterer'],['disc','Oak Park resident or non-profit',['No','Yes'],'No']],
+ calc(I,o){
+  const w=I.d.getDay(),m=I.d.getMonth()+1,dd=I.d.getDate(),early=m*100+dd<416,full=o.slot=='Full day',g=I.g;
+  let r;
+  if(w==6)r=o.slot=='Evening'?(early?[3700,5]:[4200,5]):o.slot=='Morning'?(early?null:[2800,4]):(early?[7500,0]:[8000,0]);
+  else if(w==5)r=full?[7000,0]:[3300,4];else if(w==0)r=full?[5500,0]:[2900,4];else r=[2900,4];
+  const wk=w>=1&&w<=4,rent=r?r[0]*(o.disc=='Yes'&&wk?.85:1):0,ot=r&&r[1]?Math.max(0,I.h-r[1])*400:0;
+  return{lines:[[`Rental (${DAYS[w]} ${o.slot.toLowerCase()})`,rent],['Non-preferred caterer fee',o.cat=='Non-preferred caterer'?1000:0],['Extra hours ($400 each)',ot],[`Catering, $${I.p}/plate`,I.p*g,1],[`Alcohol you buy, ${I.h} drinks/guest`,alcEst(I),1],[`Bartenders, ${Math.ceil(g/50)} × ${I.h+1} hrs`,barEst(I),1]],
+   missing:['Plates and glassware'],
+   flags:[...(!r?['No Saturday morning rate before April 16']:[]),...(g>170?['Over 150–170 seated indoors']:[]),...(g>115?['Indoor dancing fits about 80–115']:[])]};
+ }}
+];
+
+let S={};try{S=JSON.parse(localStorage.getItem('venueOpts')||'{}')}catch(e){}
+const opt=v=>Object.fromEntries(v.opts.map(([k,,ch,d])=>[k,ch.includes(S[v.id+k])?S[v.id+k]:d]));
+const img=(k)=>`img/${k}.jpg`;
+
+const QA=JSON.parse(document.getElementById('qadata').textContent);
+let CK={};try{CK=JSON.parse(localStorage.getItem('tourChecks')||'{}')}catch(e){}
+const split=q=>{if(Array.isArray(q))return[q[0],q[1]];const m=q.match(/^(.+?[?.])\s+(.+)$/);return m?[m[1],m[2]]:[q,'']};
+const qlist=(key,items)=>`<ol class="ql">${items.map((q,i)=>{const id=`q-${key}-${i}`,[a,b]=split(q);return `<li><label><input type="checkbox" class="q" id="${id}" data-key="${key}"${CK[id]?' checked':''}><span class="t"><strong>${esc(a)}</strong>${b?`<span>${esc(b)}</span>`:''}</span></label></li>`}).join('')}</ol>`;
+const done=(key,n)=>{let c=0;for(let i=0;i<n;i++)if(CK[`q-${key}-${i}`])c++;return `${c} of ${n} asked`};
+const notesHtml=(id,name)=>`<section class="notes"><h3>Our notes</h3><p class="h">${id=='general'?'Anything that applies to all venues, or how they compare.':id.startsWith('cat-')?'Quotes, tasting notes, follow-ups.':'Impressions, answers from the tour, follow-ups.'} Saves automatically.</p><textarea class="note" id="note-${id}" data-n="${id}" aria-label="Notes on ${esc(name)}" readonly placeholder="Loading notes…"></textarea><p class="st" id="st-${id}"></p></section>`;
+const menuHtml=v=>v.menus?`<details class="qa"><summary>In-house catering menus<small>${v.menus.length} sample menus · no food and beverage minimum</small></summary><div class="in2" style="grid-template-columns:minmax(0,1fr)"><p class="tip" style="font-style:normal;margin:0">Colvin House caters in-house and creates menus for each couple; these are sample menus from their brochure. Prices are per person and <b>don’t include staffing</b>. The food price (cocktail hour plus dinner) is what the estimate above uses; the cocktails and bar shown with each menu are priced separately. Any fully licensed outside caterer is also allowed.</p>
+<div class="mgrid">${v.menus.map(([n,food,parts])=>`<section class="box mbox" data-menu="${esc(n)}"><h4>${esc(n)}<span class="mp">$${food}<small> food per guest</small></span></h4><ul>${parts.map(([h,d])=>`<li><b>${esc(h)}</b><br>${esc(d)}</li>`).join('')}</ul></section>`).join('')}</div>
+<section class="box"><h4>Bar packages and add-ons</h4><ul><li><b>Packages, per person:</b> Thorndale (beer, house wine, champagne) $20–36; Sheridan $22–38; Edgewater $26–42; Ward 48 $33–52, from 2 to 6+ hours. Sheridan, Edgewater and Ward 48 include the beer and wine package.</li><li><b>Add-ons, per person:</b> custom signature cocktails $6–12; bubbly bar $10; Bloody Mary bar $12.</li></ul></section></div></details>`:'';
+const catHtml=v=>v.caterers?`<details class="qa"><summary>Approved caterers<small>${v.caterers.length} on the venue's list</small></summary><div class="in"><div class="ask"><p class="tip" style="font-style:normal">Typical price per person from public listings; most exclude tax, service charge and rentals. “From” prices are starting points, not averages.</p><ul class="cats">${v.caterers.map(([n,p,d,u,c])=>`<li><span><b>${u?`<a href="${u}">${esc(n)}</a>`:esc(n)}</b><small>${esc(c)}</small></span><span class="pr">${esc(p)}</span><span>${esc(d)}</span></li>`).join('')}</ul></div></div></details>`:'';
+const qaHtml=v=>{const q=QA[v.id];if(!q)return menuHtml(v)+catHtml(v);return menuHtml(v)+catHtml(v)+`<details class="qa"><summary>Tour questions<small id="cnt-${v.id}">${done(v.id,q.qs.length)}</small></summary><div class="in2">
+<section><h4>Ask on the tour<small>tick each one as you go</small></h4>${qlist(v.id,q.qs)}</section>
+<div><section class="box"><h4>Already in your notes</h4><ul>${q.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${v.id=='cheney-mansion'?'<p class="tip">Since then, the website and 2026 rental contract have answered several of these. See the facts and estimate above.</p>':''}</section>
+${q.clarify.length?`<section class="box"><h4>Partly answered: clarify</h4><ul>${q.clarify.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></section>`:''}</div></div></details>`};
+const tDate=v=>{const [y,m,d]=v.tour[0].split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const tourPast=v=>tDate(v)<today();
+const tourText=(v,long)=>{const d=tDate(v),diff=Math.round((d-today())/864e5);const day=diff==0?'Today':diff==1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:long?'long':'short',month:long?'long':'short',day:'numeric'});return `${tourPast(v)?'Toured':'Tour'}: ${day} at ${v.tour[1]}`};
+$('strip').innerHTML=V.map(v=>`<a href="#${v.id}">${v.imgs.length?`<img src="${img(v.imgs[0][0])}" alt="" loading="lazy">`:`<div class="ph">${esc(v.name)}</div>`}<span>${esc(v.name)}<em>${esc(tourText(v,false))}</em></span></a>`).join('');
+
+$('venues').innerHTML=V.map(v=>{const o=opt(v);return `<section class="band venue" id="${v.id}" style="--c:${v.col};--c2:${v.col2}"><div class="wrap">
+<div>${v.imgs.length?`<div class="gal"><div class="scroller" id="sc-${v.id}">${v.imgs.map(([k,c],i)=>`<button data-v="${v.id}" data-i="${i}" aria-label="Open photo: ${esc(c)}"><img src="${img(k)}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div>
+<button class="arrow l" data-nav="${v.id}" data-d="-1" aria-label="Previous photo">‹</button><button class="arrow r" data-nav="${v.id}" data-d="1" aria-label="Next photo">›</button>
+<div class="thumbs" id="th-${v.id}">${v.imgs.map(([k,c],i)=>`<button data-th="${v.id}" data-i="${i}" aria-label="Show photo ${i+1}" aria-current="${i==0}"><img src="${img(k)}" alt="" loading="lazy"></button>`).join('')}</div></div>`
+:`<div class="nophoto"><div><h3>${esc(v.name)}</h3><p>No brochure photos yet. Browse the house and gardens on <a href="https://cheneymansion.com/">cheneymansion.com</a>, or send me a brochure.</p></div></div>`}
+<ul class="facts">${v.facts.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul></div>
+<div><h2>${esc(v.name)}</h2><p class="tour${tourPast(v)?' past':''}">${esc(tourText(v,true))}</p><p class="where">${esc(v.where)}</p>
+<div class="opts">${v.opts.map(([k,l,ch])=>`<label>${esc(l)}<select id="${v.id}-${k}" data-v="${v.id}" data-k="${k}">${ch.map(c=>`<option${c==o[k]?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`).join('')}</div>
+<ul class="cost" id="cost-${v.id}"></ul><div class="missing" id="mis-${v.id}"></div><ul class="flags" id="fl-${v.id}"></ul>
+<p class="src">Source: ${v.src[1]?`<a href="${v.src[1]}">${esc(v.src[0])}</a>`:esc(v.src[0])}</p></div>${qaHtml(v)}${notesHtml(v.id,v.name)}</div></section>`}).join('');
+
+function inputs(){const [y,m,d]=($('date').value||'2028-05-27').split('-').map(Number);return{d:new Date(y,m-1,d),g:Math.max(1,+$('guests').value||0),h:Math.max(1,+$('hours').value||0),c:$('cer').checked,p:Math.max(0,+$('plate').value||0),dr:Math.max(0,+$('drink').value||0),bt:Math.max(0,+$('bt').value||0),co:Math.max(0,+$('coord').value||0)}}
+const barEst=I=>Math.ceil(I.g/50)*(I.h+1)*I.bt,alcEst=I=>I.g*I.h*I.dr;
+function render(){document.querySelectorAll('#colvin-house .mbox').forEach(b=>b.classList.toggle('sel',b.dataset.menu===opt(V.find(x=>x.id=='colvin-house')).menu));
+ const I=inputs();$('day').textContent=`${DAYS[I.d.getDay()]}, ${I.d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · ${I.g} guests`;
+ const res=V.map(v=>{const r=v.calc(I,opt(v));r.total=r.lines.reduce((s,l)=>s+l[1],0);return r});
+ const max=Math.max(...res.map(r=>r.total),1);
+ $('bars').innerHTML=V.map((v,i)=>{const r=res[i],p=Math.max(2,r.total/max*100);return `<a class="bar" href="#${v.id}" style="--c:${v.col}"><span><b>${esc(v.name)}</b><small>${r.missing.length} cost${r.missing.length==1?'':'s'} not priced</small></span><span class="track"><span class="fill" style="width:${p}%"></span><span class="amt${p<30?' out':''}" style="${p<30?`left:calc(${p}% + 8px)`:''}">${money(r.total)}</span></span></a>`}).join('');
+ V.forEach((v,i)=>{const r=res[i];
+  $('cost-'+v.id).innerHTML=r.lines.filter(l=>l[1]).map(([a,b,e])=>`<li${e?' class="est"':''}><span>${esc(a)}</span><span>${money(b)}</span></li>`).join('')+`<li class="tot"><span>Estimate so far</span><span>${money(r.total)}</span></li>`;
+  $('mis-'+v.id).innerHTML=r.missing.length?'<span style="border:0;padding-left:0">Not yet included:</span>'+r.missing.map(m=>`<span>${esc(m)}</span>`).join(''):'';
+  $('fl-'+v.id).innerHTML=r.flags.map(f=>`<li>${esc(f)}</li>`).join('');});
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.v+t.dataset.k]=t.value;try{localStorage.setItem('venueOpts',JSON.stringify(S))}catch(x){}}if(t.closest('form,.opts'))render()});
+
+// galleries
+const go=(id,i)=>{const sc=$('sc-'+id);if(!sc)return;const n=sc.children.length;i=(i+n)%n;sc.scrollTo({left:sc.children[i].offsetLeft,behavior:'smooth'})};
+const cur=id=>{const sc=$('sc-'+id);return Math.round(sc.scrollLeft/(sc.clientWidth+10))};
+V.forEach(v=>{const sc=$('sc-'+v.id);if(!sc)return;sc.addEventListener('scroll',()=>{const c=cur(v.id);$('th-'+v.id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i==c))},{passive:true})});
+let lbV=null,lbI=0;
+const lbShow=()=>{const v=V.find(x=>x.id==lbV),[k,c]=v.imgs[lbI];$('lbi').src=img(k);$('lbi').alt=c;$('lbc').textContent=`${v.name} · ${c}`};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nav){go(b.dataset.nav,cur(b.dataset.nav)+(+b.dataset.d))}
+ else if(b.dataset.th){go(b.dataset.th,+b.dataset.i)}
+ else if(b.dataset.v&&b.dataset.i!=null){lbV=b.dataset.v;lbI=+b.dataset.i;lbShow();$('lb').showModal()}
+ else if(b.id=='lbx')$('lb').close();
+ else if(b.id=='lbp'||b.id=='lbn'){const n=V.find(x=>x.id==lbV).imgs.length;lbI=(lbI+(b.id=='lbn'?1:-1)+n)%n;lbShow()}});
+$('lb').addEventListener('click',e=>{if(e.target.id=='lb')$('lb').close()});
+document.addEventListener('keydown',e=>{if($('lb').open&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){$(e.key=='ArrowRight'?'lbn':'lbp').click()}});
+$('intro').textContent=QA.intro;
+$('allq').innerHTML=`<details class="qa" open><summary>Ask all five venues<small id="cnt-all">${done('all',QA.all.length)}</small></summary><div class="in2" style="grid-template-columns:minmax(0,1fr)"><section>${qlist('all',QA.all)}</section></div></details>`+notesHtml('general','all venues');
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('q'))return;CK[t.id]=t.checked;try{localStorage.setItem('tourChecks',JSON.stringify(CK))}catch(x){}
+ const k=t.dataset.key,n=k=='all'?QA.all.length:QA[k].qs.length;$('cnt-'+k).textContent=done(k,n)});
+const CAT=[
+{id:'lula-cafe',col:'#c25a1e',col2:'#ec9450',name:'Lula Cafe',where:'Logan Square restaurant · 2537 N Kedzie Blvd, Chicago',
+ rating:'5.0 from 36 reviews on The Knot · Best of Weddings 2024 and 2025',
+ approved:'On River Room’s approved caterer list',
+ tags:['Seasonal American','Plated','Family style','Buffet','Passed appetizers','Full service'],
+ prices:[['Plated dinner',120],['Buffet',100],['Stations',100],['Passed hors d’oeuvres',16],['Bar staffing',6]],
+ priceNote:'Average prices per person that Lula reports on WeddingWire; The Knot lists no price. Bar staffing starts at $6 per person, with alcohol extra.',
+ est:g=>[['Plated dinner',120*g],['Passed hors d’oeuvres',16*g],['Bar staffing',6*g]],
+ estNote:'Plated dinner, passed hors d’oeuvres and bar staffing, before tax, service charge, rentals and alcohol.',
+ services:['On-site chefs and waitstaff','Bar service, cocktail menus and wine pairings; reviewers say their bartenders served couples’ own alcohol','Rental coordination for china, glassware, linens and furniture (couples mention Tablescapes)','Day-of coordination, venue and vendor referrals, floor plans, décor help and printed menus','Delivery, setup and cleanup','Tastings at the restaurant'],
+ dietary:'Dairy-free, gluten-free, nut-free, organic, sugar-free and vegan menus; reviewers praise how they handle allergies.',
+ pros:['Food is the standout: many guests called it the best wedding food they’d had','Responsive, organized planning, led by event manager Anna','Flexible custom menus and cocktails','Calm on the day: one team moved dinner on the spot when the weather turned','Fun late-night options such as pizza and mini breakfast burritos'],
+ cons:['Menus are seasonal, so a dish you love may not be available on your date','One couple found a dish description unclear, so confirm details at the tasting','Rentals are arranged through outside companies, so they’re an extra cost'],
+ contact:['Anna, director of catering and events','events@lulacafe.com','(773) 489-9554'],
+ links:[['The Knot listing','https://www.theknot.com/marketplace/lula-cafe-chicago-il-961832'],['WeddingWire listing (prices)','https://www.weddingwire.com/biz/lula-cafe/4d52f10b1d042504.html'],['Lula Cafe catering and events','https://lulacafe.com/catering-and-events']]}
+];
+const catHtmlFull=c=>{const mx=Math.max(...c.prices.map(p=>p[1]));return `<section class="band cat venue" id="cat-${c.id}" style="--c:${c.col};--c2:${c.col2}"><div class="wrap">
+<div><h2>${esc(c.name)}</h2><p class="where">${esc(c.where)}</p><p class="rate">${esc(c.rating)}</p><p class="where" style="margin:0">${esc(c.approved)}</p>
+<ul class="chips">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+<h3>What they do</h3><ul class="l">${c.services.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+<h3>Dietary needs</h3><p style="margin:0">${esc(c.dietary)}</p>
+<div class="pc"><div><h3>What couples love</h3><ul class="l">${c.pros.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h3>Worth checking</h3><ul class="l">${c.cons.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></div>
+<div><div class="pbox"><h3 style="margin-top:0">Typical price per person</h3>${c.prices.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><b>$${v}</b></div>`).join('')}<p class="n">${esc(c.priceNote)}</p>
+<div class="est"><span id="ceg-${c.id}"></span><div class="big" id="cet-${c.id}"></div><p>${esc(c.estNote)}</p></div></div>
+<h3>Contact</h3><p style="margin:0">${c.contact.map(esc).join('<br>')}</p>
+<h3>Sources</h3><div class="links">${c.links.map(([l,u])=>`<a href="${u}">${esc(l)}</a>`).join('')}</div></div>
+${notesHtml('cat-'+c.id,c.name)}</div></section>`};
+$('caterers').innerHTML=CAT.map(catHtmlFull).join('');$('cat-count').textContent=CAT.length;
+const catRender=()=>{const g=inputs().g;CAT.forEach(c=>{const t=c.est(g).reduce((a,x)=>a+x[1],0);$('ceg-'+c.id).textContent=`Estimate for ${g} guests`;$('cet-'+c.id).textContent=money(t)})};
+const route=()=>{const c=location.hash=='#catering'||location.hash.startsWith('#cat-');$('view-venues').hidden=c;$('view-catering').hidden=!c;$('tab-venues').setAttribute('aria-current',c?'false':'page');$('tab-catering').setAttribute('aria-current',c?'page':'false')};
+addEventListener('hashchange',route);route();
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('form'))catRender()});
+catRender();
+render();
+// shared notes
+const PH='Write here…',saving={},pend={},tmr={},dirty={};let ndb=null,loaded=false,local=false;
+const tas=()=>document.querySelectorAll('textarea.note');
+const st=(id,t)=>{const e=$('st-'+id);if(e)e.textContent=t};
+const when=ms=>new Date(ms).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const goLocal=()=>{if(loaded||local)return;local=true;let L={};try{L=JSON.parse(localStorage.getItem('venueNotes')||'{}')}catch(e){}
+ tas().forEach(t=>{t.value=L[t.dataset.n]||'';t.readOnly=false;t.placeholder=PH;st(t.dataset.n,'Online saving isn’t available here, so notes are kept in this browser only.')})};
+async function save(id,text){
+ if(local){try{const L=JSON.parse(localStorage.getItem('venueNotes')||'{}');L[id]=text;localStorage.setItem('venueNotes',JSON.stringify(L));st(id,'Saved in this browser')}catch(e){st(id,'Couldn’t save in this browser.')}dirty[id]=false;return}
+ if(saving[id]){pend[id]=text;return}
+ saving[id]=true;st(id,'Saving…');
+ try{await ndb.doc('notes/'+id).set({text,updatedAt:Date.now()});st(id,'Saved '+when(Date.now()))}catch(e){st(id,'Couldn’t save. Your text is still here; keep the page open and try typing again.')}
+ saving[id]=false;if(pend[id]!=null){const t=pend[id];pend[id]=null;save(id,t)}else dirty[id]=false}
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('note')||t.readOnly)return;const id=t.dataset.n;dirty[id]=true;clearTimeout(tmr[id]);st(id,'Editing…');tmr[id]=setTimeout(()=>save(id,t.value),700)});
+const guard=setTimeout(goLocal,10000);
+(async()=>{try{const c=self.claude;ndb=c&&c.use?await c.use('db'):null}catch(e){ndb=null}
+ if(!ndb){clearTimeout(guard);goLocal();return}
+ try{ndb.collection('notes').onSnapshot(snap=>{
+  if(local)return;if(!loaded&&snap.metadata&&snap.metadata.fromCache)return;
+  if(!loaded){loaded=true;clearTimeout(guard);tas().forEach(t=>{t.readOnly=false;t.placeholder=PH})}
+  snap.docs.forEach(d=>{const t=document.querySelector(`textarea.note[data-n="${CSS.escape(d.id)}"]`);if(!t||dirty[d.id]||document.activeElement===t)return;const x=d.data()||{};t.value=typeof x.text=='string'?x.text:'';if(typeof x.updatedAt=='number')st(d.id,'Last saved '+when(x.updatedAt))})
+ },()=>{clearTimeout(guard);goLocal()})}catch(e){clearTimeout(guard);goLocal()}})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(.q),textarea:not(.note),select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
