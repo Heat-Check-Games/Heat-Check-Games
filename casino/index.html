@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat Check Casino</title>
-<meta name="claude:search" content="A casino game hub with a playable blackjack table where the app deals the cards. Chips fly from your stack to the bet circle, then you hit, stand, double or split against the dealer on a green felt table, with a strategy hint button. Chips and session stats are kept between visits. Retro cream poster style with a flame logo and rainbow stripes.">
+<meta name="claude:search" content="A casino and card game hub with a playable blackjack table and Klondike solitaire where the app deals the cards. Chips fly from your stack to the bet circle, then you hit, stand, double or split against the dealer on a green felt table, with a strategy hint button. Chips and session stats are kept between visits. Retro cream poster style with a flame logo and rainbow stripes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +51,9 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 .tile.big .fan{position:absolute;right:14px;bottom:12px;display:flex}
 .tile.big .fan .cd{width:46px;height:64px;font-size:15px;margin-left:-18px}
 .tile.big .fan .cd:nth-child(1){transform:rotate(-12deg)}.tile.big .fan .cd:nth-child(2){transform:rotate(4deg) translateY(-6px)}
+.tile.big .fan .cd i{font-size:13px;left:4px;top:2px}.tile.big .fan .cd.ace em{font-size:26px}.tile.big .fan .cd.ace::before{inset:3px}.tile.big .fan .cd i small{font-size:8px}
+.tile.big.sl>span:not(.fan){max-width:64%}.tile.big.sl{background:radial-gradient(ellipse at 70% 20%,#2f6f9a,#1f4f73 60%,#173b57)}
+.tile.big .fan.col{flex-direction:column;align-items:flex-end}.tile.big .fan.col .cd{margin:0 0 -40px;transform:none}.tile.big .fan.col .cd:last-child{margin-bottom:0}
 .tile.soon{opacity:.55;box-shadow:-3px 3px 0 var(--mute);border-style:dashed}
 .tile.soon small{margin-top:auto;font-weight:700;color:var(--mute)}
 .tile:active:not(.soon){transform:translate(-2px,2px);box-shadow:-2px 2px 0 var(--ink)}
@@ -58,6 +61,7 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 <section id="home">
 <div class="tiles">
 <a class="tile big" href="#blackjack"><b class="t">Blackjack</b><span>The app deals. Beat the dealer to 21 without going over.</span><small id="bjsum">1,000 chips to start</small><span class="fan" aria-hidden="true"><span class="cd ace"><i>A<small>♠</small></i><em>♠</em></span><span class="cd red"><i>K</i><em>♥</em></span></span></a>
+<a class="tile big sl" href="#solitaire"><b class="t">Solitaire</b><span>Classic Klondike. Tap or drag cards to build ace to king.</span><small id="solsum">Draw 1 or 3</small><span class="fan col" aria-hidden="true"><span class="cd"><i>Q</i><em>♠</em></span><span class="cd red"><i>J</i><em>♥</em></span><span class="cd"><i>10</i><em>♣</em></span></span></a>
 <div class="tile soon"><b class="t">Roulette</b><span>Red, black, or your lucky number.</span><small>Coming soon</small></div>
 <div class="tile soon"><b class="t">Poker</b><span>Texas Hold’em with friends.</span><small>Coming soon</small></div>
 </div>
@@ -135,6 +139,48 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 <div class="stats" id="stats"></div>
 <div class="foot"><span>Chips save on this phone.</span><button class="ghost" id="reset">Reset chips</button></div>
 <p class="rules">6 decks · dealer stands on soft 17 · blackjack pays 3 to 2 · double on any two cards · split up to 4 hands · split aces get one card · insurance pays 2 to 1.</p>
+</section>
+<style>
+.sfelt{margin:6px -16px 0;padding:12px 10px 16px;background:radial-gradient(ellipse at 50% 0,#2f6f9a,#1f4f73 55%,#173b57);color:var(--bg);border-block:4px solid var(--ink);position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.sfelt::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:12px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
+.sbar{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 2px 10px;font-weight:700;font-size:13px;color:#cfe0ec}
+.sbar b{display:block;font:400 24px/1 "Titan One",sans-serif;color:var(--y);text-shadow:-2px 2px 0 var(--ink)}
+#sb{--cw:min(calc((min(100vw,720px) - 20px - 36px)/7),74px);--ch:calc(var(--cw)*1.42);position:relative;min-height:calc(var(--ch)*4.6)}
+.srow{display:grid;grid-template-columns:repeat(7,var(--cw));gap:6px;justify-content:center}
+.srow+.srow{margin-top:12px}
+.pile{position:relative;height:var(--ch)}
+.slot{position:absolute;inset:0;border:2px dashed rgba(239,229,207,.45);border-radius:7px;display:grid;place-items:center;font:400 calc(var(--cw)*.42) "Titan One",sans-serif;color:rgba(239,229,207,.4)}
+#sb .cd{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:0;border-width:2px;border-radius:7px;box-shadow:-2px 2px 0 rgba(0,0,0,.3);font-size:calc(var(--cw)*.5);place-items:end center;padding-bottom:calc(var(--cw)*.12);cursor:pointer;touch-action:none}
+#sb .cd i{display:flex;align-items:baseline;gap:1px;left:3px;top:2px;font-size:calc(var(--cw)*.3)}
+#sb .cd i b{font:400 .8em/1 Archivo,sans-serif}
+#sb .cd.ace em{font-size:calc(var(--cw)*.6)}
+#sb .cd.ace::before{inset:3px}
+#sb .cd.drag{z-index:50;box-shadow:-6px 8px 0 rgba(0,0,0,.35)}
+#sb .cd.hint{animation:pulse .5s ease-in-out 3 alternate}
+@keyframes pulse{to{transform:translateY(-6px);box-shadow:0 0 0 3px var(--y),-2px 6px 0 rgba(0,0,0,.3)}}
+#sb .cd.won{animation:hop .5s ease-out both}
+@keyframes hop{50%{transform:translateY(-18px) rotate(-6deg)}}
+.sctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-top:18px}
+.sctl .go{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.sctl .wide{grid-column:1/-1}
+.swin{position:fixed;inset:0;display:grid;place-items:center;background:rgba(23,59,87,.6);z-index:60;padding:16px}
+.swin div{background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:-5px 5px 0 var(--ink);padding:20px 22px;text-align:center;max-width:300px}
+.swin h2{margin:0 0 6px;font-size:34px;text-shadow:-3px 3px 0 var(--y)}
+.swin p{margin:0 0 14px;font-weight:700}
+.seg{display:flex;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:-3px 3px 0 var(--ink)}
+.seg button{flex:1;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--ink);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sopt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-weight:700}
+</style>
+<section id="sol" hidden>
+<div class="sfelt">
+ <div class="sbar"><div>Moves<b id="smv">0</b></div><div style="text-align:center">Time<b id="stm">0:00</b></div><div style="text-align:right">Won<b id="swn">0</b></div></div>
+ <div id="sb"></div>
+</div>
+<div class="sctl"><button class="go" id="sundo">Undo</button><button class="go" id="shint">Hint</button><button class="go" id="snew">New game</button><button id="sauto" class="wide" hidden>Finish it ▸</button></div>
+<div class="sopt"><span>Draw</span><div class="seg" id="sdraw"><button data-d="1">1 card</button><button data-d="3">3 cards</button></div></div>
+<div class="stats" id="sstats"></div>
+<p class="rules">Klondike. Tap a card to send it where it fits best, or drag it. Build the four piles up from ace to king by suit. In the columns, stack down in alternating colors; only a king can fill an empty column. Unlimited passes through the deck.</p>
 </section>
 <div id="toast" role="status"></div>
 <script>
@@ -295,8 +341,110 @@ $('#ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 let rq=0;$('#reset').addEventListener('click',e=>{if(busy)return;if(Date.now()-rq>3000){rq=Date.now();e.target.textContent='Tap again to reset';setTimeout(()=>e.target.textContent='Reset chips',3000);return}
  G=fresh();seen.clear();save();render();e.target.textContent='Reset chips';toast('Back to 1,000 chips, stats cleared')});
 
+/* ---------- solitaire ---------- */
+const SK='hc-sol',SST='hc-sol-st';
+let SS=LS.get(SST)||{g:0,w:0,bt:0,bm:0,streak:0,best:0,draw:1};
+let Q=LS.get(SK),drag=null,stimer=0,sAuto=false;
+const red=c=>c.s==='♥'||c.s==='♦',rv=r=>RK.indexOf(r)+1;
+function solNew(){const d=[];let n=0;for(const r of RK)for(const s of SU)d.push({r,s,id:'s'+(n++),up:false});
+ for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}
+ const t=[];for(let c=0;c<7;c++){t.push([]);for(let k=0;k<=c;k++){const x=d.pop();x.up=k===c;t[c].push(x)}}
+ Q={st:d,w:[],f:[[],[],[],[]],t,mv:0,t0:0,el:0,won:false,draw:SS.draw,h:[],cnt:false};sSave()}
+function sSave(){LS.set(SK,Q)}
+const snapQ=()=>JSON.stringify({st:Q.st,w:Q.w,f:Q.f,t:Q.t,mv:Q.mv});
+function push(){Q.h.push(snapQ());if(Q.h.length>200)Q.h.shift();if(!Q.t0){Q.t0=Date.now()}if(!Q.cnt){Q.cnt=true;SS.g++;LS.set(SST,SS)}}
+const fOK=(c,fi)=>{const f=Q.f[fi],top=f[f.length-1];return top?top.s===c.s&&rv(c.r)===rv(top.r)+1:c.r==='A'};
+const tOK=(c,ti)=>{const col=Q.t[ti],top=col[col.length-1];return top?top.up&&red(top)!==red(c)&&rv(c.r)===rv(top.r)-1:c.r==='K'};
+function flipTops(){Q.t.forEach(col=>{const x=col[col.length-1];if(x&&!x.up)x.up=true})}
+// src: {k:'t',i,j} | {k:'w'} | {k:'f',i}
+function cardsAt(src){if(src.k==='t')return Q.t[src.i].slice(src.j);if(src.k==='w')return Q.w.length?[Q.w[Q.w.length-1]]:[];return Q.f[src.i].length?[Q.f[src.i][Q.f[src.i].length-1]]:[]}
+function take(src){if(src.k==='t')return Q.t[src.i].splice(src.j);if(src.k==='w')return [Q.w.pop()];return [Q.f[src.i].pop()]}
+function canMove(src,dst){const cs=cardsAt(src);if(!cs.length)return false;
+ if(dst.k==='f')return cs.length===1&&fOK(cs[0],dst.i)&&!(src.k==='f');
+ if(dst.k==='t')return !(src.k==='t'&&src.i===dst.i)&&tOK(cs[0],dst.i);return false}
+function doMove(src,dst){if(!canMove(src,dst))return false;push();const cs=take(src);(dst.k==='f'?Q.f[dst.i]:Q.t[dst.i]).push(...cs);Q.mv++;flipTops();sCheck();sSave();return true}
+function bestDst(src){const cs=cardsAt(src);if(!cs.length)return null;
+ if(cs.length===1&&src.k!=='f')for(let i=0;i<4;i++)if(fOK(cs[0],i))return{k:'f',i};
+ const order=[...Array(7).keys()].sort((a,b)=>(Q.t[a].length?0:1)-(Q.t[b].length?0:1));
+ for(const i of order){if(src.k==='t'&&src.i===i)continue;if(!Q.t[i].length&&src.k==='t'&&src.j===0)continue;if(tOK(cs[0],i))return{k:'t',i}}return null}
+function drawStock(){push();if(Q.st.length){const n=Math.min(Q.draw,Q.st.length);for(let k=0;k<n;k++){const c=Q.st.pop();c.up=true;Q.w.push(c)}}else{Q.st=Q.w.reverse().map(c=>({...c,up:false}));Q.w=[]}Q.mv++;sSave()}
+function sCheck(){if(!Q.won&&Q.f.every(f=>f.length===13)){Q.won=true;Q.el=Date.now()-Q.t0;SS.w++;SS.streak++;SS.best=Math.max(SS.best,SS.streak);
+ if(!SS.bt||Q.el<SS.bt)SS.bt=Q.el;if(!SS.bm||Q.mv<SS.bm)SS.bm=Q.mv;LS.set(SST,SS)}}
+const canAuto=()=>!Q.won&&!Q.st.length&&!Q.w.length&&Q.t.every(col=>col.every(c=>c.up));
+const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function scard(c,x,y,src){const rd=red(c)?' red':'',ac=c.r==='A'?' ace':'';
+ const sd=src?` data-src='${JSON.stringify(src)}'`:'';
+ return c.up?`<span class="cd${rd}${ac}" data-id="${c.id}"${sd} style="transform:translate(${x}px,${y}px)" aria-label="${esc(c.r+' of '+{'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[c.s])}"><i>${esc(c.r)}<b>${c.s}</b></i><em>${c.s}</em></span>`
+  :`<span class="cd bk" data-id="${c.id}"${sd} style="transform:translate(${x}px,${y}px)" aria-label="Face-down card"></span>`}
+function sRender(anim){const sb=$('#sb');if(!sb)return;const old={};if(anim&&!RM())sb.querySelectorAll('.cd[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+ const W=Math.min(74,(sb.clientWidth-36)/7),H=W*1.42;
+ // top row
+ const wv=Q.w.slice(-(Q.draw===3?3:1)),off=W*.32;
+ let top;
+ top=`<div class="srow"><div class="pile" data-p='{"k":"s"}'><span class="slot">↻</span>${Q.st.length?`<span class="cd bk" data-id="stk" data-stock="1" style="transform:translate(0,0)"></span><span class="cnt" style="position:absolute;right:3px;bottom:2px;font-weight:700;font-size:11px;color:var(--bg);pointer-events:none">${Q.st.length}</span>`:''}</div>
+ <div class="pile" style="grid-column:span 2">${wv.map((c,k)=>scard(c,k*off,0,k===wv.length-1?{k:'w'}:null)).join('')}</div><div></div>`;
+ top=`<div class="srow"><div class="pile" data-p='{"k":"s"}'><span class="slot">↻</span>${Q.st.length?`<span class="cd bk" data-stock="1" style="transform:translate(0,0)"></span><span style="position:absolute;right:4px;bottom:2px;font-weight:700;font-size:11px;color:var(--bg);pointer-events:none;z-index:2">${Q.st.length}</span>`:''}</div>
+ <div class="pile" style="grid-column:span 2">${wv.map((c,k)=>scard(c,k*off,0,k===wv.length-1?{k:'w'}:null)).join('')}</div>`+
+ Q.f.map((f,i)=>`<div class="pile" data-p='{"k":"f","i":${i}}'><span class="slot">A</span>${f.slice(-2).map((c,k,a)=>scard(c,0,0,k===a.length-1?{k:'f',i}:null)).join('')}</div>`).join('')+`</div>`;
+ // tableau with compression
+ const avail=Math.max(H*3,innerHeight-sb.getBoundingClientRect().top-H*1.6-90);
+ let cols='';Q.t.forEach((col,i)=>{const nd=col.filter(c=>!c.up).length,nu=col.length-nd;let du=H*.3,dd=H*.12;
+  const need=dd*nd+du*Math.max(0,nu-1);if(need>avail-H&&nu>1)du=Math.max(H*.16,(avail-H-dd*nd)/(nu-1));
+  let y=0;cols+=`<div class="pile" data-p='{"k":"t","i":${i}}' style="height:${H+dd*nd+du*Math.max(0,nu-1)}px"><span class="slot" style="height:${H}px;bottom:auto">${''}</span>${col.map((c,j)=>{const h=scard(c,0,y,c.up?{k:'t',i,j}:null);y+=c.up?du:dd;return h}).join('')}</div>`});
+ sb.innerHTML=top+`<div class="srow">${cols}</div>`+(Q.won?`<div class="swin"><div><h2>You won!</h2><p>${mmss(Q.el)} · ${Q.mv} moves</p><button class="go" id="swinnew" style="background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)">Deal again</button></div></div>`:'');
+ if(anim&&!RM())sb.querySelectorAll('.cd[data-id]').forEach(e=>{const o=old[e.dataset.id];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;
+  const base=e.style.transform;e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,zIndex:40},{transform:base,zIndex:40}],{duration:220,easing:'ease-out'})});
+ $('#smv').textContent=Q.mv;$('#swn').textContent=SS.w;sTime();
+ $('#sundo').disabled=!Q.h.length||Q.won;$('#sauto').hidden=!canAuto();
+ $('#sdraw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===Q.draw));
+ $('#sstats').innerHTML=[['Played',SS.g],['Won',SS.w],['Win rate',SS.g?Math.round(SS.w/SS.g*100)+'%':'–'],['Best time',SS.bt?mmss(SS.bt):'–'],['Fewest moves',SS.bm||'–'],['Best streak',SS.best]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+ if(Q.won)sb.querySelectorAll('.pile .cd').forEach((e,k)=>e.style.animationDelay=(k*40)+'ms')}
+function sTime(){const e=$('#stm');if(e)e.textContent=mmss(Q.won?Q.el:Q.t0?Date.now()-Q.t0:0)}
+async function sAutoRun(){if(sAuto)return;sAuto=true;
+ while(!Q.won){let moved=false;for(let i=0;i<7&&!moved;i++){const col=Q.t[i];if(!col.length)continue;const src={k:'t',i,j:col.length-1},d=bestDst(src);if(d&&d.k==='f'){doMove(src,d);moved=true}}
+  if(!moved)break;sRender(true);await sleep(110)}sAuto=false;sRender(true)}
+function sHint(){const tryS=[];if(Q.w.length)tryS.push({k:'w'});Q.t.forEach((col,i)=>{col.forEach((c,j)=>{if(c.up)tryS.push({k:'t',i,j})})});
+ let pick=null;
+ for(const s of tryS){const d=bestDst(s);if(d&&d.k==='f'){pick=s;break}}
+ if(!pick)for(const s of tryS){if(s.k!=='t'||s.j===0&&Q.t[s.i][0].up&&Q.t[s.i][0].r==='K')continue;const d=bestDst(s);if(d&&d.k==='t'&&(s.j===0||!Q.t[s.i][s.j-1].up)){pick=s;break}}
+ if(!pick&&Q.w.length){const d=bestDst({k:'w'});if(d)pick={k:'w'}}
+ let el=pick?[...$('#sb').querySelectorAll('[data-src]')].find(e=>e.dataset.src===JSON.stringify(pick)):null;
+ if(!el&&(Q.st.length||Q.w.length))el=$('#sb [data-stock]')||$('#sb .pile[data-p] .slot');
+ if(!el){toast('No moves left. Try Undo or a new game');return}
+ el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint')}
+// pointer: tap = best move, drag = choose
+function pileAt(x,y){for(const p of $('#sb').querySelectorAll('.pile[data-p]')){const r=p.getBoundingClientRect(),hh=Math.max(r.height,r.width*1.42);if(x>=r.left-4&&x<=r.right+4&&y>=r.top-10&&y<=r.top+hh+30)return JSON.parse(p.dataset.p)}return null}
+$('#sb').addEventListener('pointerdown',e=>{if(Q.won||sAuto)return;const el=e.target.closest('.cd');
+ if(!el){const p=e.target.closest('.pile[data-p]');if(p&&JSON.parse(p.dataset.p).k==='s'){drawStock();sRender(true)}return}
+ if(el.dataset.stock){drawStock();sRender(true);return}
+ if(!el.dataset.src)return;const src=JSON.parse(el.dataset.src);
+ const els=src.k==='t'?[...el.parentNode.querySelectorAll('.cd[data-src]')].filter(x=>JSON.parse(x.dataset.src).j>=src.j):[el];
+ drag={src,els,x0:e.clientX,y0:e.clientY,t0:Date.now(),moved:false,base:els.map(x=>x.style.transform)};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+$('#sb').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.moved&&Math.hypot(dx,dy)<7)return;drag.moved=true;
+ drag.els.forEach((x,k)=>{x.classList.add('drag');x.style.transform=`translate(${dx}px,${dy}px) ${drag.base[k]}`})});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;
+ if(!d.moved){const dst=bestDst(d.src);if(dst&&doMove(d.src,dst))sRender(true);else{d.els[0].animate([{transform:d.base[0]},{transform:`translateX(-4px) ${d.base[0]}`},{transform:`translateX(4px) ${d.base[0]}`},{transform:d.base[0]}],{duration:240})}return}
+ const dst=pileAt(e.clientX,e.clientY);
+ if(dst&&dst.k!=='s'&&canMove(d.src,dst)){doMove(d.src,dst);sRender(true);return}
+ d.els.forEach((x,k)=>{x.classList.remove('drag');const cur=x.style.transform;x.style.transform=d.base[k];if(!RM())x.animate([{transform:cur},{transform:d.base[k]}],{duration:200,easing:'ease-out'})})}
+$('#sb').addEventListener('pointerup',endDrag);$('#sb').addEventListener('pointercancel',endDrag);
+$('#sb').addEventListener('click',e=>{if(e.target.id==='swinnew'){solNew();sRender()}});
+$('#sundo').addEventListener('click',()=>{if(!Q.h.length||Q.won)return;const s=JSON.parse(Q.h.pop());Object.assign(Q,s);Q.mv++;sSave();sRender(true)});
+$('#shint').addEventListener('click',sHint);
+$('#sauto').addEventListener('click',sAutoRun);
+let sq=0;$('#snew').addEventListener('click',e=>{if(Q.mv&&!Q.won&&Date.now()-sq>3000){sq=Date.now();e.target.textContent='Tap again';setTimeout(()=>e.target.textContent='New game',3000);return}
+ if(Q.cnt&&!Q.won){SS.streak=0;LS.set(SST,SS)}e.target.textContent='New game';solNew();sRender()});
+$('#sdraw').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;if(d===Q.draw)return;SS.draw=d;LS.set(SST,SS);
+ if(!Q.mv||Q.won){Q.draw=d;if(Q.won)solNew();else Q.draw=d;sSave();sRender();return}
+ if(Q.cnt){SS.streak=0;LS.set(SST,SS)}solNew();sRender();toast('New game, drawing '+d)});
+addEventListener('resize',()=>{if(location.hash==='#solitaire')sRender()});
+if(!Q||!Q.t)solNew();
+
 /* ---------- routing ---------- */
-function route(){const t=location.hash==='#blackjack';document.body.classList.toggle('t',t);$('#home').hidden=t;$('#bj').hidden=!t;$('#hm').hidden=!t;
+function route(){const sl=location.hash==='#solitaire';if(sl){document.body.classList.add('t');$('#home').hidden=true;$('#bj').hidden=true;$('#sol').hidden=false;$('#hm').hidden=false;sRender();clearInterval(stimer);stimer=setInterval(sTime,1000);scrollTo(0,0);return}
+ $('#sol').hidden=true;clearInterval(stimer);
+ $('#solsum').textContent=SS.g?`${SS.w} won of ${SS.g}`:'Draw 1 or 3';
+ const t=location.hash==='#blackjack';document.body.classList.toggle('t',t);$('#home').hidden=t;$('#bj').hidden=!t;$('#hm').hidden=!t;
  if(t&&G.ph==='deal'){G.ph=G.dl.length>=2&&G.hands[0]&&G.hands[0].c.length>=2?'play':'bet';if(G.ph==='bet'){G.bank+=G.hands.reduce((a,h)=>a+h.bet,0);G.hands=[];G.dl=[]}}
  if(t)G.dl.concat(...G.hands.map(h=>h.c)).forEach(c=>seen.add(c.split('|')[1]));
  cid=Math.max(cid,...G.dl.concat(...G.hands.map(h=>h.c)).map(c=>+c.split('|')[1]||0));render();scrollTo(0,0);if(t&&G.ph==='dealer'&&!busy)dealerPlay()}
