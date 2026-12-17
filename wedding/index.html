@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding venue shortlist</title>
-<meta name="claude:search" content="An interactive wedding venue comparison page with photo galleries and tour dates for five Chicago-area venues. Set the wedding date, guest count, bar hours and ceremony, pick each venue's package, and see estimated costs side by side as bars and itemized breakdowns. Each venue has a collapsible checklist of tour questions with notes and items to clarify, plus a notes box that saves automatically. A second tab compares caterers with typical prices and an estimate for the guest count. Warm cream styling with rust, burnt orange, ochre, olive and teal accents, one per venue with full-bleed photo galleries and a lightbox.">
+<meta name="claude:search" content="An interactive wedding venue comparison page with photo galleries and tour dates for five Chicago-area venues. Set the wedding date, guest count, bar hours and ceremony, pick each venue's package, and see estimated costs side by side as bars and itemized breakdowns. Each venue has a collapsible checklist of tour questions with notes and items to clarify, plus a notes box that saves automatically, and a summary of a venue contract. A second tab compares caterers with typical prices and an estimate for the guest count. Warm cream styling with rust, burnt orange, ochre, olive and teal accents, one per venue with full-bleed photo galleries and a lightbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -172,6 +172,13 @@ button,select,input{font:inherit;font-size:16px}
 .notes textarea:focus-visible{outline:3px solid light-dark(var(--c,#1f5c63),var(--c2,#8fc3c6));outline-offset:1px}
 .notes .st{font-size:13px;color:var(--soft);margin:6px 0 0;min-height:1.2em}
 .allq .notes{margin-top:20px;--c:#1f5c63;--c2:#8fc3c6}
+.bill{list-style:none;margin:0 0 12px;padding:0}
+.bill li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bill b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill .sub{font-weight:700}
+.bill .tot{font-weight:700;font-size:18px;border-bottom:2px solid light-dark(var(--c),var(--c2))}
+.bill .tot b{color:light-dark(var(--c),var(--c2))}
+.bill.dl b{font-weight:700;color:light-dark(var(--c),var(--c2))}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
 .mgrid .box+.box{margin-top:0}
 .mbox h4{display:block}
@@ -261,7 +268,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 const V=[
-{id:'river-room',tour:['2026-12-16','5:15 PM'],col:'#8e3218',col2:'#e58a6a',name:'River Room',where:'At Burning Bush Brewery · 2028 rates',
+{id:'river-room',tour:['2026-12-16','5:15 PM'],col:'#8e3218',col2:'#e58a6a',name:'River Room',where:'At Burning Bush Brewery · 2028 rates · contract received',contract:true,
 caterers:[
 ['Green Spoon Kitchen','$150+ per person','Food starts at $150/person; bar service from $35/person (Zola). Evanston-based, full-service boutique caterer.','https://www.zola.com/wedding-vendors/wedding-catering/green-spoon-kitchen','(312) 241-2416 · monica@greenspoonkitchen.com'],
 ['Paramount Events','$175–$250 per person','Their stated average range for off-premise weddings; they put Chicago overall at $150–$350 per person (Paramount blog).','https://paramounteventschicago.com/?p=15799','(773) 880-8044 · jvahle@paramounteventschicago.com'],
@@ -274,8 +281,8 @@ caterers:[
 ],
  imgs:[['rr1','Reception hall with greenery and candlelit long tables'],['rr2','Outdoor ceremony exit'],['rr3','Photo booth van at night']],
  src:['River Room 2028 packages (PDF)','https://prod.3se.at/assets/146/253/584/2028_River_Room_Full_Event_Packages.pdf'],
- facts:[['6 hours','reception, access from noon'],['$500','ceremony within the 6 hours'],['8','approved outside caterers'],['100+','guests needed on peak Saturdays']],
- opts:[['pkg','Drink package',['Bronze','Silver','Gold','Beer & Wine only'],'Silver']],
+ facts:[['6 hours','reception, access from noon'],['$500','ceremony within the 6 hours'],['$2,000','outside catering vendor fee'],['100+','guests needed on peak Saturdays']],
+ opts:[['pkg','Drink package',['Bronze','Silver','Gold','Beer & Wine only'],'Silver'],['wine','Dinner table wine ($10/guest)',['Yes','No'],'Yes'],['cat','Outside catering vendor fee',['Include $2,000 fee','No fee'],'Include $2,000 fee']],
  calc(I,o){
   const m=I.d.getMonth()+1,dd=I.d.getDate(),w=I.d.getDay();
   const cat=(m==12&&(dd==24||dd==31))?'Saturday':({6:'Saturday',5:'Friday',0:'Sunday'})[w]||'Mon–Thu';
@@ -283,10 +290,12 @@ caterers:[
   const rent={'Mon–Thu':[5000,3500],Friday:[9000,5500],Saturday:[13000,7500],Sunday:[6000,4500]}[cat][peak?0:1];
   const R={Bronze:[46,51,56,61],Silver:[51,56,61,66],Gold:[57,63,69,75],'Beer & Wine only':[35,40,45,50]}[o.pkg];
   const h=Math.max(3,I.h),g=I.g;
-  const staff=g<=100?0:(2+Math.ceil((g-100)/50)+(g>=175?2:0))*43*h+(1+Math.ceil((g-100)/100))*28*h;
-  return{lines:[[`Venue rental (${cat}, ${peak?'peak':'non-peak'})`,rent],['Ceremony',I.c?500:0],[`${o.pkg} drinks, ${clamp(I.h,3,6)} hours`,R[clamp(I.h,3,6)-3]*g],['Bar staff, est.',staff],['Satellite bar',g>=175?500:0],[`Catering, $${I.p}/plate`,I.p*g,1],['Day-of coordinator (required at 100+ guests)',g>=100?I.co:0,1]],
+  const hh=clamp(I.h,3,6),xb=Math.ceil(Math.max(0,g-100)/50)+(g>=175?2:0),staff=xb*43*hh,sat=g>=175?500:0;
+  const drinks=R[hh-3]*g,wine=o.wine=='Yes'?10*g:0,cer=I.c?500:0;
+  const grat=.18*(drinks+wine),card=.03*(rent+cer+drinks+wine+staff+sat);
+  return{lines:[[`Venue rental (${cat}, ${peak?'peak':'non-peak'})`,rent],['Ceremony',cer],[`${o.pkg} drinks, ${hh} hours`,drinks],['Dinner table wine',wine],[`Extra bartenders (${xb} × ${hh} hrs at $43)`,staff],['Satellite bar',sat],['Gratuity, 18% of drinks',grat],['Card processing fee, 3%',card],[`Catering, $${I.p}/plate`,I.p*g,1],['Outside catering vendor fee',o.cat=='No fee'?0:2000],['Day-of coordinator (required at 100+ guests)',g>=100?I.co:0,1]],
    missing:[],
-   flags:[...(cat=='Saturday'&&peak&&g<100?['Peak Saturdays need 100+ guests']:[]),...(I.h<3||I.h>6?['Drink packages run 3–6 hours']:[]),...(g>100?['Bar staff above 100 guests is my estimate from hourly rates: confirm']:[])]};
+   flags:[...(cat=='Saturday'&&peak&&g<100?['Peak Saturdays need 100+ guests']:[]),...(I.h<3||I.h>6?['Drink packages run 3–6 hours']:[]),'Sales tax of 10.75% on drinks not included']};
  }},
 {id:'colvin-house',tour:['2026-12-18','12:30 PM'],col:'#c25a1e',col2:'#ec9450',name:'Colvin House',where:'Edgewater, near Lake Michigan · 2026 rates',
 menus:[
@@ -361,11 +370,53 @@ const split=q=>{if(Array.isArray(q))return[q[0],q[1]];const m=q.match(/^(.+?[?.]
 const qlist=(key,items)=>`<ol class="ql">${items.map((q,i)=>{const id=`q-${key}-${i}`,[a,b]=split(q);return `<li><label><input type="checkbox" class="q" id="${id}" data-key="${key}"${CK[id]?' checked':''}><span class="t"><strong>${esc(a)}</strong>${b?`<span>${esc(b)}</span>`:''}</span></label></li>`}).join('')}</ol>`;
 const done=(key,n)=>{let c=0;for(let i=0;i<n;i++)if(CK[`q-${key}-${i}`])c++;return `${c} of ${n} asked`};
 const notesHtml=(id,name)=>`<section class="notes"><h3>Our notes</h3><p class="h">${id=='general'?'Anything that applies to all venues, or how they compare.':id.startsWith('cat-')?'Quotes, tasting notes, follow-ups.':'Impressions, answers from the tour, follow-ups.'} Saves automatically.</p><textarea class="note" id="note-${id}" data-n="${id}" aria-label="Notes on ${esc(name)}" readonly placeholder="Loading notes…"></textarea><p class="st" id="st-${id}"></p></section>`;
+const contractHtml=v=>v.contract?`<details class="qa" open><summary>Your contract<small>sent Dec 16, 2026 · not signed yet</small></summary><div class="in2">
+<section><h4>Estimated billing<small>Saturday, May 27, 2028 · 5–11 PM · 150 guests</small></h4>
+<ul class="bill">
+<li><span>Saturday full room rental, 2028 peak</span><b>$13,000.00</b></li>
+<li><span>Ceremony setup and teardown</span><b>$500.00</b></li>
+<li><span>Silver bar, 5 hours · 150 × $61</span><b>$9,150.00</b></li>
+<li><span>Dinner table wine · 1 × $10</span><b>$10.00</b></li>
+<li><span>Extra bartender · 5 hrs × $43</span><b>$215.00</b></li>
+<li class="sub"><span>Subtotal</span><b>$22,875.00</b></li>
+<li><span>Sales tax 10.75% (on drinks)</span><b>$984.70</b></li>
+<li><span>Gratuity 18% (on drinks)</span><b>$1,648.80</b></li>
+<li><span>Card processing fee 3%</span><b>$686.25</b></li>
+<li class="tot"><span>Grand total</span><b>$26,194.75</b></li>
+<li><span>Deposit due at signing (50%)</span><b>$13,097.38</b></li>
+</ul>
+<p class="tip" style="font-style:normal">Rental includes 12 PM entry, the 6-hour event (guests can enter 15 minutes early), 1 hour after, 200 black chairs, 10 round tables, 20 farmhouse tables, 8 black high-tops, AV and lighting. Not in the contract: catering, the required day-of coordinator, insurance and vendor meals.</p>
+<h4>Deadlines</h4>
+<ul class="bill dl">
+<li><span>Pricing expires 30 days after it was sent</span><b>about Jan 15, 2027</b></li>
+<li><span>Full refund if you cancel</span><b>within 7 days of signing</b></li>
+<li><span>Cancel by then: deposit back minus a $1,000 fee</span><b>Aug 27, 2027</b></li>
+<li><span>Insurance certificate due ($1M/$2M, River Room named as additional insured)</span><b>Apr 27, 2028</b></li>
+<li><span>Final guest count, bar package, final payment and vendor insurance certificates; no changes after</span><b>May 13, 2028</b></li>
+</ul></section>
+<div><section class="box"><h4>Check before signing</h4><ul>
+<li><b>Table wine:</b> listed as 1 × $10 = $10. If it’s meant for every guest, it’s $1,500 plus tax and gratuity. The estimate above counts it per guest.</li>
+<li><b>Gratuity:</b> the terms say a required 15% gratuity, but the bill charges 18%.</li>
+<li><b>Card fee:</b> 3% ($686.25) is added; ask whether paying by check or bank transfer avoids it.</li>
+<li><b>Bussers:</b> the packages PDF lists an extra busser for each additional 100 guests; the contract charges none. Confirm none is needed at 150.</li>
+<li><b>Catering fee:</b> you were told there’s a $2,000 outside catering vendor fee, and the estimate includes it. The contract’s wording charges it only for caterers not on the approved list, so get in writing whether it applies to approved caterers too.</li>
+<li><b>Cancellation:</b> within 9 months of the date, the whole deposit is lost.</li>
+</ul></section>
+<section class="box"><h4>Rules to know</h4><ul>
+<li>All alcohol must come from River Room.</li>
+<li>Caterers not on the approved list need River Room’s approval. Other vendors can be anyone, with insurance certificates 14 days before.</li>
+<li>Vendor meals are required for the manager on duty, bar staff and bussers.</li>
+<li>A professional day-of coordinator is required above 100 guests.</li>
+<li>Candles only in glass cylinders taller than the flame; nothing fastened to the ceiling; no glitter or confetti.</li>
+<li>2 site visits plus a final walkthrough, booked ahead. Rehearsal is case by case and must end by 6 PM.</li>
+<li>Saturdays in peak season need at least 100 guests on the drink package.</li>
+<li>Contact: ahenry@riverroomchicago.com</li>
+</ul></section></div></div></details>`:'';
 const menuHtml=v=>v.menus?`<details class="qa"><summary>In-house catering menus<small>${v.menus.length} sample menus · no food and beverage minimum</small></summary><div class="in2" style="grid-template-columns:minmax(0,1fr)"><p class="tip" style="font-style:normal;margin:0">Colvin House caters in-house and creates menus for each couple; these are sample menus from their brochure. Prices are per person and <b>don’t include staffing</b>. The food price (cocktail hour plus dinner) is what the estimate above uses; the cocktails and bar shown with each menu are priced separately. Any fully licensed outside caterer is also allowed.</p>
 <div class="mgrid">${v.menus.map(([n,food,parts])=>`<section class="box mbox" data-menu="${esc(n)}"><h4>${esc(n)}<span class="mp">$${food}<small> food per guest</small></span></h4><ul>${parts.map(([h,d])=>`<li><b>${esc(h)}</b><br>${esc(d)}</li>`).join('')}</ul></section>`).join('')}</div>
 <section class="box"><h4>Bar packages and add-ons</h4><ul><li><b>Packages, per person:</b> Thorndale (beer, house wine, champagne) $20–36; Sheridan $22–38; Edgewater $26–42; Ward 48 $33–52, from 2 to 6+ hours. Sheridan, Edgewater and Ward 48 include the beer and wine package.</li><li><b>Add-ons, per person:</b> custom signature cocktails $6–12; bubbly bar $10; Bloody Mary bar $12.</li></ul></section></div></details>`:'';
-const catHtml=v=>v.caterers?`<details class="qa"><summary>Approved caterers<small>${v.caterers.length} on the venue's list</small></summary><div class="in"><div class="ask"><p class="tip" style="font-style:normal">Typical price per person from public listings; most exclude tax, service charge and rentals. “From” prices are starting points, not averages.</p><ul class="cats">${v.caterers.map(([n,p,d,u,c])=>`<li><span><b>${u?`<a href="${u}">${esc(n)}</a>`:esc(n)}</b><small>${esc(c)}</small></span><span class="pr">${esc(p)}</span><span>${esc(d)}</span></li>`).join('')}</ul></div></div></details>`:'';
-const qaHtml=v=>{const q=QA[v.id];if(!q)return menuHtml(v)+catHtml(v);return menuHtml(v)+catHtml(v)+`<details class="qa"><summary>Tour questions<small id="cnt-${v.id}">${done(v.id,q.qs.length)}</small></summary><div class="in2">
+const catHtml=v=>v.caterers?`<details class="qa"><summary>Approved caterers<small>${v.caterers.length} on the venue's list</small></summary><div class="in"><div class="ask"><p class="tip" style="font-style:normal">The estimate above includes River Room’s $2,000 outside catering vendor fee. Typical price per person from public listings; most exclude tax, service charge and rentals. “From” prices are starting points, not averages.</p><ul class="cats">${v.caterers.map(([n,p,d,u,c])=>`<li><span><b>${u?`<a href="${u}">${esc(n)}</a>`:esc(n)}</b><small>${esc(c)}</small></span><span class="pr">${esc(p)}</span><span>${esc(d)}</span></li>`).join('')}</ul></div></div></details>`:'';
+const qaHtml=v=>{const q=QA[v.id];if(!q)return contractHtml(v)+menuHtml(v)+catHtml(v);return contractHtml(v)+menuHtml(v)+catHtml(v)+`<details class="qa"><summary>Tour questions<small id="cnt-${v.id}">${done(v.id,q.qs.length)}</small></summary><div class="in2">
 <section><h4>Ask on the tour<small>tick each one as you go</small></h4>${qlist(v.id,q.qs)}</section>
 <div><section class="box"><h4>Already in your notes</h4><ul>${q.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${v.id=='cheney-mansion'?'<p class="tip">Since then, the website and 2026 rental contract have answered several of these. See the facts and estimate above.</p>':''}</section>
 ${q.clarify.length?`<section class="box"><h4>Partly answered: clarify</h4><ul>${q.clarify.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></section>`:''}</div></div></details>`};
