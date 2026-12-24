@@ -89,10 +89,10 @@ const L=[
 ['Odds and ends','tin','Empty beer bottles',()=>'1 per team',s=>has(s,'chim'),'For Chimney drop. Check that the long end of a candy cane slides into the neck.'],
 ['Odds and ends','pen','Marker and tape',()=>'1 each',s=>has(s,'bow','tin','money','flip','fish'),'']];
 const S=[['Convosight: viral Christmas party games, 2026','https://www.convosight.com/tools/moments/us/2026-12-16/christmas-family-party-games'],['Living with Lady: 2026 Christmas games','https://livingwithlady.com/2026/12/26740.html'],['Pretty My Party: reindeer cup stacking','https://www.prettymyparty.com/reindeer-cup-stacking-game/'],['TikTok: thekwendyhome’s five holiday games','https://www.tiktok.com/@thekwendyhome/video/7577471506842684680'],['Upworthy: family Christmas Olympics','https://www.upworthy.com/family-shares-christmas-olympics']];
-const NAMES=[];
+const NAMES=['Matt','Amy','Marcia','John','Lauri','Cliff','Matthew','Jules','David','Rachel'];
 const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},n:p.length?cl(p.length,3,30):8}};
 const MODES={duel:'Best for Candy cane fishing, and for racing in the cup, balloon and marshmallow games.',pair:'Best for Chimney drop.',big:'Best for Flip cup tic tac toe.'};
-let s=clean(),db=null;try{s=clean({...JSON.parse(localStorage.xmas||'{}')})}catch{}
+let s=clean(),db=null;try{const o={...JSON.parse(localStorage.xmas||'{}')};if(!o.people?.length)delete o.people;s=clean(o)}catch{}
 $('src').innerHTML=S.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('');
 const row=(id,a,b,q)=>`<label class="it"><input type="checkbox" id="c-${id}" ${s.done[id]?'checked':''}><span><b>${a}</b>${b?`<span class="sm">${b}</span>`:''}</span>${q!=null?`<strong>${q}</strong>`:''}</label>`;
 // Animated "how to play" scenes. draw() rebuilds the cards, so each scene is one kept element that gets put back.
