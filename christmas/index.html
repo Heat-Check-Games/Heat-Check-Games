@@ -27,6 +27,7 @@ h1,h2,h3,p{margin:0}h2,h3{font-family:var(--t);font-weight:400;line-height:1.08;
 .addp{display:flex;gap:9px;flex-wrap:wrap}.addp[hidden]{display:none}.addp input{flex:1 1 170px;max-width:290px;min-height:44px;padding:0 15px;border:2.500px solid var(--ink);border-radius:99px;background:#fffaf0;color:var(--ink);font:700 16px Archivo,sans-serif}.lk{min-height:44px;padding:0 15px;border:2.500px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700}.tlk{min-height:44px;padding:0 4px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;border:2.500px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--pan)}.seg button{min-height:52px;padding:6px;border:0;background:none;font:400 clamp(14px,3.800vw,18px)/1.1 var(--t)}.seg button+button{border-left:2.500px solid var(--ink)}.seg [aria-pressed=true]{background:var(--y)}.pinkb :focus-visible{outline-color:var(--y)}
 .shuf{justify-self:start;min-height:62px;padding:0 32px;border:2.500px solid var(--ink);border-radius:18px;background:var(--a);color:var(--bg);font:400 26px/1 var(--t);text-shadow:-2px 2px 0 var(--ink);box-shadow:-5px 5px 0 var(--ink)}.shuf:hover{background:var(--red)}.shuf:active{transform:translate(-3px,3px);box-shadow:-2px 2px 0 var(--ink)}.shuf:disabled{opacity:.5;cursor:default}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:-6px}.rh[hidden]{display:none}.rh h3{color:var(--y)}.dot{display:inline-flex;align-items:center;gap:8px}.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff5a36;animation:lvp 1.4s ease-in-out infinite alternate}@keyframes lvp{to{opacity:.35}}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px 22px}.res:empty{display:none}.mt{position:relative;display:grid;grid-template-columns:1fr 1fr;border:2.500px solid var(--ink);border-radius:18px;box-shadow:-5px 5px 0 var(--ink);overflow:hidden;color:var(--bg);font:400 clamp(20px,5.600vw,25px)/1.1 var(--t)}.mt span{min-height:92px;display:grid;place-items:center;padding:14px 26px 14px 10px;text-align:center;overflow-wrap:anywhere;text-shadow:-2px 2px 0 var(--ink)}.mt span:first-child{background:var(--a)}.mt span:last-of-type{background:var(--b);padding:14px 10px 14px 26px}.mt b{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;display:grid;place-items:center;border:2.500px solid var(--ink);border-radius:50%;background:var(--y);color:var(--ink);font:400 17px/1 var(--t)}
 .sd{border:2.500px solid var(--ink);border-radius:18px;box-shadow:-5px 5px 0 var(--ink);overflow:hidden;background:var(--pan)}.sd h3{padding:12px 16px;color:var(--bg);background:var(--c);text-shadow:-2px 2px 0 var(--ink);border-bottom:2.500px solid var(--ink)}.sd p{padding:14px 16px;font:400 22px/1.45 var(--t)}
 .res.pop>*{animation:pop .38s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes pop{from{transform:scale(.8) rotate(-2deg);opacity:0}}.res.spin{opacity:.75}
@@ -39,7 +40,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}nav::a
 <form class="addp" id="addp" hidden><input id="nm" maxlength="24" placeholder="Add a name" aria-label="Name to add" autocomplete="off"><button class="lk">Add</button></form>
 <div class="seg" id="seg" role="group" aria-label="How to split people up"><button data-m="duel">Head to head</button><button data-m="pair">Teams of 2</button><button data-m="big">Two teams</button></div>
 <p class="sm" id="good" style="margin-top:-8px"></p>
-<button class="shuf" id="shuf">Shuffle</button><div class="res" id="res" aria-live="polite"></div></div></section>
+<button class="shuf" id="shuf">Shuffle</button><div class="rh" id="rh" hidden><h3 id="rt"></h3><span class="sm" id="rw"></span></div><p class="sm" id="live" hidden></p><div class="res" id="res" aria-live="polite"></div></div></section>
 <style>
 section{padding-block:34px}.head{display:flex;align-items:end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:20px}#left{font:400 21px var(--t);color:var(--felt)}
 .shop summary{display:flex;align-items:center;gap:12px;padding:18px 0;cursor:pointer;list-style:none}.shop summary::-webkit-details-marker{display:none}.shop summary::after{content:"";width:13px;height:13px;margin:-6px 5px 0 0;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg);transition:transform .2s}.shop[open] summary::after{transform:rotate(225deg);margin-top:6px}.shop{background:var(--pan);border:2.500px solid var(--ink);border-radius:20px;box-shadow:-5px 5px 0 var(--ink);padding:0 22px}.shop h2{font-size:clamp(23px,5vw,34px)}.shop #left{margin-left:auto;white-space:nowrap;font-size:clamp(15px,4vw,21px)}.shop[open] .cols{padding-top:8px}.shop>.sm{padding:10px 0 20px}
@@ -89,10 +90,10 @@ const L=[
 ['Odds and ends','tin','Empty beer bottles',()=>'1 per team',s=>has(s,'chim'),'For Chimney drop. Check that the long end of a candy cane slides into the neck.'],
 ['Odds and ends','pen','Marker and tape',()=>'1 each',s=>has(s,'bow','tin','money','flip','fish'),'']];
 const S=[['Convosight: viral Christmas party games, 2026','https://www.convosight.com/tools/moments/us/2026-12-16/christmas-family-party-games'],['Living with Lady: 2026 Christmas games','https://livingwithlady.com/2026/12/26740.html'],['Pretty My Party: reindeer cup stacking','https://www.prettymyparty.com/reindeer-cup-stacking-game/'],['TikTok: thekwendyhome’s five holiday games','https://www.tiktok.com/@thekwendyhome/video/7577471506842684680'],['Upworthy: family Christmas Olympics','https://www.upworthy.com/family-shares-christmas-olympics']];
-const NAMES=['Matt','Amy','Marcia','John','Lauri','Cliff','Matthew','Jules','David','Rachel'];
-const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},n:p.length?cl(p.length,3,30):8}};
+const NAMES=[];
+const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',tmode:MODES[v?.tmode]?v.tmode:MODES[v?.mode]?v.mode:'duel',when:Number(v?.when)||0,teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},n:p.length?cl(p.length,3,30):8}};
 const MODES={duel:'Best for Candy cane fishing, and for racing in the cup, balloon and marshmallow games.',pair:'Best for Chimney drop.',big:'Best for Flip cup tic tac toe.'};
-let s=clean(),db=null;try{const o={...JSON.parse(localStorage.xmas||'{}')};if(!o.people?.length)delete o.people;s=clean(o)}catch{}
+let s=clean(),db=null;try{s=clean({...JSON.parse(localStorage.xmas||'{}')})}catch{}
 $('src').innerHTML=S.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('');
 const row=(id,a,b,q)=>`<label class="it"><input type="checkbox" id="c-${id}" ${s.done[id]?'checked':''}><span><b>${a}</b>${b?`<span class="sm">${b}</span>`:''}</span>${q!=null?`<strong>${q}</strong>`:''}</label>`;
 // Animated "how to play" scenes. draw() rebuilds the cards, so each scene is one kept element that gets put back.
@@ -408,12 +409,27 @@ function teams(){const inn=s.people.filter(p=>!p.out);$('ppl').innerHTML=s.peopl
 $('pnote').textContent=!s.people.length?'Add everyone who’s playing to get started.':editing?'Tap a name to remove it.':`${inn.length} playing. Tap a name to sit someone out.`;
 $('addp').hidden=!(editing||!s.people.length);$('edit').textContent=editing?'Done':'Edit names';$('edit').setAttribute('aria-expanded',editing);$('edit').hidden=!s.people.length;
 for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m==s.mode);$('good').textContent=MODES[s.mode];$('shuf').disabled=inn.length<2;$('shuf').textContent=s.teams.length?'Shuffle again':'Shuffle';
-if(!spin){$('res').className='res';$('res').innerHTML=show(s.teams,s.mode)}}
+if(!spin){$('res').className='res';$('res').innerHTML=show(s.teams,s.tmode)}head();live()}
 function shuffle(){const a=s.people.filter(p=>!p.out).map(p=>p.name);if(a.length<2||spin)return;const was=new Set(s.teams.map(key));let best,low=1e9;
 // try for match-ups nobody just had
 for(let i=0;i<60&&low;i++){const g=cut(mix(a),s.mode),c=g.filter(x=>x.length>1&&was.has(key(x))).length;if(c<low){low=c;best=g}}
-const end=()=>{spin=0;set({teams:best});$('res').className='res pop'};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();
-let n=0;$('res').setAttribute('aria-busy','true');spin=setInterval(()=>{if(++n>11){clearInterval(spin);$('res').removeAttribute('aria-busy');return end()}$('res').className='res spin';$('res').innerHTML=show(cut(mix(a),s.mode),s.mode)},75)}
+spinTo(a,s.mode,()=>{set({teams:best,tmode:s.mode,when:Date.now()});$('res').className='res pop'})}
+function spinTo(a,m,done){const end=()=>{spin=0;$('res').removeAttribute('aria-busy');done()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();
+let n=0;$('res').setAttribute('aria-busy','true');clearInterval(spin);spin=setInterval(()=>{if(++n>11){clearInterval(spin);return end()}$('res').className='res spin';$('res').innerHTML=show(cut(mix(a),m),m)},75)}
+function head(){$('rh').hidden=!s.teams.length;$('rt').textContent={duel:'Head to head',pair:'Teams of 2',big:'Two teams'}[s.tmode];$('rw').textContent=s.when?'Shuffled at '+new Date(s.when).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''}
+// On the website every phone shows the latest shuffle. It is kept in the Firebase project that Heat Check Darts uses. Nobody signs in or joins.
+const FB={apiKey:'AIzaSyDkFcbpsu61iWsqzgdm57n3LpEWXT0PnYA',authDomain:'heat-check-darts.firebaseapp.com',databaseURL:'https://heat-check-darts-default-rtdb.firebaseio.com',projectId:'heat-check-darts',appId:'1:313313061677:web:1233bd99b09dfa956581a4'};
+const ON=/github\.io$/.test(location.hostname);let ref=null,lastS='',state='';
+const ld=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(Error('offline'));document.head.append(e)});
+const pack=()=>JSON.stringify({x:'xmas',people:s.people,tmode:s.tmode,when:s.when,teams:s.teams.map(g=>g.join('|'))});
+const oops=e=>{state=/permission/i.test((e?.code||'')+(e?.message||''))?'blocked':'off';live()};
+const push=()=>{if(!ref)return;const v=pack();if(v===lastS)return;lastS=v;ref.set({t:'',s:v,at:firebase.database.ServerValue.TIMESTAMP}).then(()=>{state='on';live()},oops)};
+function live(){const b=$('live');b.hidden=!ON;b.className='sm'+(state=='on'?' dot':'');b.textContent={on:'Live. Everyone who opens this page sees the latest shuffle.',off:'Not connected, so other phones won’t see your shuffles yet.',blocked:'Sharing is blocked by the database rules, so shuffles stay on this phone.'}[state]||'Connecting…'}
+function got(x){state='on';const v=x.val();if(!v){lastS='';if(s.people.length)push();return live()}if(v.s===lastS)return live();let d;try{d=clean(JSON.parse(v.s))}catch{return}
+const first=!lastS,fresh=d.when!=s.when;lastS=v.s;const go=()=>{s={...s,people:d.people,tmode:d.tmode,teams:d.teams,when:d.when,n:d.n};try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw()};
+if(!first&&fresh&&d.teams.length)spinTo(d.teams.flat(),d.tmode,()=>{go();$('res').className='res pop'});else go()}
+async function connect(){try{const V='https://www.gstatic.com/firebasejs/10.12.2/';await ld(V+'firebase-app-compat.js');await Promise.all([ld(V+'firebase-auth-compat.js'),ld(V+'firebase-database-compat.js')]);firebase.initializeApp(FB);await firebase.auth().signInAnonymously();ref=firebase.database().ref('rooms/XMAS');ref.on('value',got,oops)}catch(e){oops(e);setTimeout(()=>{if(!ref)retry()},15000)}}
+const retry=()=>{if(window.firebase?.apps?.length)firebase.auth().signInAnonymously().then(()=>{ref=firebase.database().ref('rooms/XMAS');ref.on('value',got,oops)},()=>setTimeout(retry,15000));else connect()};
 function draw(){const f=document.activeElement?.id;teams();const on=L.filter(i=>i[4](s)),a=[...new Set(on.map(i=>i[0]))];
 $('list').innerHTML=a.map(h=>`<div class="aisle"><h3>${h}</h3>${on.filter(i=>i[0]==h).map(i=>row(i[1],i[2],i[5],i[3](s.n,s))).join('')}</div>`).join('');
 const left=on.filter(i=>!s.done[i[1]]).length;$('left').textContent=on.length?left?`${left} of ${on.length} left`:'All set':'';
@@ -421,15 +437,16 @@ const art=g=>`<article class="g"><h3>${g.t}</h3>${SCENES[g.id]?`<div data-scene=
 $('gs').innerHTML=P.map(art).join('');mount();
 $('ord').innerHTML=P.map(g=>`<li><b>${g.m} min</b><div style="width:${g.m*3.800}%">${g.t}</div></li>`).join('');$('tot').textContent=P.length?`About ${P.reduce((x,g)=>x+g.m,0)} minutes, plus arguing over the rules`:'';
 if(f)document.getElementById(f)?.focus({preventScroll:true})}
-let q=Promise.resolve();function set(d,m){for(const k in d)s[k]=k=='done'?{...s.done,...d.done}:d[k];s.n=s.people.length?cl(s.people.length,3,30):8;try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw();if(db)q=q.then(()=>db.doc('plan/state').update(k2(d))).catch(()=>{})}
+let q=Promise.resolve();function set(d,m){for(const k in d)s[k]=k=='done'?{...s.done,...d.done}:d[k];s.n=s.people.length?cl(s.people.length,3,30):8;try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw();push();if(db)q=q.then(()=>db.doc('plan/state').update(k2(d))).catch(()=>{})}
 const k2=d=>({...d,...(d.done&&{done:{...s.done}}),...(d.teams&&{teams:d.teams.map(g=>g.join('|'))}),...(d.people&&{n:s.n})});
 $('shuf').onclick=shuffle;$('edit').onclick=()=>{editing=!editing;teams();if(editing)$('nm').focus()};
-$('seg').onclick=e=>{const m=e.target.dataset.m;if(m&&m!=s.mode&&!spin)set({mode:m,teams:[]})};
-$('ppl').onclick=e=>{const i=e.target.dataset.p;if(i==null||spin)return;set({people:editing?s.people.filter((_,j)=>j!=i):s.people.map((p,j)=>j==i?{...p,out:!p.out}:p),teams:[]})};
-$('addp').onsubmit=e=>{e.preventDefault();const v=$('nm').value.replace(/\|/g,'').trim();if(!v||s.people.length>29||s.people.some(p=>p.name.toLowerCase()==v.toLowerCase()))return;editing=true;$('nm').value='';set({people:[...s.people,{name:v,out:false}],teams:[]});$('nm').focus()};
+$('seg').onclick=e=>{const m=e.target.dataset.m;if(m&&m!=s.mode&&!spin)set({mode:m})};
+$('ppl').onclick=e=>{const i=e.target.dataset.p;if(i==null||spin)return;set({people:editing?s.people.filter((_,j)=>j!=i):s.people.map((p,j)=>j==i?{...p,out:!p.out}:p)})};
+$('addp').onsubmit=e=>{e.preventDefault();const v=$('nm').value.replace(/\|/g,'').trim();if(!v||s.people.length>29||s.people.some(p=>p.name.toLowerCase()==v.toLowerCase()))return;editing=true;$('nm').value='';set({people:[...s.people,{name:v,out:false}]});$('nm').focus()};
 document.addEventListener('change',e=>{if(e.target.id.startsWith('c-'))set({done:{[e.target.id.slice(2)]:e.target.checked}})});
 document.querySelector('nav a[href="#shop"]').onclick=()=>{$('shopd').open=true};
 draw();
+if(ON)connect();
 window.claude?.use?.('db').then(d=>{db=d;d?.doc('plan/state').onSnapshot(x=>{if(!x.exists||x.metadata?.fromCache)return;const v=x.data();const pop=!spin&&JSON.stringify(clean(v).teams)==JSON.stringify(s.teams)&&$('res').classList.contains('pop');s=clean(v);draw();if(pop)$('res').className='res pop'},()=>{})}).catch(()=>{})}
 
 {// the same string of winter lights that hangs in Studio
