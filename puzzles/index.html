@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat Check Puzzles</title>
+<meta name="claude:search" content="A matching and puzzle game hub opening with Sudoku. Pick easy to expert, tap a square and fill in numbers with a number pad, pencil in notes, undo, get hints, and track best times. Retro cream poster style with a flame logo and rainbow stripes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#efe5cf;--pan:#e4d7bb;--ink:#1b1a17;--mute:#6b6253;--a:#e0461f;--b:#2a8ca3;--y:#f2a81d;--felt:#1d5b3f;--felt2:#174a33;--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper),radial-gradient(ellipse at 50% 30%,#f4ecda,#e6d8b8);background-color:var(--bg);color:var(--ink);font:500 16px/1.45 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:0 16px 60px;--wear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -34 26.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+h1,h2,b.t{font-family:"Titan One",sans-serif;font-weight:400}
+button{cursor:pointer;border:2.5px solid var(--ink);border-radius:999px;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);font:700 15px Archivo,system-ui,sans-serif;box-shadow:3px 3px 0 var(--a);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--a)}
+button:disabled{opacity:.4;pointer-events:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.ghost{background:transparent;color:var(--ink);box-shadow:-3px 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{position:relative;padding:96px 0 26px;text-align:center;isolation:isolate}
+.stripes{position:absolute;z-index:-1;pointer-events:none;fill:none;stroke-width:13;-webkit-mask:var(--wear);mask:var(--wear)}
+.s1{left:-14px;top:0;width:120px;height:210px}
+.lw{position:relative;display:inline-block;isolation:isolate}
+.logo{position:relative;display:inline-flex;margin:0;flex-direction:column;align-items:center;-webkit-mask:var(--wear);mask:var(--wear)}
+.hc{font:400 clamp(52px,15vw,96px)/.9 "Titan One",sans-serif;color:var(--ink);letter-spacing:.01em;text-shadow:-2px 2px 0 var(--bg),-4px 4px 0 var(--bg),-6px 6px 0 var(--y),-8px 8px 0 var(--y),-10px 10px 0 var(--a),-12px 12px 0 var(--a),-14px 14px 0 #b8322a,-16px 16px 0 #b8322a,-18px 18px 0 var(--b),-20px 20px 0 var(--b);padding:0 0 22px 22px;margin:0}
+.hc span{display:block}
+.dt{display:flex;align-items:center;gap:12px;font:400 clamp(20px,5.5vw,30px)/1 "Titan One",sans-serif;letter-spacing:.32em;padding-left:.32em;text-shadow:-2px 2px 0 var(--bg),-4px 4px 0 var(--a)}
+.dt::before,.dt::after{content:"";width:clamp(28px,10vw,60px);height:16px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
+.fl{position:absolute;left:50%;top:-44%;width:80%;transform:translateX(-47%);z-index:-1;-webkit-mask:var(--wear);mask:var(--wear)}
+.fl .o{fill:#ea8f2e}.fl .i{fill:var(--a)}.fl .c{fill:var(--bg)}.fl circle{fill:#ea8f2e}.fl circle.r{fill:var(--a)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-weight:700}
+.nav a[hidden]{display:none}.nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.hz{display:none}
+body.t .top{display:flex;align-items:center;gap:14px;padding:22px 0 8px;text-align:left}
+body.t .s1{display:none}
+body.t .hz{display:block;flex:1;align-self:center;height:20px;margin:0 0 6px -16px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%);-webkit-mask:var(--wear);mask:var(--wear)}
+body.t .lw{flex:none}
+body.t .hc{font-size:30px;text-shadow:-1px 1px 0 var(--bg),-2px 2px 0 var(--y),-3px 3px 0 var(--a),-4px 4px 0 #b8322a,-5px 5px 0 var(--b);padding:0 0 6px 6px}
+body.t .dt{font-size:10px;gap:5px;text-shadow:-1px 1px 0 var(--bg),-2px 2px 0 var(--a)}
+body.t .dt::before,body.t .dt::after{height:8px;width:14px}
+</style>
+<nav class="nav"><a id="hub" href="../">← All games</a><a id="hm" href="#" hidden>Puzzles</a></nav>
+<div class="top"><i class="hz" aria-hidden="true"></i><svg class="stripes s1" viewBox="0 0 120 210" aria-hidden="true"><path d="M24 0 V140 Q24 200 80 200 H120" stroke="#2a8ca3"></path><path d="M44 0 V140 Q44 180 80 180 H120" stroke="#e0461f"></path><path d="M64 0 V140 Q64 160 80 160 H120" stroke="#f2a81d"></path></svg><div class="lw"><svg class="fl" viewBox="0 0 200 260" aria-hidden="true"><path class="o" d="M100 255C45 255 16 215 20 168C23 133 45 113 42 82C61 98 65 120 62 140C74 108 70 66 94 16C99 58 124 74 132 112C137 94 146 82 151 58C172 94 184 130 181 170C178 222 150 255 100 255Z"></path><path class="o" d="M28 124C24 100 36 82 54 64C46 88 40 104 28 124Z"></path><path class="o" d="M166 92C170 76 180 66 194 58C188 78 178 88 166 92Z"></path><path class="o" d="M116 12C130 22 136 34 134 50C128 38 122 26 116 12Z"></path><path class="i" d="M100 252C64 252 46 222 50 188C53 162 70 148 72 124C85 140 87 158 84 174C95 150 99 124 112 96C119 128 139 148 144 176C148 218 132 252 100 252Z"></path><path class="c" d="M100 250C79 250 71 231 74 212C77 195 90 185 94 168C103 187 121 199 123 220C124 239 115 250 100 250Z"></path><circle cx="82" cy="10" r="4"></circle><circle cx="92" cy="4" r="2"></circle><circle cx="158" cy="44" r="3.5"></circle><circle cx="14" cy="150" r="3.5"></circle><circle cx="188" cy="140" r="3"></circle><circle class="r" cx="104" cy="120" r="3"></circle><circle class="r" cx="62" cy="200" r="2.5"></circle><circle class="r" cx="150" cy="210" r="3"></circle></svg><h1 class="logo" aria-label="Heat Check Puzzles"><span class="hc"><span>HEAT</span><span>CHECK</span></span><span class="dt">PUZZLES</span></h1></div></div>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:140px;padding:16px;border:2.5px solid var(--ink);border-radius:18px;background:var(--pan);color:var(--ink);box-shadow:-4px 4px 0 var(--ink);text-decoration:none;font-size:14px;line-height:1.35;position:relative;overflow:hidden}
+.tile b.t{font-size:26px;line-height:1}
+.tile.big{grid-column:1/-1;min-height:170px;background:linear-gradient(135deg,#f6c25a,var(--y) 55%,#e39a12);color:var(--ink)}
+.tile.big b.t{font-size:34px;text-shadow:-3px 3px 0 var(--bg)}
+.tile.big>span:not(.mini){max-width:60%}
+.tile.big small{font-weight:700;margin-top:auto}
+.tile .mini{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,22px);grid-template-rows:repeat(3,22px);border:2.5px solid var(--ink);background:var(--bg);box-shadow:-3px 3px 0 var(--ink)}
+.tile .mini i{display:grid;place-items:center;border:1px solid rgba(27,26,23,.25);font:400 14px "Titan One",sans-serif;font-style:normal}
+.tile .mini i.u{color:var(--b)}
+.tile.soon{grid-column:1/-1;opacity:.6;box-shadow:-3px 3px 0 var(--mute);border-style:dashed;min-height:100px}
+.tile.soon small{margin-top:auto;font-weight:700;color:var(--mute)}
+.tile:active:not(.soon){transform:translate(-2px,2px);box-shadow:-2px 2px 0 var(--ink)}
+</style>
+<section id="home">
+<div class="tiles">
+<a class="tile big" href="#sudoku"><b class="t">Sudoku</b><span>Fill every row, column and box with 1 to 9. Easy to expert.</span><small id="sdsum">New puzzle every time</small><span class="mini" aria-hidden="true"><i>5</i><i></i><i class="u">3</i><i></i><i>7</i><i></i><i class="u">8</i><i></i><i>2</i></span></a>
+<div class="tile soon"><b class="t">Something new</b><span>A Heat Check original is on the way.</span><small>Coming soon</small></div>
+</div>
+</section>
+<style>
+.band{margin:6px -16px 0;padding:14px 16px 20px;background:linear-gradient(135deg,#f6c25a,var(--y) 55%,#e39a12);border-block:4px solid var(--ink);position:relative}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:12px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
+.sbar{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 0 10px;font-weight:700;font-size:13px}
+.sbar b{display:block;font:400 22px/1 "Titan One",sans-serif;text-shadow:-2px 2px 0 var(--bg)}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.lv button{min-height:36px;padding:0 12px;font-size:13px;background:var(--bg);color:var(--ink);box-shadow:-2px 2px 0 var(--ink)}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#grid{--s:min(calc((100vw - 32px - 6px)/9),52px);display:grid;grid-template-columns:repeat(9,var(--s));grid-template-rows:repeat(9,var(--s));width:max-content;margin:0 auto;border:3px solid var(--ink);background:var(--bg);box-shadow:-5px 5px 0 var(--ink);border-radius:6px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c{position:relative;display:grid;place-items:center;border-right:1px solid rgba(27,26,23,.22);border-bottom:1px solid rgba(27,26,23,.22);font:400 calc(var(--s)*.56) "Titan One",sans-serif;cursor:pointer;color:var(--ink)}
+.c.br{border-right:2.5px solid var(--ink)}.c.bb{border-bottom:2.5px solid var(--ink)}
+.c.u{color:var(--b)}.c.bad{color:var(--a);background:#fbd9cc}
+.c.zone{background:#f6edd8}.c.same{background:#f9dc8f}.c.sel{background:var(--y)}
+.c.sel.bad{background:#f4b39f}
+.c .nt{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);font:700 calc(var(--s)*.22)/1 Archivo,sans-serif;color:var(--mute)}
+.c .nt span{display:grid;place-items:center}
+.c.pop{animation:pop .3s ease-out}@keyframes pop{50%{transform:scale(1.18)}}
+.c.wave{animation:wave .5s ease-out both}@keyframes wave{50%{background:var(--y);transform:scale(1.08)}}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.tools button{min-height:48px;padding:0 6px;font-size:14px}
+.tools button[aria-pressed=true]{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:12px}
+.pad button{min-height:58px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 24px/1 "Titan One",sans-serif;background:var(--bg);color:var(--ink);box-shadow:-3px 3px 0 var(--ink);border-radius:12px}
+.pad button small{font:700 10px Archivo,sans-serif;color:var(--mute)}
+.pad.notes button{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.stats div{background:var(--pan);border:2.5px solid var(--ink);border-radius:14px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+.stats b{display:block;font:400 24px "Titan One",sans-serif;color:var(--ink)}
+.rules{font-size:13px;color:var(--mute);margin:14px 0 0}
+.win{position:fixed;inset:0;display:grid;place-items:center;background:rgba(27,26,23,.45);z-index:60;padding:16px}
+.win div{background:var(--bg);border:3px solid var(--ink);border-radius:18px;box-shadow:-5px 5px 0 var(--ink);padding:20px 22px;text-align:center;max-width:320px}
+.win h2{margin:0 0 6px;font-size:34px;text-shadow:-3px 3px 0 var(--y)}
+.win p{margin:0 0 14px;font-weight:700}
+.win .go{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .25s;max-width:92vw;text-align:center;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+.busy{opacity:.4;pointer-events:none}
+</style>
+<section id="sd" hidden>
+<div class="band">
+ <div class="lv" id="lv"></div>
+ <div class="sbar"><div>Time<b id="tm">0:00</b></div><div style="text-align:center">Mistakes<b id="mk">0</b></div><div style="text-align:right">Hints<b id="hn">0</b></div></div>
+ <div id="grid" role="grid" aria-label="Sudoku board"></div>
+</div>
+<div class="tools"><button id="undo">Undo</button><button id="erase">Erase</button><button id="notes" aria-pressed="false">Notes</button><button id="hint">Hint</button></div>
+<div class="pad" id="pad"></div>
+<div class="stats" id="stats"></div>
+<p class="rules">Tap a square, then a number. Every row, column and 3×3 box needs 1 to 9 once each. Wrong numbers show in red. Notes lets you pencil in possibilities. Each puzzle has exactly one answer.</p>
+<div id="winbox"></div>
+</section>
+<div id="toast" role="status"></div>
+<script>
+{
+const ONSITE=/github\.io$|netlify\.app$/.test(location.hostname);
+const HUB_URL='https://claude.ai/artifact/4km2CnkP6gvWf54DECUdsQ';
+const $=s=>document.querySelector(s);
+if(!ONSITE)$('#hub').href=HUB_URL;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- puzzle maker ---------- */
+const R=i=>Math.floor(i/9),C=i=>i%9,B=i=>Math.floor(R(i)/3)*3+Math.floor(C(i)/3);
+const PEERS=[...Array(81)].map((_,i)=>[...Array(81).keys()].filter(j=>j!==i&&(R(j)===R(i)||C(j)===C(i)||B(j)===B(i))));
+function count(g,lim){// g: array 81, 0 = empty; returns number of solutions up to lim
+ const rows=Array(9).fill(0),cols=Array(9).fill(0),box=Array(9).fill(0);
+ for(let i=0;i<81;i++)if(g[i]){const m=1<<g[i];if(rows[R(i)]&m||cols[C(i)]&m||box[B(i)]&m)return 0;rows[R(i)]|=m;cols[C(i)]|=m;box[B(i)]|=m}
+ let n=0;const a=g.slice();
+ (function go(){if(n>=lim)return;let best=-1,bm=0,bc=10;
+  for(let i=0;i<81;i++)if(!a[i]){const m=~(rows[R(i)]|cols[C(i)]|box[B(i)])&1022;let c=0,x=m;while(x){x&=x-1;c++}if(c<bc){bc=c;best=i;bm=m;if(c<2)break}}
+  if(best<0){n++;return}if(!bc)return;
+  for(let d=1;d<=9;d++)if(bm&(1<<d)){const m=1<<d;a[best]=d;rows[R(best)]|=m;cols[C(best)]|=m;box[B(best)]|=m;go();rows[R(best)]^=m;cols[C(best)]^=m;box[B(best)]^=m;a[best]=0;if(n>=lim)return}})();
+ return n}
+function full(){const g=Array(81).fill(0);
+ (function go(i){if(i===81)return true;const used=new Set(PEERS[i].map(j=>g[j]));for(const d of shuf([1,2,3,4,5,6,7,8,9]))if(!used.has(d)){g[i]=d;if(go(i+1))return true}g[i]=0;return false})(0);return g}
+const LEVELS={easy:{n:'Easy',clues:40},medium:{n:'Medium',clues:32},hard:{n:'Hard',clues:27},expert:{n:'Expert',clues:23}};
+function make(lv){const sol=full(),g=sol.slice(),target=LEVELS[lv].clues;let left=81;
+ for(const i of shuf([...Array(81).keys()])){if(left<=target)break;const v=g[i];g[i]=0;if(count(g,2)!==1)g[i]=v;else left--}
+ return{g,sol}}
+
+/* ---------- state ---------- */
+const K='hc-sudoku',KS='hc-sudoku-st';
+let ST=LS.get(KS)||{};for(const l in LEVELS)ST[l]=ST[l]||{p:0,w:0,bt:0};
+let P=LS.get(K),noteMode=false,timer=0;
+const save=()=>LS.set(K,P);
+function newGame(lv){lv=lv||(P&&P.lv)||'easy';$('#grid').classList.add('busy');
+ setTimeout(()=>{const {g,sol}=make(lv);P={lv,g,sol,v:g.slice(),n:Array(81).fill(0),sel:-1,mk:0,hn:0,t0:0,el:0,done:false,h:[],cnt:false};save();$('#grid').classList.remove('busy');$('#winbox').innerHTML='';render()},30)}
+function started(){if(!P.t0)P.t0=Date.now();if(!P.cnt){P.cnt=true;ST[P.lv].p++;LS.set(KS,ST)}}
+const elapsed=()=>P.done?P.el:P.t0?Date.now()-P.t0:0;
+function snap(i){P.h.push([i,P.v[i],P.n[i],P.n.slice()]);if(P.h.length>300)P.h.shift()}
+function place(d){const i=P.sel;if(i<0||P.done||P.g[i])return;started();
+ if(noteMode){if(P.v[i])return;snap(i);P.n[i]^=1<<d;save();render();return}
+ if(P.v[i]===d)return;snap(i);P.v[i]=d;P.n[i]=0;
+ if(d!==P.sol[i]){P.mk++;}else{for(const j of PEERS[i])P.n[j]&=~(1<<d)}
+ save();render(i);check()}
+function erase(){const i=P.sel;if(i<0||P.done||P.g[i]||(!P.v[i]&&!P.n[i]))return;snap(i);P.v[i]=0;P.n[i]=0;save();render()}
+function undo(){if(P.done||!P.h.length)return;const [i,v,n,all]=P.h.pop();P.v[i]=v;P.n=all;P.sel=i;save();render()}
+function hint(){if(P.done)return;let i=P.sel;if(i<0||P.g[i]||P.v[i]===P.sol[i]){const open=[...Array(81).keys()].filter(j=>P.v[j]!==P.sol[j]);if(!open.length)return;
+  // pick the empty square with the fewest options
+  open.sort((a,b)=>opts(a)-opts(b));i=open[0];P.sel=i}
+ started();snap(i);P.v[i]=P.sol[i];P.n[i]=0;for(const j of PEERS[i])P.n[j]&=~(1<<P.sol[i]);P.hn++;save();render(i);check()}
+function opts(i){const used=new Set(PEERS[i].map(j=>P.v[j]===P.sol[j]?P.v[j]:0));let c=0;for(let d=1;d<=9;d++)if(!used.has(d))c++;return c}
+function check(){if(P.v.every((x,i)=>x===P.sol[i])){P.done=true;P.el=Date.now()-(P.t0||Date.now());save();const s=ST[P.lv];s.w++;const nb=!s.bt||P.el<s.bt;if(nb)s.bt=P.el;LS.set(KS,ST);
+ render();const cells=[...document.querySelectorAll('#grid .c')];if(!RM())cells.forEach((c,k)=>{c.style.animationDelay=((R(k)+C(k))*45)+'ms';c.classList.add('wave')});
+ setTimeout(()=>{$('#winbox').innerHTML=`<div class="win"><div><h2>Solved!</h2><p>${LEVELS[P.lv].n} in ${mmss(P.el)}${nb?' · new best':''}<br>${P.mk} mistake${P.mk===1?'':'s'} · ${P.hn} hint${P.hn===1?'':'s'}</p><button class="go" id="again">New ${LEVELS[P.lv].n.toLowerCase()} puzzle</button></div></div>`},RM()?0:1100)}}
+
+/* ---------- view ---------- */
+function render(popI){const s=P.sel,sv=s>=0?P.v[s]:0;
+ $('#lv').innerHTML=Object.entries(LEVELS).map(([k,o])=>`<button data-lv="${k}" aria-pressed="${k===P.lv}">${o.n}</button>`).join('');
+ $('#grid').innerHTML=P.v.map((v,i)=>{let cl='c';if(C(i)===2||C(i)===5)cl+=' br';if(R(i)===2||R(i)===5)cl+=' bb';
+  if(!P.g[i]&&v)cl+=v===P.sol[i]?' u':' bad';
+  if(s>=0){if(i===s)cl+=' sel';else if(sv&&v===sv)cl+=' same';else if(R(i)===R(s)||C(i)===C(s)||B(i)===B(s))cl+=' zone'}
+  if(i===popI&&!RM())cl+=' pop';
+  const nt=!v&&P.n[i]?`<span class="nt">${[1,2,3,4,5,6,7,8,9].map(d=>`<span>${P.n[i]&(1<<d)?d:''}</span>`).join('')}</span>`:'';
+  return `<div class="${cl}" data-i="${i}" role="gridcell" aria-label="Row ${R(i)+1} column ${C(i)+1}${v?', '+v:''}">${v||''}${nt}</div>`}).join('');
+ const left=d=>9-P.v.filter((x,i)=>x===d&&x===P.sol[i]).length;
+ $('#pad').className='pad'+(noteMode?' notes':'');
+ $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>{const l=left(d);return `<button data-d="${d}" ${l<=0?'disabled':''} aria-label="${d}">${d}<small>${l>0?l:''}</small></button>`}).join('');
+ $('#notes').setAttribute('aria-pressed',noteMode);$('#undo').disabled=!P.h.length||P.done;
+ $('#mk').textContent=P.mk;$('#hn').textContent=P.hn;tick();
+ $('#stats').innerHTML=Object.entries(LEVELS).map(([k,o])=>{const x=ST[k];return `<div>${o.n}<b>${x.w}/${x.p}</b>${x.bt?'best '+mmss(x.bt):'solved'}</div>`}).join('')+`<div>Total solved<b>${Object.values(ST).reduce((a,x)=>a+x.w,0)}</b></div><div>New puzzle<b style="font-size:16px;margin-top:6px"><button id="fresh" class="ghost" style="min-height:36px;font-size:13px">Start over</button></b></div>`;
+ $('#sdsum').textContent=Object.values(ST).some(x=>x.p)?`${Object.values(ST).reduce((a,x)=>a+x.w,0)} solved`:'New puzzle every time'}
+function tick(){const e=$('#tm');if(e)e.textContent=mmss(elapsed())}
+
+/* ---------- events ---------- */
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c||P.done)return;P.sel=+c.dataset.i;save();render()});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)place(+b.dataset.d)});
+$('#erase').addEventListener('click',erase);$('#undo').addEventListener('click',undo);$('#hint').addEventListener('click',hint);
+$('#notes').addEventListener('click',()=>{noteMode=!noteMode;render()});
+$('#lv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=b.dataset.lv;if(l===P.lv&&!P.done)return;
+ if(P.cnt&&!P.done&&!confirmTap(b,'Tap again'))return;newGame(l)});
+$('#stats').addEventListener('click',e=>{if(e.target.id==='fresh'){if(P.cnt&&!P.done&&!confirmTap(e.target,'Tap again'))return;newGame(P.lv)}});
+$('#winbox').addEventListener('click',e=>{if(e.target.id==='again')newGame(P.lv)});
+function confirmTap(b,msg){if(b.dataset.arm&&Date.now()-b.dataset.arm<3000)return true;b.dataset.arm=Date.now();const t=b.textContent;b.textContent=msg;setTimeout(()=>{b.textContent=t;delete b.dataset.arm},3000);return false}
+addEventListener('keydown',e=>{if(location.hash!=='#sudoku'||!P||P.done)return;const k=e.key;
+ if(/^[1-9]$/.test(k)){place(+k);e.preventDefault()}else if(k==='Backspace'||k==='Delete'||k==='0'){erase();e.preventDefault()}
+ else if(k==='n'||k==='N'){noteMode=!noteMode;render()}
+ else if(k.startsWith('Arrow')){let i=P.sel<0?40:P.sel;if(k==='ArrowUp')i=(i+72)%81;if(k==='ArrowDown')i=(i+9)%81;if(k==='ArrowLeft')i=R(i)*9+(C(i)+8)%9;if(k==='ArrowRight')i=R(i)*9+(C(i)+1)%9;P.sel=i;render();e.preventDefault()}});
+
+/* ---------- routing ---------- */
+function route(){const t=location.hash==='#sudoku';document.body.classList.toggle('t',t);$('#home').hidden=t;$('#sd').hidden=!t;$('#hm').hidden=!t;clearInterval(timer);
+ if(t){if(!P||!P.sol)newGame('easy');else render();timer=setInterval(tick,1000)}else if(P)render();scrollTo(0,0)}
+$('#hm').href='#';addEventListener('hashchange',route);
+if(P&&P.sol)render();route();
+}
+</script>
+</main></body></html>

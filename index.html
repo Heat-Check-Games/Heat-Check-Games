@@ -43,6 +43,7 @@ body.t .top{padding:40px 0 10px}body.t .hc{font-size:clamp(34px,10vw,52px);paddi
 .dr b{text-shadow:-3px 3px 0 var(--bg)}
 .cs{background:radial-gradient(ellipse at 70% 20%,#2b7a55,var(--felt) 60%,var(--felt2));color:var(--bg)}
 .cs b{text-shadow:-3px 3px 0 var(--ink)}.cs small{color:var(--y)}
+.pz{background:linear-gradient(135deg,#f6c25a,var(--y) 55%,#e39a12)}.pz b{text-shadow:-3px 3px 0 var(--bg)}
 .xm{background:radial-gradient(ellipse at 70% 20%,#e0461f,#b8322a 70%);color:var(--bg)}.xm b{text-shadow:-3px 3px 0 var(--ink)}
 .soon{border-style:dashed;box-shadow:-3px 3px 0 var(--mute);background:var(--pan);color:var(--mute);min-height:96px;grid-template-columns:1fr}
 .soon b{font-size:26px}
@@ -52,13 +53,15 @@ body.t .top{padding:40px 0 10px}body.t .hc{font-size:clamp(34px,10vw,52px);paddi
 <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1b1a17"/><circle cx="50" cy="50" r="38" fill="#efe5cf"/><circle cx="50" cy="50" r="30" fill="#e0461f"/><circle cx="50" cy="50" r="22" fill="#efe5cf"/><circle cx="50" cy="50" r="14" fill="#2a8ca3"/><circle cx="50" cy="50" r="6" fill="#f2a81d"/></svg></a>
 <a class="g cs" id="lcasino" href="casino/"><div><b>Cards</b><span>The app is the dealer. Blackjack and Solitaire are open, more tables coming.</span><small>Chips saved between visits</small></div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 40 60)"><rect x="18" y="22" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><text x="40" y="64" text-anchor="middle" font-size="30" fill="#1b1a17">♠</text></g><g transform="rotate(10 62 56)"><rect x="40" y="18" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><text x="62" y="60" text-anchor="middle" font-size="30" fill="#e0461f">♥</text></g></svg></a>
+<a class="g pz" id="lpuzzles" href="puzzles/"><div><b>Puzzles</b><span>Matching and puzzle games. Sudoku is open, a Heat Check original is coming.</span><small>Easy to expert</small></div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="6" fill="#efe5cf" stroke="#1b1a17" stroke-width="5"/><path d="M36 10V90M64 10V90M10 36H90M10 64H90" stroke="#1b1a17" stroke-width="3"/><text x="22" y="31" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#1b1a17">5</text><text x="50" y="58" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#2a8ca3">7</text><text x="78" y="86" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#e0461f">9</text></svg></a>
 <a class="g xm" id="lxmas" href="christmas/"><div><b>Christmas</b><span>Family party games with rules, videos and one shopping list.</span><small>Holiday edition</small></div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"><path fill="#f2a81d" d="M8 94L13 66H33L38 94zM35 94L40 66H60L65 94z"/><path fill="#2a8ca3" d="M62 94L67 66H87L92 94z"/><path fill="#1d5b3f" d="M21 64L26 38H46L51 64z"/><path fill="#efe5cf" d="M49 64L54 38H74L79 64z"/><circle cx="50" cy="22" r="14" fill="#efe5cf"/><path fill="#f2a81d" d="M45 3H55V9H45z"/></g></svg></a>
 <div class="g soon"><div><b>More on the way</b><span>New game series will show up here.</span></div></div>
 </section>
 <script>
 {const ONSITE=/github\.io$|netlify\.app$/.test(location.hostname);
- const CL={darts:'https://claude.ai/artifact/4FyZ99LXeBxRzToss5hfha',casino:'https://claude.ai/artifact/Kcitnde5fPhxkL8Zh4TXDp',xmas:'https://claude.ai/artifact/XChAf4UtEbv7LKhB59r1FN'};
+ const CL={darts:'https://claude.ai/artifact/4FyZ99LXeBxRzToss5hfha',casino:'https://claude.ai/artifact/Kcitnde5fPhxkL8Zh4TXDp',xmas:'https://claude.ai/artifact/XChAf4UtEbv7LKhB59r1FN',puzzles:'https://claude.ai/artifact/P4ZWKrZHDNvFUDMvwBLnkB'};
  if(!ONSITE){for(const k in CL){const a=document.getElementById('l'+k);if(CL[k])a.href=CL[k]}}}
 </script>
 </main></body></html>
