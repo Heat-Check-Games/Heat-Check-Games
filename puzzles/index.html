@@ -171,6 +171,7 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 .m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10)}
 .m.k::after{content:attr(data-n);position:absolute;bottom:4px;left:4px;right:4px;border-radius:999px;background:var(--ink);color:var(--y);font:700 12px/17px 'Archivo Narrow',Archivo,sans-serif}
 .m.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px);color:transparent}
+.m u{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px)}
 .m.drag{z-index:50;box-shadow:-6px 8px 0 rgba(0,0,0,.35)}
 .m.hint{animation:hb .5s ease-in-out 3 alternate}@keyframes hb{to{transform:translateY(-6px);box-shadow:0 0 0 3px var(--y),-2px 6px 0 rgba(0,0,0,.3)}}
 .lvm{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 10px}
@@ -193,7 +194,7 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 </div>
 <div class="mtools"><button class="go" id="mundo">Undo</button><button class="go" id="mhint">Hint</button><button class="go" id="mnew">New deal</button></div>
 <div class="stats" id="mstats"></div>
-<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 15 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Tap the deck to deal a card. Every move and every deal uses one move. Clear all the categories before you run out.</p>
+<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 15 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Drag cards to move them, and tap the deck to deal a new one. Every move and every deal uses one move. Clear all the categories before you run out.</p>
 <div id="mwinbox"></div>
 </section>
 <div id="toast" role="status"></div>
@@ -507,8 +508,8 @@ Reply with only JSON: [{"name":"Dog breeds","items":["Poodle","Beagle"]}]`,{cach
  catch(e){if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))mAsk=null}finally{mBusy=false}}
 function mFresh(n){const p=mPool(),k=p.findIndex(b=>b.length>=n);if(k<0)return null;const b=shuf(p[k]),take=b.splice(0,n);if(b.length>=6)p[k]=b;else p.splice(k,1);LS.set(MKF,p);return take}
 function mNote(){mSeen={c:[...new Set([...M.cats.map(c=>c.n),...mSeen.c])].slice(0,Math.floor(SETS.length*.6)),i:[...new Set([...[...M.t.flat(),...M.st].filter(x=>x.k==='item').map(x=>x.t),...mSeen.i])].slice(0,900)};LS.set(MKN,mSeen)}
-function mNew(lv){lv=lv||(M&&M.lv)||'easy';const own=mFresh(MLV[lv].cats);M=mDeal(lv,rnd,own);mNote();if(own)mSay='Brand-new categories, written by Claude';mMore();M.start=JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,cats:M.cats});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
-function mRetry(){const s=JSON.parse(M.start);Object.assign(M,s,{mv:0,h:[],won:false,lost:false,cnt:false,t0:0});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
+function mNew(lv){lv=lv||(M&&M.lv)||'easy';const own=mFresh(MLV[lv].cats);M=mDeal(lv,rnd,own);mNote();if(own)mSay='Brand-new categories, written by Claude';mMore();M.start=JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,cats:M.cats});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender();mDealIn()}
+function mRetry(){const s=JSON.parse(M.start);Object.assign(M,s,{mv:0,h:[],won:false,lost:false,cnt:false,t0:0});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender();mDealIn()}
 function mStart(){if(!M.cnt){M.cnt=true;MS[M.lv].p++;LS.set(MKS,MS)}}
 const mEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* card text: whole words only, as large as the longest word allows */
@@ -516,14 +517,32 @@ const mCx=document.createElement('canvas').getContext('2d'),mFC={};
 function mFit(t,w,h,max){const key=t+'|'+w+'|'+h+'|'+max;if(mFC[key])return mFC[key];const ws=t.split(' ');mCx.font="700 100px 'Archivo Narrow',Archivo,sans-serif";
  const wd=x=>mCx.measureText(x).width/100;let f=max,n=1;for(;f>9;f-=.5){let cur=0;n=1;let ok=true;for(const x of ws){const a=wd(x)*f;if(a>w){ok=false;break}const sp=cur?wd(' ')*f:0;if(cur+sp+a>w){n++;cur=a}else cur+=sp+a}if(ok&&n*f*1.08<=h)break}
  return mFC[key]={f,n}}
-document.fonts&&document.fonts.load("700 16px 'Archivo Narrow'").then(()=>{for(const k in mFC)delete mFC[k];if(location.hash==='#matchup'&&!mDrag)mRender()}).catch(()=>{});
+document.fonts&&document.fonts.load("700 16px 'Archivo Narrow'").then(()=>{for(const k in mFC)delete mFC[k];const go=()=>{if(mDealing||mDrag)setTimeout(go,200);else if(location.hash==='#matchup')mRender()};go()}).catch(()=>{});
 const mWords=t=>t.split(' ').map(x=>`<i>${mEsc(x)}</i>`).join(' ');
+/* card motion: a turn shows the striped back for the first half, the face for the second */
+let mDealing=0;
+function mTurn(e,dx,dy,dur,delay=0,fly=0){const base=e.style.transform,u=document.createElement('u');e.append(u);
+ const T=dur+fly,at=fly/T,mid=(fly+dur/2)/T,pos=`translate(${dx}px,${dy}px) ${base}`,end=fly?base:`translate(${dx/2}px,${dy/2-8}px) ${base}`;
+ const k=[{transform:`${pos} perspective(600px) rotateY(-180deg)`,zIndex:46,easing:'cubic-bezier(.3,.7,.4,1)'}];
+ if(fly)k.push({transform:`${base} perspective(600px) rotateY(-180deg)`,zIndex:46,offset:at,easing:'ease-in'});
+ k.push({transform:`${end} perspective(600px) rotateY(-90deg)${fly?' scale(1.06)':''}`,zIndex:46,offset:mid,easing:'ease-out'},{transform:`${base} perspective(600px) rotateY(0deg)`,zIndex:46});
+ e.animate(k,{duration:T,delay,fill:'backwards'});
+ const a=u.animate([{opacity:1,offset:0},{opacity:1,offset:mid},{opacity:0,offset:mid},{opacity:0,offset:1}],{duration:T,delay,fill:'both'});a.onfinish=a.oncancel=()=>u.remove()}
+function mDealIn(){const b=$('#mb'),d=b&&b.querySelector('.mstk');if(!d||RM()||location.hash!=='#matchup')return;const o=d.getBoundingClientRect(),q=[];
+ const cols=[...b.querySelectorAll('.mcols .mp')].map(p=>[...p.querySelectorAll('.m')]),deep=Math.max(...cols.map(c=>c.length));
+ for(let j=0;j<deep;j++)for(const c of cols)if(c[j])q.push(c[j]);
+ const step=Math.min(42,700/q.length);q.map(e=>[e,e.getBoundingClientRect()]).forEach(([e,n],k)=>{const dx=o.left-n.left,dy=o.top-n.top;
+  if(e.classList.contains('bk')){const base=e.style.transform;e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,zIndex:46},{transform:base,zIndex:46}],{duration:240,delay:k*step,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}
+  else mTurn(e,dx,dy,220,k*step,240)});
+ const id=++mDealIn.n;mDealing=id;setTimeout(()=>{if(mDealing===id)mDealing=0},q.length*step+470)}
+mDealIn.n=0;
+const mSettle=()=>{mDealing=0;$('#mb').getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})};
 let mCW=60,mCHh=80;const mTxt=x=>mFit(x.t,mCW-10,mCHh-(x.k==='cat'?32:14),mCW>90?19:17);
 function mCardH(x,y,src,full){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const tf=`transform:translateY(${y}px)`,st=`style="${tf}"`;
  if(!x.up)return`<div class="m bk" data-id="${x.id}" ${st} aria-label="Face-down card"></div>`;
  const n=mN(x.c);return`<div class="m${x.k==='cat'?' k':''}${full?' full':''}" data-id="${x.id}"${x.k==='cat'?` data-n="${n} items"`:full?` data-n="All ${n}"`:''}${sd} style="font-size:${mTxt(x).f}px;${tf}">${mWords(x.t)}</div>`}
 function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
- if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+ const was=new Set(),mov=anim&&!RM();let wOld=null;if(mov){b.querySelectorAll('.m[data-id]').forEach(e=>{old[e.dataset.id]=e.getBoundingClientRect();if(e.classList.contains('bk'))was.add(e.dataset.id)});const e=[...b.querySelectorAll('.mwst .m')].pop();wOld=e&&e.getBoundingClientRect()}
  b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
  const W=b.clientWidth||360,cw=(W-4*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(78,Math.min(100,cw*1.25)));mCW=cw;mCHh=ch;b.style.setProperty('--chh',ch+'px');
  const slots=M.s.map((sl,i)=>{if(mFlash&&mFlash.i===i&&!sl)return`<div class="mp mslot on done" data-p='{"k":"s","i":${i}}'><b>${mEsc(mFlash.n)}</b><em>✓</em></div>`;
@@ -540,7 +559,11 @@ function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={
   const gone=mFlash&&mFlash.t===i?`<div class="m k gone" data-n="Complete" style="top:${mFlash.y*dd}px;font-size:${mFit(mFlash.n,cw-10,ch-32,17).f}px">${mWords(mFlash.n)}</div>`:'';
   return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+gap.reduce((a,v)=>a+v,0)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null,full&&j>=fs);y+=gap[j];return h}).join('')}${gone}</div>`}).join('');
  b.innerHTML=`<div class="mrow mslots">${slots}</div><div class="mmid">${mid}</div><div class="mrow mcols">${cols}</div>`;
- if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>{const o=old[e.dataset.id];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;const base=e.style.transform;
+ const dk=b.querySelector('.mstk').getBoundingClientRect();
+ if(mov&&anim==='back'&&wOld){const e=b.querySelector('[data-deck]');e&&e.animate([{transform:`translate(${wOld.left-dk.left}px,0)`},{transform:'none'}],{duration:240,easing:'ease-out'})}
+ if(mov)b.querySelectorAll('.m[data-id]').forEach(e=>{const o=old[e.dataset.id];
+  if(!o){if(anim==='draw'&&e.dataset.src==='{"k":"w"}'){const n=e.getBoundingClientRect();mTurn(e,dk.left-n.left,dk.top-n.top,340);const w=e.parentNode;w.style.pointerEvents='none';setTimeout(()=>w.style.pointerEvents='',260)}return}
+  if(was.has(e.dataset.id)&&!e.classList.contains('bk')){mTurn(e,0,0,300,120);return}const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;const base=e.style.transform;
   e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,zIndex:40},{transform:base,zIndex:40}],{duration:220,easing:'ease-out'})});
  if(mFlash&&!mFlash.on){const F=mFlash;F.on=1;const end=()=>{if(mFlash!==F)return;if(mDrag){setTimeout(end,150);return}mFlash=null;mRender()};setTimeout(end,900)}
  if(mSay){toast(mSay);mSay=''}
@@ -555,20 +578,20 @@ function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={
 function mOver(){if(!(M.won||M.lost)||$('#mwinbox').innerHTML)return;
  $('#mwinbox').innerHTML=M.won?`<div class="mwin"><div><h2>Board cleared!</h2><p>${MLV[M.lv].n} with ${M.ml} move${M.ml===1?'':'s'} to spare</p><div class="row2"><button class="go" data-m="new">New deal</button></div></div></div>`
   :`<div class="mwin"><div><h2>Out of moves</h2><p>${M.cats.filter(c=>c.done).length} of ${M.cats.length} categories cleared</p><div class="row2"><button class="go" data-m="retry">Try this deal again</button><button class="ghost" data-m="new">New deal</button></div></div></div>`}
-function mAfter(){if(M.won&&window.hcBuzz)hcBuzz([30,60,30,60,60]);else if(M.lost&&window.hcBuzz)hcBuzz(60);if(M.won){const s=MS[M.lv];s.w++;s.best=Math.max(s.best,M.ml);LS.set(MKS,MS)}mSave();mRender(true)}
+function mAfter(how){if(M.won&&window.hcBuzz)hcBuzz([30,60,30,60,60]);else if(M.lost&&window.hcBuzz)hcBuzz(60);if(M.won){const s=MS[M.lv];s.w++;s.best=Math.max(s.best,M.ml);LS.set(MKS,MS)}mSave();mRender(how||true)}
 function mPileAt(x,y){for(const p of $('#mb').querySelectorAll('.mp[data-p]')){const r=p.getBoundingClientRect();if(x>=r.left-4&&x<=r.right+4&&y>=r.top-10&&y<=r.bottom+30)return JSON.parse(p.dataset.p)}return null}
-$('#mb').addEventListener('pointerdown',e=>{if(!M||M.won||M.lost)return;const el=e.target.closest('.m');
- if(!el){const p=e.target.closest('.mp[data-p]');if(p&&JSON.parse(p.dataset.p).k==='d'){mStart();if(mDraw())mAfter()}return}
- if(el.dataset.deck){mStart();if(mDraw())mAfter();return}
- if(!el.dataset.src)return;const src=mSrc(JSON.parse(el.dataset.src));
+$('#mb').addEventListener('pointerdown',e=>{if(!M||M.won||M.lost)return;if(mDealing){mSettle();return}const el=e.target.closest('.m');
+ if(!el){const p=e.target.closest('.mp[data-p]');if(p&&JSON.parse(p.dataset.p).k==='d'){mStart();const how=M.st.length?'draw':'back';if(mDraw())mAfter(how)}return}
+ if(el.dataset.deck){mStart();const how=M.st.length?'draw':'back';if(mDraw())mAfter(how);return}
+ if(!el.dataset.src)return;const src=mSrc(JSON.parse(el.dataset.src));mSettle();
  const els=src.k==='t'?[...el.parentNode.querySelectorAll('.m[data-src]')].filter(x=>JSON.parse(x.dataset.src).j>=src.j):[el];
  mDrag={src,els,x0:e.clientX,y0:e.clientY,moved:false,base:els.map(x=>x.style.transform)};try{el.setPointerCapture(e.pointerId)}catch(_){}});
 $('#mb').addEventListener('pointermove',e=>{if(!mDrag)return;const dx=e.clientX-mDrag.x0,dy=e.clientY-mDrag.y0;if(!mDrag.moved&&Math.hypot(dx,dy)<7)return;mDrag.moved=true;
  mDrag.els.forEach((x,k)=>{x.classList.add('drag');x.style.transform=`translate(${dx}px,${dy}px) ${mDrag.base[k]}`})});
 function mEndDrag(e){if(!mDrag)return;const d=mDrag;mDrag=null;
  const back=()=>d.els.forEach((x,k)=>{x.classList.remove('drag');const cur=x.style.transform;x.style.transform=d.base[k];if(!RM())x.animate([{transform:cur},{transform:d.base[k]}],{duration:200,easing:'ease-out'})});
- const shake=()=>{window.hcBuzz&&hcBuzz([10,40,10]);if(!RM())d.els[0].animate([{transform:d.base[0]},{transform:`translateX(-5px) ${d.base[0]}`},{transform:`translateX(5px) ${d.base[0]}`},{transform:d.base[0]}],{duration:260})};
- if(!d.moved){const dst=mBest(d.src);if(dst){mStart();mDo(d.src,dst);mAfter()}else shake();return}
+ const nudge=()=>{if(!mEndDrag.said){mEndDrag.said=1;toast('Drag cards to move them')}};
+ if(!d.moved){nudge();return}
  const dst=mPileAt(e.clientX,e.clientY);
  if(dst&&dst.k!=='d'&&mCan(d.src,dst)){mStart();mDo(d.src,dst);mAfter();return}
  back();window.hcBuzz&&hcBuzz([10,40,10]);if(dst&&dst.k==='s')toast("That doesn't go there")}
@@ -584,7 +607,7 @@ addEventListener('resize',()=>{if(location.hash==='#matchup')mRender()});
 
 /* ---------- routing ---------- */
 function route(){const t=location.hash==='#sudoku',mu=location.hash==='#matchup';document.body.classList.toggle('t',t||mu);$('#home').hidden=t||mu;$('#sd').hidden=!t;$('#mu').hidden=!mu;$('#hm').hidden=!(t||mu);clearInterval(timer);
- if(mu){if(!M||!M.t||!M.start)mNew('easy');else mRender();scrollTo(0,0);return}
+ if(mu){if(!M||!M.t||!M.start)mNew('easy');else{mRender();if(!M.mv&&!M.won)mDealIn()}scrollTo(0,0);return}
  if(t){if(!P||!P.sol)newGame('easy');else render();timer=setInterval(tick,1000)}else if(P)render();scrollTo(0,0)}
 function muSum(){const e=$('#musum');if(e)e.textContent=Object.values(MS).some(x=>x.p)?`${Object.values(MS).reduce((a,x)=>a+x.w,0)} boards cleared`:`${SETS.length} categories to sort`}
 addEventListener('hashchange',()=>{if(!location.hash)muSum()});muSum();
