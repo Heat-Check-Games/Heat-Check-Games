@@ -18,6 +18,17 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--a)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:3px}
 main{max-width:720px;margin:0 auto;padding:0 16px 56px;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* compact header */
+body:not(.g) .lw{zoom:.45}body:not(.g) .s1{zoom:.45}body:not(.g) .top{padding:34px 0 10px}
+body:not(.g) .hubbtn{top:12px;min-height:34px;padding:0 12px;font-size:13px}
+body.g .lw{zoom:1}
+body.g .top{padding:6px 0 4px;gap:10px}
+body.g .hc{font-size:19px;text-shadow:-1px 1px 0 var(--bg),-2px 2px 0 var(--y),-3px 3px 0 var(--a),-4px 4px 0 var(--b);padding:0 0 4px 4px}
+body.g .dt{font-size:7px;gap:3px;text-shadow:-1px 1px 0 var(--bg)}
+body.g .dt::before,body.g .dt::after{height:5px;width:9px}
+body.g .hz{height:13px;margin:0 0 2px -16px}
+body.g .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px;font-size:12px;box-shadow:-2px 2px 0 var(--ink)}
 </style></head><body><div id="root"></div><template id="ui"><style>
 .top{position:relative;padding:96px 0 26px;text-align:center;isolation:isolate}
 .stripes{position:absolute;z-index:-1;pointer-events:none;fill:none;stroke-width:13;-webkit-mask:var(--wear);mask:var(--wear)}
