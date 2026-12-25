@@ -167,7 +167,6 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 .m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px;font:700 14px/1.08 'Archivo Narrow',Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;hyphens:none;-webkit-hyphens:none}
 .m i,.mslot i{font-style:normal;white-space:nowrap}
 .m.full{background:linear-gradient(#fff6d8,#ffe9a8);border-color:var(--ink)}.m.full::after{content:attr(data-n);position:absolute;bottom:4px;left:4px;right:4px;border-radius:999px;background:var(--ink);color:var(--y);font:700 12px/17px 'Archivo Narrow',Archivo,sans-serif}
-.m.gone{pointer-events:none;z-index:45;animation:clr .9s ease-in forwards}
 .m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10)}
 .m.k::after{content:attr(data-n);position:absolute;bottom:4px;left:4px;right:4px;border-radius:999px;background:var(--ink);color:var(--y);font:700 12px/17px 'Archivo Narrow',Archivo,sans-serif}
 .m.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px);color:transparent}
@@ -194,7 +193,7 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 </div>
 <div class="mtools"><button class="go" id="mundo">Undo</button><button class="go" id="mhint">Hint</button><button class="go" id="mnew">New deal</button></div>
 <div class="stats" id="mstats"></div>
-<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 8 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Drag cards to move them, and tap the deck to deal a new one. Every move and every deal uses one move. Clear all the categories before you run out.</p>
+<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 8 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it, then drag the whole stack to an open spot to clear it. Any card can go in an empty column. Drag cards to move them, and tap the deck to deal a new one. Every move and every deal uses one move. Clear all the categories before you run out.</p>
 <div id="mwinbox"></div>
 </section>
 <div id="toast" role="status"></div>
@@ -441,27 +440,29 @@ function mDeal(lv,r,own){const L=MLV[lv],sets=own||mPick(L.cats,r).map(k=>SETS[k
  const st=cards,min=cats.reduce((a,c)=>a+c.size+1,0)+st.length;
  return{lv,cats,s:Array(L.slots).fill(null),t,st,w:[],ml:Math.ceil(min*L.x),mv:0,h:[],won:false,lost:false,cnt:false,t0:0}}
 const mTop=a=>a[a.length-1];
-function mRunOK(i,j){const col=M.t[i],cs=col.slice(j);if(!cs.length||cs.some(x=>!x.up))return false;if(cs.length===1)return true;return cs.every(x=>x.k==='item'&&x.c===cs[0].c)}
-const mStart0=(i,j)=>{const col=M.t[i];while(j>0&&col[j].k==='item'&&col[j-1].up&&col[j-1].k==='item'&&col[j-1].c===col[j].c)j--;return j};// a stack always moves as one
+function mRunOK(i,j){const col=M.t[i],cs=col.slice(j);if(!cs.length||cs.some(x=>!x.up))return false;if(cs.length===1)return true;return cs.every((x,n)=>x.c===cs[0].c&&(x.k==='item'||n===cs.length-1))}
+const mStart0=(i,j)=>{const col=M.t[i];while(j>0&&(col[j].k==='item'||j===col.length-1)&&col[j-1].up&&col[j-1].k==='item'&&col[j-1].c===col[j].c)j--;return j};// a stack always moves as one
+const mSet=cs=>cs.length>1&&mTop(cs).k==='cat';// every item with its gold card on the end
 const mFull=i=>{const col=M.t[i],x=mTop(col);if(!x||!x.up||x.k!=='item')return false;return col.length-mStart0(i,col.length-1)===mN(x.c)};
 const mSrc=s=>s.k==='t'?{k:'t',i:s.i,j:mStart0(s.i,s.j)}:s;
 function mCards(src){if(src.k==='w')return M.w.length?[mTop(M.w)]:[];if(src.k==='t')return M.t[src.i].slice(src.j);return[]}
 function mCan(src,dst){const cs=mCards(src);if(!cs.length)return false;if(src.k==='t'&&!mRunOK(src.i,src.j))return false;const f=cs[0];
- if(dst.k==='s'){const sl=M.s[dst.i];if(f.k==='cat')return cs.length===1&&!sl;return!!sl&&sl.c===f.c&&cs.every(x=>x.k==='item'&&x.c===f.c)}
- if(dst.k==='t'){if(src.k==='t'&&src.i===dst.i)return false;const top=mTop(M.t[dst.i]);if(!top)return true;if(!top.up||top.c!==f.c)return false;if(f.k==='cat')return cs.length===1&&mFull(dst.i);return top.k==='item'||cs.length===mN(f.c)}return false}
+ if(dst.k==='s'){const sl=M.s[dst.i];if(mSet(cs))return!sl;if(f.k==='cat')return cs.length===1&&!sl;return!!sl&&sl.c===f.c&&cs.every(x=>x.k==='item'&&x.c===f.c)}
+ if(dst.k==='t'){if(src.k==='t'&&src.i===dst.i)return false;const top=mTop(M.t[dst.i]);if(!top)return true;if(mSet(cs)||!top.up||top.c!==f.c)return false;if(f.k==='cat')return cs.length===1&&mFull(dst.i);return top.k==='item'||cs.length===mN(f.c)}return false}
 const mSnap=()=>JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,mv:M.mv,cats:M.cats});
 function mPush(){M.h.push(mSnap());if(M.h.length>60)M.h.shift()}
 let mFlash=null,mSay='';
 function mDo(src,dst){if(!mCan(src,dst))return false;mPush();const cs=src.k==='w'?[M.w.pop()]:M.t[src.i].splice(src.j);
- if(dst.k==='s'){const f=cs[0];if(f.k==='cat')M.s[dst.i]={c:f.c,n:0,last:''};else{const sl=M.s[dst.i];sl.n+=cs.length;sl.last=mTop(cs).t;
+ if(dst.k==='s'){const f=cs[0];if(mSet(cs)){M.cats[f.c].done=true;mFlash={i:dst.i,n:M.cats[f.c].n};window.hcBuzz&&hcBuzz([18,50,18])}else if(f.k==='cat')M.s[dst.i]={c:f.c,n:0,last:''};else{const sl=M.s[dst.i];sl.n+=cs.length;sl.last=mTop(cs).t;
    if(sl.n>=mN(sl.c)){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null;window.hcBuzz&&hcBuzz([18,50,18])}}}
- else{const col=M.t[dst.i],top=mTop(col),f=cs[0];if(top&&(f.k==='cat'||top.k==='cat')){col.splice(f.k==='cat'?mStart0(dst.i,col.length-1):col.length-1);M.cats[f.c].done=true;mFlash={t:dst.i,y:col.length,n:M.cats[f.c].n};window.hcBuzz&&hcBuzz([18,50,18])}
+ else{const col=M.t[dst.i],top=mTop(col),f=cs[0];if(top&&(f.k==='cat'||top.k==='cat')){if(top.k==='cat')col.splice(col.length-1,0,...cs);else col.push(...cs);mSay=M.s.some(x=>!x)?'Now drag the whole stack to an open spot':'Clear a spot, then drag the whole stack there'}
   else{col.push(...cs);if(mFull(dst.i))mSay=`That’s all ${mN(cs[0].c)}. Drop the ${M.cats[cs[0].c].n} card on them`}}
  M.t.forEach(col=>{const x=mTop(col);if(x&&!x.up)x.up=true});M.ml--;M.mv++;mEnd();return true}
 function mDraw(){if(M.won||M.lost)return false;if(M.st.length){mPush();const x=M.st.pop();x.up=true;M.w.push(x)}else if(M.w.length>1){mPush();M.st=M.w.reverse().map(x=>({...x,up:false}));M.w=[]}else return false;M.ml--;M.mv++;mEnd();return true}
 function mEnd(){if(M.cats.every(c=>c.done))M.won=true;else if(M.ml<=0)M.lost=true}
 function mBest(src){src=mSrc(src);const cs=mCards(src);if(!cs.length)return null;if(src.k==='t'&&!mRunOK(src.i,src.j))return null;const f=cs[0];
- if(f.k==='cat'){for(let i=0;i<M.t.length;i++)if(M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
+ if(mSet(cs)){const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
+ else if(f.k==='cat'){for(let i=0;i<M.t.length;i++)if(M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
  else{const e=M.s.findIndex(x=>x&&x.c===f.c);if(e>=0&&mCan(src,{k:'s',i:e}))return{k:'s',i:e}}
  for(let i=0;i<M.t.length;i++){const top=mTop(M.t[i]);if(top&&mCan(src,{k:'t',i}))return{k:'t',i}}
  if(!(src.k==='t'&&src.j===0))for(let i=0;i<M.t.length;i++)if(!M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};return null}
@@ -540,7 +541,7 @@ const mSettle=()=>{mDealing=0;$('#mb').getAnimations({subtree:true}).forEach(a=>
 let mCW=60,mCHh=80;const mTxt=x=>mFit(x.t,mCW-10,mCHh-(x.k==='cat'?32:14),mCW>90?19:17);
 function mCardH(x,y,src,full){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const tf=`transform:translateY(${y}px)`,st=`style="${tf}"`;
  if(!x.up)return`<div class="m bk" data-id="${x.id}" ${st} aria-label="Face-down card"></div>`;
- const n=mN(x.c);return`<div class="m${x.k==='cat'?' k':''}${full?' full':''}" data-id="${x.id}"${x.k==='cat'?` data-n="${n} items"`:full?` data-n="All ${n}"`:''}${sd} style="font-size:${mTxt(x).f}px;${tf}">${mWords(x.t)}</div>`}
+ const n=mN(x.c);return`<div class="m${x.k==='cat'?' k':''}${full?' full':''}" data-id="${x.id}"${x.k==='cat'?` data-n="${full?'Ready':n+' items'}"`:full?` data-n="All ${n}"`:''}${sd} style="font-size:${mTxt(x).f}px;${tf}">${mWords(x.t)}</div>`}
 function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
  const was=new Set(),mov=anim&&!RM();let wOld=null;if(mov){b.querySelectorAll('.m[data-id]').forEach(e=>{old[e.dataset.id]=e.getBoundingClientRect();if(e.classList.contains('bk'))was.add(e.dataset.id)});const e=[...b.querySelectorAll('.mwst .m')].pop();wOld=e&&e.getBoundingClientRect()}
  b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
@@ -553,11 +554,10 @@ function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={
   <div class="mp mwst">${wv.map((x,k)=>{const h=mCardH(x,0,k===wv.length-1?{k:'w'}:null);return h.replace('transform:translateY(0px)',`transform:translateX(${(k+2-wv.length)*off}px);width:${cw}px`)}).join('')}</div>
   <div class="mcnt">${M.st.length} in deck</div>`;
  const avail=Math.max(ch*3,innerHeight-160-ch*2.6);
- const cols=M.t.map((col,i)=>{const dd=10,full=mFull(i),fs=full?mStart0(i,col.length-1):99;
+ const cols=M.t.map((col,i)=>{const dd=10,set=col.length>1&&mTop(col).k==='cat'&&mStart0(i,col.length-1)<col.length-1,full=set||mFull(i),fs=full?mStart0(i,col.length-1):99;
   const gap=col.map((x,j)=>j===col.length-1?0:x.up?Math.ceil(mTxt(x).n*mTxt(x).f*1.08+9):dd),up=col.reduce((a,x,j)=>a+(x.up?gap[j]:0),0),down=gap.reduce((a,v)=>a+v,0)-up,room=avail-ch-down;
   if(up>room)col.forEach((x,j)=>{if(x.up&&gap[j])gap[j]=Math.max(22,gap[j]*room/up)});let y=0;
-  const gone=mFlash&&mFlash.t===i?`<div class="m k gone" data-n="Complete" style="top:${mFlash.y*dd}px;font-size:${mFit(mFlash.n,cw-10,ch-32,17).f}px">${mWords(mFlash.n)}</div>`:'';
-  return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+gap.reduce((a,v)=>a+v,0)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null,full&&j>=fs);y+=gap[j];return h}).join('')}${gone}</div>`}).join('');
+  return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+gap.reduce((a,v)=>a+v,0)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null,full&&j>=fs);y+=gap[j];return h}).join('')}</div>`}).join('');
  b.innerHTML=`<div class="mrow mslots">${slots}</div><div class="mmid">${mid}</div><div class="mrow mcols">${cols}</div>`;
  const dk=b.querySelector('.mstk').getBoundingClientRect();
  if(mov&&anim==='back'&&wOld){const e=b.querySelector('[data-deck]');e&&e.animate([{transform:`translate(${wOld.left-dk.left}px,0)`},{transform:'none'}],{duration:240,easing:'ease-out'})}
