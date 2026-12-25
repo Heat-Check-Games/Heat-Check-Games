@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="HC Puzzles">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#efe5cf;--pan:#e4d7bb;--ink:#1b1a17;--mute:#6b6253;--a:#e0461f;--b:#2a8ca3;--y:#f2a81d;--felt:#1d5b3f;--felt2:#174a33;--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -143,30 +143,33 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 .mfan{position:absolute;right:14px;bottom:14px;width:120px;height:96px}
 .mfan .mc{position:absolute;width:74px;height:50px;border:2.5px solid var(--ink);border-radius:9px;background:var(--bg);color:var(--ink);display:flex;justify-content:center;align-items:flex-start;text-align:center;font:700 11px/1.1 Archivo,sans-serif;padding:5px 4px;box-shadow:-3px 3px 0 var(--ink)}
 .mfan .mc.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);font:400 13px "Titan One",sans-serif}
-.mband{margin:6px -16px 0;padding:12px 10px 18px;background:radial-gradient(ellipse at 50% 0,#3aa3bb,var(--b) 50%,#1f6b7d);color:var(--bg);border-block:4px solid var(--ink);position:relative;user-select:none;-webkit-user-select:none}
+.mband{margin:6px -16px 0;padding:12px 8px 18px;background:radial-gradient(ellipse at 50% 0,#3aa3bb,var(--b) 50%,#1f6b7d);color:var(--bg);border-block:4px solid var(--ink);position:relative;user-select:none;-webkit-user-select:none}
 .mband::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:12px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
 .mbar{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 4px 10px;font-weight:700;font-size:13px;color:#dff1f5}
 .mbar b{display:block;font:400 26px/1 "Titan One",sans-serif;color:var(--y);text-shadow:-2px 2px 0 var(--ink)}
 .mbar b.low{color:#ffb4a0;animation:pulse2 1s ease-in-out infinite alternate}@keyframes pulse2{to{transform:scale(1.08)}}
-#mb{--gap:6px;position:relative;min-height:420px;touch-action:none}
+#mb{--gap:4px;position:relative;min-height:420px;touch-action:none}
 .mrow{display:grid;gap:var(--gap)}
 .mslots{grid-template-columns:repeat(var(--ns),minmax(0,1fr))}
-.mmid{display:flex;gap:var(--gap);align-items:flex-start;margin:12px 0}
+.mmid{display:flex;flex-direction:row-reverse;gap:var(--gap);align-items:flex-start;margin:12px 0}
 .mcols{grid-template-columns:repeat(var(--nc),minmax(0,1fr))}
 .mp{position:relative;border-radius:10px}
-.mslot{height:84px;border:2px dashed rgba(239,229,207,.5);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11px;color:rgba(239,229,207,.6);padding:4px}
+.mslot{height:84px;border:2px dashed rgba(239,229,207,.5);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px;color:rgba(239,229,207,.8);padding:4px}
 .mslot.on{border:2.5px solid var(--ink);background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);color:var(--ink);flex-direction:column;gap:3px;box-shadow:-3px 3px 0 rgba(0,0,0,.3)}
-.mslot.on b{font:400 13px/1.05 "Titan One",sans-serif}
+.mslot.on b{font:700 15px/1.05 'Archivo Narrow',Archivo,sans-serif}
 .mslot.on em{font:400 20px/1 "Titan One",sans-serif;font-style:normal}
-.mslot.on small{font:700 10px/1.1 Archivo,sans-serif;opacity:.75;max-height:2.2em;overflow:hidden}
+.mslot.on small{font:700 12px/1.1 'Archivo Narrow',Archivo,sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mslot.done{animation:clr .9s ease-in forwards}@keyframes clr{30%{transform:scale(1.12)}100%{transform:scale(.2) translateY(-30px);opacity:0}}
 .mstk,.mwst{width:calc((100% - var(--gap)*(var(--nc) - 1))/var(--nc));height:var(--chh);flex:none}
 .mwst{width:calc((100% - var(--gap)*(var(--nc) - 1))/var(--nc)*1.6)}
 .mstk .slot2{position:absolute;inset:0;border:2px dashed rgba(239,229,207,.5);border-radius:10px;display:grid;place-items:center;font:400 22px "Titan One",sans-serif;color:rgba(239,229,207,.5)}
-.mcnt{margin-left:auto;align-self:center;text-align:right;font-weight:700;font-size:12px;color:#dff1f5}
-.m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 4px;font:700 var(--fs,12px)/1.15 Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
-.m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);font:400 13px/1.05 "Titan One",sans-serif}
-.m.k::after{content:"CATEGORY";position:absolute;bottom:5px;left:0;right:0;font:700 8px Archivo,sans-serif;letter-spacing:.12em;opacity:.65}
+.mcnt{margin-right:auto;align-self:flex-start;text-align:left;padding-left:4px;font-weight:700;font-size:14px;color:#dff1f5}
+.m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px;font:700 14px/1.08 'Archivo Narrow',Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;hyphens:none;-webkit-hyphens:none}
+.m i,.mslot i{font-style:normal;white-space:nowrap}
+.m.full{background:linear-gradient(#fff6d8,#ffe9a8);border-color:var(--ink)}.m.full::after{content:attr(data-n);position:absolute;bottom:4px;left:4px;right:4px;border-radius:999px;background:var(--ink);color:var(--y);font:700 12px/17px 'Archivo Narrow',Archivo,sans-serif}
+.m.gone{pointer-events:none;z-index:45;animation:clr .9s ease-in forwards}
+.m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10)}
+.m.k::after{content:attr(data-n);position:absolute;bottom:4px;left:4px;right:4px;border-radius:999px;background:var(--ink);color:var(--y);font:700 12px/17px 'Archivo Narrow',Archivo,sans-serif}
 .m.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px);color:transparent}
 .m.drag{z-index:50;box-shadow:-6px 8px 0 rgba(0,0,0,.35)}
 .m.hint{animation:hb .5s ease-in-out 3 alternate}@keyframes hb{to{transform:translateY(-6px);box-shadow:0 0 0 3px var(--y),-2px 6px 0 rgba(0,0,0,.3)}}
@@ -190,7 +193,7 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 </div>
 <div class="mtools"><button class="go" id="mundo">Undo</button><button class="go" id="mhint">Hint</button><button class="go" id="mnew">New deal</button></div>
 <div class="stats" id="mstats"></div>
-<p class="rules">Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. In the columns, you can stack an item on another item from the same category, and any card can go in an empty column. Tap the deck to deal a card. Every move and every deal uses one move. Clear all the categories before you run out.</p>
+<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 15 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Tap the deck to deal a card. Every move and every deal uses one move. Clear all the categories before you run out.</p>
 <div id="mwinbox"></div>
 </section>
 <div id="toast" role="status"></div>
@@ -287,90 +290,182 @@ addEventListener('keydown',e=>{if(location.hash!=='#sudoku'||!P||P.done)return;c
 
 // [name, conflict groups (never dealt together), items...]
 const SETS=[
-['Chicago','chi','The Bean','Al Capone','Wrigley Field','Navy Pier','The L','Willis Tower','Lake Shore Drive','Oprah'],
-['Chicago eats','chi','Italian beef','Deep-dish pizza','Chicago-style hot dog','Garrett popcorn','Jibarito','Rainbow cone','Malört'],
-['Chicago neighborhoods','chi','Wicker Park','Pilsen','Lincoln Park','Hyde Park','Andersonville','Bridgeport','Logan Square'],
-['Pizza toppings','veg','Pepperoni','Mushrooms','Olives','Pineapple','Anchovies','Jalapeños','Sausage'],
-['Fruits','veg','Mango','Kiwi','Pear','Plum','Papaya','Cherry','Grapes'],
-['Vegetables','veg','Carrot','Broccoli','Spinach','Celery','Zucchini','Eggplant','Cauliflower'],
-['Breakfast foods','','Pancakes','Waffles','Omelet','Bagel','Oatmeal','French toast','Hash browns'],
-['Desserts','sweet','Brownie','Cheesecake','Tiramisu','Cupcake','Pudding','Sundae','Apple pie'],
-['Coffee drinks','','Latte','Espresso','Cappuccino','Americano','Cold brew','Macchiato','Flat white'],
-['Pasta shapes','','Penne','Rigatoni','Fusilli','Farfalle','Linguine','Ravioli','Orzo'],
-['Planets','space','Mercury','Venus','Mars','Jupiter','Saturn','Neptune','Uranus'],
-['Things in space','space','Comet','Asteroid','Black hole','Galaxy','Nebula','Meteor','Supernova'],
-['Ocean animals','sea','Octopus','Dolphin','Shark','Jellyfish','Seahorse','Sea turtle','Whale'],
-['At the beach','sea wear','Sandcastle','Sunscreen','Seashell','Beach umbrella','Flip-flops','Surfboard','Lifeguard'],
-['Farm animals','bird','Cow','Pig','Goat','Sheep','Horse','Chicken','Donkey'],
-['Birds','bird','Penguin','Flamingo','Owl','Eagle','Parrot','Robin','Toucan'],
-['Dog breeds','','Poodle','Beagle','Labrador','Pug','Dachshund','Husky','Corgi'],
-['Insects','','Ladybug','Grasshopper','Ant','Butterfly','Beetle','Dragonfly','Firefly'],
-['Board games','chess','Monopoly','Scrabble','Clue','Risk','Sorry!','Candy Land','Battleship'],
-['Chess pieces','chess','King','Queen','Bishop','Knight','Rook','Pawn'],
-['Card games','','Poker','Uno','Go Fish','Rummy','Blackjack','Crazy Eights','Old Maid'],
-['Instruments','','Violin','Trumpet','Drums','Flute','Cello','Saxophone','Harp'],
-['Dances','','Tango','Waltz','Hip-hop','Ballet','Tap','Cha-cha','Polka'],
-['In the kitchen','','Spatula','Toaster','Whisk','Blender','Colander','Oven mitt','Rolling pin'],
-['Tools','','Hammer','Wrench','Screwdriver','Pliers','Saw','Drill','Tape measure'],
-['Weather','cold','Tornado','Hail','Drizzle','Fog','Blizzard','Thunder','Rainbow'],
-['Things that are cold','cold','Igloo','Freezer','Popsicle','Glacier','Snowman','Ice cube','Ice rink'],
-['Winter sports','cold sport','Skiing','Snowboarding','Curling','Bobsled','Ice hockey','Figure skating','Sledding'],
-['Christmas','cold sweet wear','Mistletoe','Reindeer','Stocking','Tinsel','Eggnog','Candy cane','Nutcracker'],
-['Halloween','sweet','Jack-o’-lantern','Broomstick','Cauldron','Costume','Candy corn','Haunted house','Scarecrow'],
-['Shapes','','Triangle','Hexagon','Circle','Square','Octagon','Oval','Pentagon'],
-['Colors','gem','Turquoise','Maroon','Teal','Beige','Magenta','Crimson','Navy'],
-['Gemstones','gem','Ruby','Emerald','Sapphire','Diamond','Opal','Topaz','Amethyst'],
-['Flowers','','Rose','Tulip','Daisy','Sunflower','Orchid','Lily','Daffodil'],
-['Body parts','','Elbow','Ankle','Knee','Wrist','Shoulder','Eyebrow','Kneecap'],
-['Sports gear','sport','Hockey stick','Tennis racket','Baseball bat','Golf club','Shuttlecock','Bowling ball','Catcher’s mitt'],
-['Things with wheels','sport','Skateboard','Wheelbarrow','Bicycle','Tractor','Shopping cart','Roller skates','Stroller'],
-['NBA teams','','Lakers','Celtics','Knicks','Heat','Warriors','Spurs','Nuggets'],
-['Superpowers','','Invisibility','Flight','Teleportation','Super strength','Telepathy','X-ray vision','Shape-shifting'],
-['Jobs','','Firefighter','Dentist','Pilot','Chef','Plumber','Librarian','Electrician'],
-['US states','','Texas','Ohio','Florida','Alaska','Nevada','Maine','Oregon'],
-['Countries','','Japan','Brazil','Egypt','Canada','Italy','Kenya','Peru'],
-['Landmarks','','Eiffel Tower','Great Wall','Big Ben','Colosseum','Taj Mahal','Statue of Liberty','Golden Gate Bridge'],
-['Clothing','wear','Scarf','Hoodie','Overalls','Tuxedo','Poncho','Sweater','Pajamas'],
-['In a classroom','','Chalkboard','Backpack','Pencil sharpener','Globe','Ruler','Stapler','Glue stick'],
-['Fairy tales','','Cinderella','Rapunzel','Pinocchio','Snow White','Goldilocks','Hansel & Gretel','Jack and the Beanstalk'],
-['Camping gear','','Tent','Lantern','Sleeping bag','Compass','Marshmallows','Flashlight','Bug spray'],
-['Things that fly','bird space','Kite','Helicopter','Hot-air balloon','Paper airplane','Frisbee','Drone','Blimp'],
-['Party things','sweet','Balloons','Confetti','Piñata','Streamers','Party hat','Cake','Karaoke'],
-['Bathroom','','Toothbrush','Shower cap','Bath mat','Loofah','Mirror','Rubber duck','Toilet paper']];
+["Chicago","chi land","The Bean","Al Capone","Wrigley Field","Navy Pier","The L","Willis Tower","Lake Shore Drive","Oprah","Field Museum","Soldier Field","Grant Park","Riverwalk","Second City","Shedd Aquarium","O’Hare"],
+["Chicago eats","chi","Italian beef","Deep dish","Chicago dog","Garrett popcorn","Jibarito","Rainbow cone","Malört","Tavern pizza","Pizza puff","Giardiniera","Maxwell Polish","Chicken Vesuvio","Frango mints","Saganaki","Mild sauce"],
+["Chicago areas","chi","Wicker Park","Pilsen","Lincoln Park","Hyde Park","Edgewater","Bridgeport","Logan Square","Bucktown","Lakeview","Uptown","Rogers Park","Bronzeville","Chinatown","Old Town","West Loop"],
+["Pizza toppings","veg brk","Pepperoni","Mushrooms","Olives","Pineapple","Anchovies","Jalapeños","Sausage","Bacon","Ham","Onions","Basil","Green pepper","Mozzarella","Meatballs","Artichoke"],
+["Fruits","veg col","Mango","Kiwi","Pear","Plum","Papaya","Cherry","Grapes","Apple","Banana","Peach","Orange","Lemon","Blueberry","Watermelon","Fig"],
+["Vegetables","veg","Carrot","Broccoli","Spinach","Celery","Zucchini","Eggplant","Cauliflower","Cabbage","Kale","Radish","Beet","Turnip","Asparagus","Leek","Cucumber"],
+["Breakfast foods","brk","Pancakes","Waffles","Omelet","Bagel","Oatmeal","French toast","Hash browns","Cereal","Granola","Muffin","Croissant","Grits","Yogurt","Eggs","Biscuits"],
+["Desserts","sweet smore","Brownie","Cheesecake","Tiramisu","Cupcake","Pudding","Sundae","Apple pie","Éclair","Cannoli","Flan","Baklava","Gelato","Macaron","Parfait","Cobbler"],
+["Coffee drinks","drink","Latte","Espresso","Cappuccino","Americano","Cold brew","Macchiato","Flat white","Mocha","Cortado","Decaf","Iced coffee","Frappé","Ristretto","Drip coffee","Lungo"],
+["Pasta shapes","","Penne","Rigatoni","Fusilli","Farfalle","Linguine","Ravioli","Orzo","Spaghetti","Macaroni","Ziti","Rotini","Fettuccine","Tortellini","Gnocchi","Lasagna"],
+["Planets","space","Mercury","Venus","Earth","Mars","Jupiter","Saturn","Neptune","Uranus"],
+["Things in space","space life x1","Comet","Asteroid","Black hole","Galaxy","Nebula","Meteor","Supernova","Satellite","The Sun","The Moon","Big Dipper","Astronaut","Milky Way","Quasar","Space station"],
+["Ocean animals","sea","Octopus","Dolphin","Shark","Jellyfish","Seahorse","Sea turtle","Whale","Lobster","Crab","Stingray","Squid","Starfish","Clam","Eel","Walrus"],
+["At the beach","sea wear life","Sandcastle","Sunscreen","Seashell","Parasol","Flip-flops","Surfboard","Lifeguard","Boardwalk","Beach towel","Swimsuit","Waves","Sand pail","Beach ball","Snorkel","Sand dune"],
+["Farm animals","bird","Cow","Pig","Goat","Sheep","Horse","Chicken","Donkey","Duck","Rooster","Goose","Llama","Lamb","Rabbit","Pony","Ox"],
+["Birds","bird x2","Penguin","Flamingo","Owl","Eagle","Parrot","Robin","Toucan","Pigeon","Swan","Ostrich","Peacock","Cardinal","Hawk","Pelican","Bluebird"],
+["Dog breeds","","Poodle","Beagle","Labrador","Pug","Dachshund","Husky","Corgi","Boxer","Bulldog","Collie","Chihuahua","Rottweiler","Dalmatian","Greyhound","Shih Tzu"],
+["Insects","fly x3","Ladybug","Locust","Ant","Butterfly","Beetle","Dragonfly","Firefly","Bee","Wasp","Mosquito","Moth","Cricket","Termite","Cockroach","Mantis"],
+["Board games","chess game","Monopoly","Scrabble","Clue","Risk","Sorry!","Candy Land","Battleship","Checkers","Catan","Operation","Trouble","Mouse Trap","Othello","Stratego","Pictionary"],
+["Chess pieces","chess x4","King","Queen","Bishop","Knight","Rook","Pawn"],
+["Card games","game x6","Poker","Uno","Go Fish","Rummy","Blackjack","Crazy Eights","Old Maid","War","Spades","Hearts","Euchre","Bridge","Solitaire","Cribbage","Snap"],
+["Instruments","tri","Violin","Trumpet","Drums","Flute","Cello","Saxophone","Harp","Piano","Guitar","Clarinet","Banjo","Tuba","Accordion","Oboe","Ukulele"],
+["Dances","swing x7 x8 x9","Tango","Waltz","Hip-hop","Ballet","Tap","Cha-cha","Polka","Salsa","Foxtrot","Swing","Jitterbug","Macarena","Moonwalk","Rumba","Samba"],
+["In the kitchen","home","Spatula","Toaster","Whisk","Blender","Colander","Oven mitt","Rolling pin","Ladle","Skillet","Grater","Can opener","Microwave","Tongs","Peeler","Dishwasher"],
+["Tools","tool","Hammer","Wrench","Screwdriver","Pliers","Saw","Drill","Tape measure","Chisel","Level","Sander","Axe","Clamp","Crowbar","Ladder","Mallet"],
+["Weather","cold","Tornado","Hail","Drizzle","Fog","Blizzard","Thunder","Rainbow","Hurricane","Sleet","Breeze","Lightning","Heat wave","Downpour","Sunshine","Monsoon"],
+["Things that are cold","cold sweet","Igloo","Freezer","Popsicle","Glacier","Snowman","Ice cube","Ice rink","Iceberg","Slushie","Antarctica","Frostbite","Icicle","Snow cone","North Pole","Ice cream"],
+["Winter sports","cold sport","Skiing","Slalom","Curling","Bobsled","Ice hockey","Figure skating","Sledding","Luge","Biathlon","Ski jumping","Speed skating","Moguls","Ice climbing","Ice fishing","Ice dancing"],
+["Christmas","cold sweet wear","Mistletoe","Reindeer","Stocking","Tinsel","Eggnog","Candy cane","Nutcracker","Wreath","Ornament","Sleigh","Elf","Gingerbread","Santa","Chimney","Carols"],
+["Halloween","sweet wear tale","Pumpkin","Broomstick","Cauldron","Costume","Candy corn","Haunted house","Scarecrow","Ghost","Witch","Vampire","Mummy","Zombie","Werewolf","Skeleton","Spiderweb"],
+["Shapes","tri x10","Triangle","Hexagon","Circle","Square","Octagon","Oval","Pentagon","Rectangle","Trapezoid","Rhombus","Cube","Sphere","Cone","Cylinder","Pyramid"],
+["Colors","gem col flo x11","Turquoise","Maroon","Teal","Beige","Magenta","Crimson","Navy","Lavender","Indigo","Scarlet","Mustard","Yellow","Purple","Charcoal","Tan"],
+["Gemstones","gem","Ruby","Emerald","Sapphire","Diamond","Opal","Topaz","Amethyst","Pearl","Garnet","Jade","Onyx","Aquamarine","Peridot","Quartz","Citrine"],
+["Flowers","flo","Rose","Tulip","Daisy","Sunflower","Orchid","Lily","Daffodil","Peony","Marigold","Violet","Carnation","Hydrangea","Iris","Poppy","Petunia"],
+["Body parts","body","Elbow","Ankle","Knee","Wrist","Shoulder","Eyebrow","Thumb","Chin","Nose","Toe","Hip","Ear","Forehead","Neck","Heel"],
+["Sports gear","sport","Hockey stick","Racket","Baseball bat","Golf club","Shuttlecock","Bowling ball","Football","Basketball","Puck","Dumbbell","Boxing glove","Soccer ball","Shin guards","Volleyball","Baseball"],
+["Things with wheels","sport x12","Skateboard","Rickshaw","Bicycle","Tractor","Shopping cart","Roller skates","Stroller","Scooter","Wagon","Truck","Bus","Motorcycle","Unicycle","Taxi","Golf cart"],
+["NBA teams","team","Lakers","Celtics","Knicks","Heat","Warriors","Spurs","Nuggets","Suns","Bucks","Mavericks","Raptors","Hornets","Rockets","Magic","Nets"],
+["Superpowers","hero x13","Invisibility","Flight","Teleporting","Strength","Telepathy","X-ray vision","Morphing","Super speed","Time travel","Healing","Force field","Mind control","Stretching","Immortality","Laser eyes"],
+["Jobs","life","Firefighter","Dentist","Pilot","Chef","Plumber","Librarian","Electrician","Nurse","Teacher","Lawyer","Farmer","Mechanic","Barber","Cashier","Architect"],
+["US states","geo","Texas","Ohio","Florida","Alaska","Nevada","Maine","Oregon","Utah","Iowa","Hawaii","Kansas","Montana","Vermont","Arizona","Colorado"],
+["Countries","geo","Japan","Brazil","Egypt","Canada","Italy","Kenya","Peru","France","Mexico","India","Spain","Greece","Norway","Cuba","Vietnam"],
+["Landmarks","land","Eiffel Tower","Great Wall","Big Ben","Colosseum","Taj Mahal","Statue of Liberty","Golden Gate","Stonehenge","Mount Rushmore","Machu Picchu","Hoover Dam","The Louvre","Space Needle","The Alamo","Niagara Falls"],
+["Clothing","wear","Scarf","Hoodie","Overalls","Tuxedo","Poncho","Sweater","Pajamas","Jeans","Socks","Mittens","Necktie","Skirt","Blazer","Vest","Sneakers"],
+["In a classroom","camp","Chalkboard","Backpack","Sharpener","Globe","Ruler","Stapler","Glue stick","Crayons","Textbook","Eraser","Desk","Notebook","Lunchbox","Markers","Homework"],
+["Fairy tales","tale","Cinderella","Rapunzel","Pinocchio","Snow White","Goldilocks","Hansel & Gretel","Aladdin","Thumbelina","Frog Prince","Tom Thumb","Ugly Duckling","Three Little Pigs","Puss in Boots","Red Riding Hood","Little Mermaid"],
+["Camping gear","camp smore","Tent","Lantern","Sleeping bag","Compass","Camp stove","Flashlight","Bug spray","Campfire","Canteen","Hammock","Firewood","Matches","Trail map","S’mores","Pocketknife"],
+["Things that fly","bird space fly sport","Kite","Helicopter","Hot-air balloon","Paper plane","Frisbee","Drone","Blimp","Jet","Rocket","Glider","Seaplane","Boomerang","Biplane","Space shuttle","Magic carpet"],
+["Party things","sweet","Balloons","Confetti","Piñata","Streamers","Party hat","Cake","Karaoke","Candles","Presents","Goody bag","Punch bowl","Invitation","Noisemaker","Dance floor","Photo booth"],
+["Bathroom","home sea","Toothbrush","Shower cap","Bath mat","Loofah","Mirror","Rubber duck","Toilet paper","Shampoo","Soap","Bathtub","Plunger","Toothpaste","Floss","Cotton swab","Sink"],
+["School subjects","camp x14 x15","Math","History","Biology","Chemistry","Spelling","Geography","Art class","Gym class","Music class","Reading","Spanish","Physics","Economics","Health","Drama"],
+["Ice cream flavors","sweet veg cold","Vanilla","Chocolate","Strawberry","Rocky road","Mint chip","Pistachio","Butter pecan","Cookie dough","Neapolitan","Cotton candy","Moose tracks","Birthday cake","Rum raisin","Black cherry","Coffee"],
+["Candy","sweet","Lollipop","Gummy bears","Licorice","Jelly beans","Taffy","Fudge","Caramel","Jawbreaker","Gumdrops","Toffee","Rock candy","Gumball","Nougat","Peppermint","Candy apple"],
+["Sandwiches","brk","BLT","Club","Reuben","Grilled cheese","PB&J","Tuna melt","Po’ boy","Cubano","Meatball sub","French dip","Sloppy Joe","Gyro","Egg salad","Turkey melt","Cheesesteak"],
+["Cheeses","veg","Cheddar","Swiss","Brie","Gouda","Feta","Provolone","Parmesan","Mozzarella","Blue cheese","Ricotta","Muenster","Colby","Havarti","Goat cheese","Pepper jack"],
+["Herbs and spices","veg","Cinnamon","Paprika","Oregano","Cumin","Nutmeg","Basil","Thyme","Rosemary","Turmeric","Ginger","Cloves","Parsley","Sage","Dill","Cayenne"],
+["Condiments","veg brk x8 x11 x16","Ketchup","Mustard","Mayo","Relish","Hot sauce","Soy sauce","Ranch","Salsa","BBQ sauce","Horseradish","Sriracha","Tartar sauce","Dijon","Vinegar","Wasabi"],
+["Soups","veg brk","Tomato","Minestrone","Clam chowder","Chicken noodle","Gazpacho","Pho","Ramen","French onion","Split pea","Lentil","Bisque","Gumbo","Miso","Wonton","Borscht"],
+["Nuts and seeds","veg","Almond","Cashew","Walnut","Pecan","Pistachio","Peanut","Hazelnut","Macadamia","Chestnut","Pine nut","Brazil nut","Sesame","Sunflower seed","Pumpkin seed","Acorn"],
+["Breads","brk veg","Sourdough","Rye","Baguette","Pita","Naan","Ciabatta","Focaccia","Brioche","Cornbread","Challah","Pretzel","Tortilla","Banana bread","Garlic bread","Dinner roll"],
+["Mexican food","veg brk sweet x9","Taco","Burrito","Quesadilla","Enchilada","Nachos","Tamale","Guacamole","Churro","Fajitas","Tostada","Salsa","Elote","Pozole","Carnitas","Queso"],
+["Soft drinks and juice","brk sweet drink","Lemonade","Milk","Root beer","Iced tea","Smoothie","Milkshake","Hot cocoa","Ginger ale","Apple cider","Orange juice","Club soda","Cola","Tonic water","Fruit punch","Cream soda"],
+["Cocktails","drink","Margarita","Martini","Mojito","Cosmo","Old Fashioned","Manhattan","Daiquiri","Negroni","Mai Tai","Bloody Mary","Mimosa","Piña colada","Sangria","Paloma","Mint julep"],
+["Thanksgiving","veg sweet brk bird","Turkey","Stuffing","Gravy","Cranberry sauce","Mashed potatoes","Pumpkin pie","Green beans","Yams","Wishbone","Cornucopia","Pilgrims","Parade","Leftovers","Pecan pie","Plymouth"],
+["At the movies","sweet film","Popcorn","Ticket","Trailer","Big screen","Previews","Usher","Credits","Cup holder","3D glasses","Recliner","Soda","Box of candy","Sequel","Matinee","Projector"],
+["Movie genres","film x6 x15","Comedy","Horror","Western","Romance","Thriller","Musical","Sci-fi","Drama","Mystery","Action","Animated","War","Spy","Disaster","Superhero"],
+["At a wedding","wear sweet brk gem","Bride","Groom","Veil","Bouquet","Best man","Flower girl","First dance","Vows","Toast","Tuxedo","Bridesmaid","Tiered cake","Rings","Aisle","Officiant"],
+["At the airport","fly life x17","Passport","Suitcase","Boarding pass","Gate","Runway","Tower","Security line","Bag claim","Duty free","Layover","Pilot","Customs","Jet bridge","Overhead bin","Carry-on"],
+["Zoo animals","bird wild","Lion","Giraffe","Elephant","Zebra","Gorilla","Hippo","Rhino","Kangaroo","Panda","Tiger","Koala","Cheetah","Camel","Monkey","Otter"],
+["Forest animals","bird wild","Deer","Bear","Fox","Raccoon","Squirrel","Skunk","Beaver","Moose","Chipmunk","Wolf","Porcupine","Badger","Hedgehog","Opossum","Elk"],
+["Reptiles","wild sea","Iguana","Gecko","Crocodile","Cobra","Python","Tortoise","Chameleon","Rattlesnake","Alligator","Komodo dragon","Boa","Viper","Skink","Garter snake","Anole"],
+["Cat breeds","","Siamese","Persian","Maine Coon","Sphynx","Bengal","Ragdoll","Burmese","Manx","Birman","Savannah","Abyssinian","Himalayan","Ocicat","Devon Rex","Bombay"],
+["Mythical creatures","tale x18","Unicorn","Dragon","Phoenix","Griffin","Centaur","Mermaid","Bigfoot","Kraken","Pegasus","Cyclops","Minotaur","Yeti","Fairy","Goblin","Troll"],
+["Greek gods","space tale","Zeus","Athena","Apollo","Poseidon","Hades","Hermes","Ares","Artemis","Aphrodite","Hera","Dionysus","Demeter","Hestia","Eros","Helios"],
+["Zodiac signs","space","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
+["Months","","January","February","March","April","May","June","July","August","September","October","November","December"],
+["European cities","land geo","Paris","London","Rome","Madrid","Berlin","Vienna","Prague","Dublin","Lisbon","Athens","Oslo","Budapest","Amsterdam","Brussels","Venice"],
+["US cities","chi geo x18","Boston","Seattle","Denver","Miami","Dallas","Phoenix","Atlanta","Detroit","Nashville","Houston","Portland","San Diego","Memphis","Las Vegas","New Orleans"],
+["Rivers","geo","Nile","Amazon","Mississippi","Danube","Ganges","Thames","Colorado","Hudson","Rhine","Volga","Yangtze","Congo","Missouri","Mekong","Ohio"],
+["NFL teams","team wild sea bird","Bears","Packers","Cowboys","Eagles","Steelers","Chiefs","Patriots","Vikings","Dolphins","Raiders","Broncos","Saints","Giants","Ravens","Bills"],
+["Baseball teams","team wild bird chi","Cubs","White Sox","Yankees","Dodgers","Red Sox","Cardinals","Braves","Mets","Astros","Brewers","Phillies","Padres","Royals","Tigers","Mariners"],
+["Summer Olympics","sport","Swimming","Gymnastics","Diving","Rowing","Fencing","Archery","Judo","Wrestling","Relay race","Cycling","Sailing","Surfing","Handball","Water polo","Pole vault"],
+["Baseball words","sport team","Home run","Shortstop","Bunt","Dugout","Umpire","Strikeout","Catcher","Pitcher","Outfield","Grand slam","Foul ball","Bullpen","Curveball","Infield","Walk-off"],
+["Basketball words","sport team","Dunk","Layup","Free throw","Rebound","Dribble","Buzzer beater","Three-pointer","Point guard","Backboard","Hoop","Jump ball","Assist","Fast break","Alley-oop","Full court"],
+["Golf words","sport bird col","Putter","Birdie","Bogey","Caddie","Tee","Sand trap","Fairway","Hole in one","Driver","Green","Par","Eagle","Mulligan","Wedge","Clubhouse"],
+["Darts words","sport x3 x13","Bullseye","Triple 20","Double","Cricket","Oche","Checkout","Treble","Flight","Barrel","Shaft","One eighty","Leg","Bust","Steel tip","Dartboard"],
+["At the gym","sport","Treadmill","Dumbbell","Yoga mat","Kettlebell","Bench press","Squat rack","Elliptical","Trainer","Locker room","Pull-up bar","Jump rope","Sit-ups","Spin class","Push-ups","Barbell"],
+["On the playground","sport swing","Swings","Slide","Seesaw","Sandbox","Monkey bars","Hopscotch","Jungle gym","Spring rider","Tag","Four square","Climbing wall","Tire swing","Kickball","Recess","Tetherball"],
+["At the carnival","sweet wild sport","Ferris wheel","Bumper cars","Cotton candy","Funnel cake","Ring toss","Fun house","Carousel","Corn dog","Tilt-a-Whirl","Dunk tank","Goldfish","Face paint","Prize booth","Whac-A-Mole","Midway"],
+["At the circus","life sport sweet","Clown","Trapeze","Ringmaster","Big top","Juggler","Acrobat","Tightrope","Stilts","Lion tamer","Unicycle","Cannonball","Strongman","Magician","Fire eater","Three rings"],
+["Toys","sport game","Yo-yo","LEGO","Barbie","Slinky","Play-Doh","Teddy bear","Rubik’s Cube","Hot Wheels","Etch A Sketch","Hula hoop","Action figure","Spinning top","Marbles","Nerf gun","Dollhouse"],
+["In the garage","tool sport","Lawn mower","Rake","Toolbox","Paint cans","Leaf blower","Snow shovel","Power cord","Motor oil","Workbench","Spare tire","Garden hose","Bike pump","Recycling bin","Jumper cables","Parked car"],
+["In the living room","home film","Couch","Coffee table","Television","Recliner","Throw pillow","Bookshelf","Fireplace","Rug","Lamp","Remote","Curtains","Loveseat","Ottoman","End table","Houseplant"],
+["In the bedroom","home wear","Pillow","Mattress","Alarm clock","Nightstand","Dresser","Closet","Comforter","Bunk bed","Sheets","Headboard","Slippers","Jewelry box","Night light","Hamper","Bed frame"],
+["Office supplies","camp","Paper clip","Post-it","Printer","Binder","Highlighter","Envelope","Folder","Calculator","Tape","Pushpin","Whiteboard","Clipboard","Shredder","Calendar","Rubber band"],
+["Things with screens","home film sport","Laptop","Smartphone","Tablet","TV","ATM","Smartwatch","Game Boy","Kindle","Jumbotron","Monitor","GPS","Arcade game","Camera","Billboard","Gas pump"],
+["Social apps","","Instagram","Facebook","TikTok","Snapchat","YouTube","Pinterest","LinkedIn","Reddit","Discord","WhatsApp","Twitter","Threads","Twitch","BeReal","Tumblr"],
+["Car brands","sport","Ford","Toyota","Honda","Tesla","BMW","Jeep","Subaru","Nissan","Chevy","Volvo","Audi","Mazda","Kia","Ferrari","Porsche"],
+["Car parts","sport tri home","Steering wheel","Windshield","Bumper","Headlight","Brakes","Engine","Tire","Muffler","Horn","Dashboard","Seat belt","Glove box","Gas tank","Hood","Radiator"],
+["Fast food chains","x19","McDonald’s","Wendy’s","Taco Bell","Subway","Chipotle","KFC","Arby’s","Popeyes","Five Guys","Dairy Queen","Burger King","Sonic","Shake Shack","Culver’s","Portillo’s"],
+["Stores","","Target","Walmart","Costco","IKEA","Macy’s","Home Depot","Walgreens","Best Buy","Trader Joe’s","Gap","Old Navy","Whole Foods","Kohl’s","Sephora","Nordstrom"],
+["Music genres","x7","Jazz","Blues","Country","Hip-hop","Rock","Reggae","Classical","Disco","Punk","Gospel","House","Folk","Metal","R&B","Techno"],
+["Bands","x4 x5","Queen","The Beatles","Nirvana","U2","Led Zeppelin","Pink Floyd","AC/DC","Metallica","Green Day","Aerosmith","The Doors","Coldplay","Fleetwood Mac","Pearl Jam","Journey"],
+["Disney classics","tale toon","Frozen","Moana","Bambi","Dumbo","Mulan","Aladdin","Pinocchio","Tarzan","Hercules","Fantasia","Lilo & Stitch","Encanto","The Lion King","Peter Pan","Zootopia"],
+["Pixar movies","tale toon","Toy Story","Cars","Up","Coco","Brave","Luca","Soul","Ratatouille","Finding Nemo","WALL-E","Inside Out","Monsters Inc.","Turning Red","Elemental","Onward"],
+["Superheroes","hero x2","Batman","Superman","Spider-Man","Wonder Woman","Iron Man","Hulk","Thor","The Flash","Aquaman","Black Panther","Wolverine","Ms. Marvel","Daredevil","Robin","Ant-Man"],
+["Sitcoms","film x12","Friends","Seinfeld","The Office","Cheers","Full House","Frasier","Modern Family","New Girl","Roseanne","The Nanny","Taxi","Family Matters","Martin","Scrubs","Happy Days"],
+["Game shows","game x10","Jeopardy!","Family Feud","Price Is Right","Wheel of Fortune","Password","Deal or No Deal","Match Game","The Chase","Card Sharks","Newlywed Game","Double Dare","Cash Cab","Pyramid","The Weakest Link","The Wall"],
+["Cereals","brk","Cheerios","Froot Loops","Lucky Charms","Frosted Flakes","Trix","Cap’n Crunch","Rice Krispies","Corn Flakes","Raisin Bran","Kix","Cocoa Puffs","Wheaties","Corn Pops","Special K","Life"],
+["Candy bars","sweet veg x1","Snickers","Twix","Kit Kat","Milky Way","Reese’s","Almond Joy","Mounds","Baby Ruth","Crunch","Hershey’s","PayDay","Heath","100 Grand","Mr. Goodbar","Clark Bar"],
+["Things that are sticky","sweet brk camp tale","Honey","Glue","Tape","Gum","Maple syrup","Velcro","Spiderweb","Jam","Tree sap","Caramel","Stickers","Band-Aid","Cotton candy","Peanut butter","Flypaper"],
+["Things with stripes","wild bird fly sea sweet wear sport","Zebra","Tiger","Barber pole","Candy cane","Referee","Crosswalk","Bumblebee","Skunk","US flag","Pinstripe suit","Raccoon","Clownfish","Chipmunk","Beach chair","Bar code"],
+["Things that are hot","home cold camp veg space tool","Lava","Sauna","Oven","Campfire","Chili pepper","Hot tub","Desert","Curling iron","Furnace","Volcano","Radiator","Stove","Steam","Toaster","Bonfire"],
+["Hairstyles","","Ponytail","Mullet","Braids","Bob","Buzz cut","Mohawk","Bun","Pigtails","Afro","Pixie cut","Crew cut","Bangs","Cornrows","Perm","Man bun"],
+["Shoes","wear sport body home","Sneakers","Sandals","Boots","High heels","Loafers","Flip-flops","Clogs","Slippers","Moccasins","Crocs","Cleats","Wedges","Oxfords","Flats","Stilettos"],
+["Hats","wear sport body","Fedora","Beanie","Beret","Sombrero","Top hat","Baseball cap","Cowboy hat","Bowler","Visor","Hard hat","Bucket hat","Chef’s hat","Bonnet","Sun hat","Fez"],
+["Jewelry","gem wear body","Necklace","Bracelet","Earrings","Ring","Brooch","Anklet","Tiara","Locket","Watch","Cufflinks","Choker","Pendant","Charm","Nose ring","Toe ring"],
+["Fabrics","wear","Cotton","Silk","Denim","Wool","Velvet","Linen","Leather","Satin","Flannel","Polyester","Corduroy","Cashmere","Lace","Fleece","Suede"],
+["Trees","flo","Oak","Maple","Pine","Birch","Willow","Palm","Redwood","Elm","Cedar","Spruce","Magnolia","Aspen","Cypress","Dogwood","Sycamore"],
+["Feelings","","Happy","Sad","Angry","Scared","Excited","Jealous","Proud","Nervous","Bored","Shy","Surprised","Lonely","Calm","Confused","Grumpy"],
+["At the doctor","life camp film hero","Stethoscope","Thermometer","Bandage","X-ray","Flu shot","Waiting room","Nurse","Checkup","Blood test","Exam table","Crutches","Clipboard","Pills","Scrubs","Arm cast"],
+["Languages","geo x14","Spanish","French","Mandarin","Arabic","Hindi","Italian","German","Russian","Korean","Portuguese","Swahili","Greek","Dutch","Polish","Latin"],
+["Money of the world","","Dollar","Euro","Peso","Yen","Pound","Rupee","Franc","Won","Krona","Bitcoin","Real","Rand","Lira","Dinar","Yuan"],
+["Metals","gem col space x20","Gold","Silver","Copper","Iron","Bronze","Aluminum","Titanium","Platinum","Steel","Tin","Nickel","Zinc","Lead","Brass","Mercury"],
+["Boats","sea","Canoe","Kayak","Sailboat","Yacht","Submarine","Ferry","Raft","Tugboat","Cruise ship","Gondola","Rowboat","Speedboat","Pontoon","Catamaran","Barge"],
+["Summertime","sea cold fly veg sport sweet smore camp drink","Barbecue","Fireworks","Pool party","Lemonade","Sunburn","Road trip","Vacation","Picnic","Sprinkler","Tan lines","County fair","Fireflies","Watermelon","Heat wave","Ball game"],
+["New Year’s Eve","sweet drink brk","Countdown","Champagne","Midnight","Times Square","Resolution","Ball drop","Confetti","Noisemaker","Kiss","Fresh start","Party hat","Auld Lang Syne","Fireworks","Toast","Sparklers"],
+["Valentine’s Day","sweet flo game","Cupid","Roses","Love letter","Chocolates","Candy hearts","Date night","Kiss","Secret crush","Teddy bear","Hugs","Love song","Sweetheart","Heart balloon","Bouquet","Love arrow"],
+["Easter","sweet flo bird veg brk wear","Bunny","Egg hunt","Basket","Jelly beans","Peeps","Dyed eggs","Baby chick","Bonnet","Lilies","Spring","Chocolate egg","Parade","Fake grass","Lamb","Ham"],
+["Pirates","sea bird camp drink","Eye patch","Treasure","Parrot","Peg leg","Skull flag","Hook hand","Cutlass","Plank","Sunken ship","Gold coins","Treasure map","Rum","Spyglass","Cannon","First mate"],
+["The Old West","bird sport team wear x16","Cowboy","Sheriff","Saloon","Lasso","Stagecoach","Tumbleweed","Outlaw","Spurs","Horseshoe","Bandit","Wagon","Gold rush","Ranch","Cactus","Showdown"],
+["In a castle","tale chess wear x5 x17","Moat","Drawbridge","Knight","Throne","Tower","Dungeon","King","Jester","Armor","Shield","Banquet","Royal guard","Princess","Catapult","Queen"],
+["Art supplies","camp col sticky","Paintbrush","Easel","Canvas","Watercolors","Crayons","Clay","Charcoal","Sketchbook","Palette","Markers","Glitter","Pastels","Smock","Glue gun","Ink pen"],
+["Video games","game x19","Mario Kart","Tetris","Pac-Man","Minecraft","Fortnite","Zelda","Pong","Pokémon","Sonic","Donkey Kong","Halo","The Sims","Roblox","Madden","Frogger"],
+["Laundry day","home wear tool x20","Washer","Dryer","Detergent","Bleach","Clothesline","Hamper","Softener","Iron","Grass stain","Lint","Folding","Lost sock","Hanger","Dryer sheet","Quarters"]];
 /* ---------- Match Up: rules ---------- */
-const MLV={easy:{n:'Easy',cats:6,size:4,slots:3,cols:5,x:1.45},medium:{n:'Medium',cats:8,size:5,slots:4,cols:6,x:1.25},hard:{n:'Hard',cats:10,size:6,slots:4,cols:6,x:1.12}};
+const MLV={easy:{n:'Easy',cats:6,slots:3,cols:5,x:1.45},medium:{n:'Medium',cats:8,slots:4,cols:5,x:1.25},hard:{n:'Hard',cats:10,slots:4,cols:5,x:1.15}};
 let M=null;
 function mShuf(a,r){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function mPick(n,r){const order=mShuf([...SETS.keys()],r),used=new Set(),out=[];
+/* what this player has already seen, so each deal is a new mix */
+let mSeen={c:[],i:[]};const mOld=n=>mSeen.c.includes(n);
+function mPick(n,r){const mix=mShuf([...SETS.keys()],r),order=[...mix.filter(k=>!mOld(SETS[k][0])),...mix.filter(k=>mOld(SETS[k][0]))],used=new Set(),out=[];
  for(const k of order){const g=SETS[k][1].split(' ').filter(Boolean);if(g.some(x=>used.has(x)))continue;g.forEach(x=>used.add(x));out.push(k);if(out.length===n)break}return out}
-function mDeal(lv,r){const L=MLV[lv],ks=mPick(L.cats,r);let id=0;const cards=[];
- const cats=ks.map((k,c)=>{const s=SETS[k];cards.push({id:'m'+id++,k:'cat',c,t:s[0],up:false});mShuf(s.slice(2),r).slice(0,L.size).forEach(t=>cards.push({id:'m'+id++,k:'item',c,t,up:false}));return{n:s[0],done:false}});
+const mN=c=>M.cats[c].size||M.size;// items in a category (older saved games keep one size for all)
+function mDeal(lv,r,own){const L=MLV[lv],sets=own||mPick(L.cats,r).map(k=>SETS[k]);let id=0;const cards=[];
+ const cats=sets.map((s,c)=>{const size=Math.min(3+r(13),s.length-2);cards.push({id:'m'+id++,k:'cat',c,t:s[0],up:false});(()=>{const m=mShuf(s.slice(2),r);return[...m.filter(t=>!mSeen.i.includes(t)),...m.filter(t=>mSeen.i.includes(t))]})().slice(0,size).forEach(t=>cards.push({id:'m'+id++,k:'item',c,t,up:false}));return{n:s[0],size,done:false}});
  mShuf(cards,r);const t=[];for(let i=0;i<L.cols;i++){t.push([]);for(let j=0;j<=i;j++){const x=cards.pop();x.up=j===i;t[i].push(x)}}
- const st=cards,min=cats.length*(L.size+1)+st.length;
- return{lv,cats,size:L.size,s:Array(L.slots).fill(null),t,st,w:[],ml:Math.ceil(min*L.x),mv:0,h:[],won:false,lost:false,cnt:false,t0:0}}
+ const st=cards,min=cats.reduce((a,c)=>a+c.size+1,0)+st.length;
+ return{lv,cats,s:Array(L.slots).fill(null),t,st,w:[],ml:Math.ceil(min*L.x),mv:0,h:[],won:false,lost:false,cnt:false,t0:0}}
 const mTop=a=>a[a.length-1];
 function mRunOK(i,j){const col=M.t[i],cs=col.slice(j);if(!cs.length||cs.some(x=>!x.up))return false;if(cs.length===1)return true;return cs.every(x=>x.k==='item'&&x.c===cs[0].c)}
+const mStart0=(i,j)=>{const col=M.t[i];while(j>0&&col[j].k==='item'&&col[j-1].up&&col[j-1].k==='item'&&col[j-1].c===col[j].c)j--;return j};// a stack always moves as one
+const mFull=i=>{const col=M.t[i],x=mTop(col);if(!x||!x.up||x.k!=='item')return false;return col.length-mStart0(i,col.length-1)===mN(x.c)};
+const mSrc=s=>s.k==='t'?{k:'t',i:s.i,j:mStart0(s.i,s.j)}:s;
 function mCards(src){if(src.k==='w')return M.w.length?[mTop(M.w)]:[];if(src.k==='t')return M.t[src.i].slice(src.j);return[]}
 function mCan(src,dst){const cs=mCards(src);if(!cs.length)return false;if(src.k==='t'&&!mRunOK(src.i,src.j))return false;const f=cs[0];
  if(dst.k==='s'){const sl=M.s[dst.i];if(f.k==='cat')return cs.length===1&&!sl;return!!sl&&sl.c===f.c&&cs.every(x=>x.k==='item'&&x.c===f.c)}
- if(dst.k==='t'){if(src.k==='t'&&src.i===dst.i)return false;const top=mTop(M.t[dst.i]);if(!top)return true;return top.up&&top.k==='item'&&f.k==='item'&&top.c===f.c}return false}
+ if(dst.k==='t'){if(src.k==='t'&&src.i===dst.i)return false;const top=mTop(M.t[dst.i]);if(!top)return true;if(!top.up||top.c!==f.c)return false;if(f.k==='cat')return cs.length===1&&mFull(dst.i);return top.k==='item'||cs.length===mN(f.c)}return false}
 const mSnap=()=>JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,mv:M.mv,cats:M.cats});
-function mPush(){M.h.push(mSnap());if(M.h.length>150)M.h.shift()}
-let mFlash=null;
+function mPush(){M.h.push(mSnap());if(M.h.length>60)M.h.shift()}
+let mFlash=null,mSay='';
 function mDo(src,dst){if(!mCan(src,dst))return false;mPush();const cs=src.k==='w'?[M.w.pop()]:M.t[src.i].splice(src.j);
  if(dst.k==='s'){const f=cs[0];if(f.k==='cat')M.s[dst.i]={c:f.c,n:0,last:''};else{const sl=M.s[dst.i];sl.n+=cs.length;sl.last=mTop(cs).t;
-   if(sl.n>=M.size){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null;window.hcBuzz&&hcBuzz([18,50,18])}}}
- else M.t[dst.i].push(...cs);
+   if(sl.n>=mN(sl.c)){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null;window.hcBuzz&&hcBuzz([18,50,18])}}}
+ else{const col=M.t[dst.i],top=mTop(col),f=cs[0];if(top&&(f.k==='cat'||top.k==='cat')){col.splice(f.k==='cat'?mStart0(dst.i,col.length-1):col.length-1);M.cats[f.c].done=true;mFlash={t:dst.i,y:col.length,n:M.cats[f.c].n};window.hcBuzz&&hcBuzz([18,50,18])}
+  else{col.push(...cs);if(mFull(dst.i))mSay=`That’s all ${mN(cs[0].c)}. Drop the ${M.cats[cs[0].c].n} card on them`}}
  M.t.forEach(col=>{const x=mTop(col);if(x&&!x.up)x.up=true});M.ml--;M.mv++;mEnd();return true}
 function mDraw(){if(M.won||M.lost)return false;if(M.st.length){mPush();const x=M.st.pop();x.up=true;M.w.push(x)}else if(M.w.length>1){mPush();M.st=M.w.reverse().map(x=>({...x,up:false}));M.w=[]}else return false;M.ml--;M.mv++;mEnd();return true}
 function mEnd(){if(M.cats.every(c=>c.done))M.won=true;else if(M.ml<=0)M.lost=true}
-function mBest(src){const cs=mCards(src);if(!cs.length)return null;if(src.k==='t'&&!mRunOK(src.i,src.j))return null;const f=cs[0];
- if(f.k==='cat'){const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
+function mBest(src){src=mSrc(src);const cs=mCards(src);if(!cs.length)return null;if(src.k==='t'&&!mRunOK(src.i,src.j))return null;const f=cs[0];
+ if(f.k==='cat'){for(let i=0;i<M.t.length;i++)if(M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
  else{const e=M.s.findIndex(x=>x&&x.c===f.c);if(e>=0&&mCan(src,{k:'s',i:e}))return{k:'s',i:e}}
  for(let i=0;i<M.t.length;i++){const top=mTop(M.t[i]);if(top&&mCan(src,{k:'t',i}))return{k:'t',i}}
  if(!(src.k==='t'&&src.j===0))for(let i=0;i<M.t.length;i++)if(!M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};return null}
-function mHint(){const srcs=[];if(M.w.length)srcs.push({k:'w'});M.t.forEach((col,i)=>{for(let j=0;j<col.length;j++)if(mRunOK(i,j))srcs.push({k:'t',i,j})});
- for(const s of srcs){const d=mBest(s);if(d&&d.k==='s')return s}
+function mHint(){const srcs=[];if(M.w.length)srcs.push({k:'w'});M.t.forEach((col,i)=>{for(let j=0;j<col.length;j++)if(mRunOK(i,j)&&mStart0(i,j)===j)srcs.push({k:'t',i,j})});
+ for(const s of srcs){const d=mBest(s);if(d&&(d.k==='s'||mCards(s)[0].k==='cat'&&M.t[d.i].length))return s}
  for(const s of srcs){if(s.k!=='t'||s.j===0||M.t[s.i][s.j-1].up)continue;const d=mBest(s);if(d)return s}
  for(const s of srcs){if(s.k!=='w')continue;const d=mBest(s);if(d&&mTop(M.t[d.i]))return s}
  for(const s of srcs){if(s.k!=='w')continue;const d=mBest(s);if(d)return s}
@@ -380,32 +475,75 @@ const MK='hc-matchup',MKS='hc-matchup-st';
 let MS=LS.get(MKS)||{};for(const l in MLV)MS[l]=MS[l]||{p:0,w:0,best:0};
 M=LS.get(MK);let mDrag=null,mDeal0=null;
 const mSave=()=>LS.set(MK,M);
-function mNew(lv){M=mDeal(lv||(M&&M.lv)||'easy',rnd);M.start=JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,cats:M.cats});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
+/* Brand-new categories: inside Claude, Claude writes the next deals while this one is played.
+   Anywhere else, or if that isn't allowed, deals come from the list above. */
+const MKF='hc-matchup-fresh',MKN='hc-matchup-seen';let mAsk=null,mBusy=false;
+{const x=LS.get(MKN);if(x&&Array.isArray(x.c)&&Array.isArray(x.i))mSeen=x}
+const mAskReady=(async()=>{const C=window.claude;if(C&&typeof C.use==='function')mAsk=await C.use('sample').catch(()=>null)})();
+const mPool=()=>{const x=LS.get(MKF);return Array.isArray(x)?x:[]};
+const mNorm=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').replace(/s$/,'');
+const mReads=t=>t.length<=24&&t.split(' ').length<=4&&mFit(t,61,200,17).f>=11.5;
+function mClean(x){const arr=Array.isArray(x)?x:x&&Array.isArray(x.categories)?x.categories:[],cnt={},out=[],nm=new Set();
+ const cs=arr.filter(c=>c&&typeof c.name==='string'&&Array.isArray(c.items)).map(c=>({n:c.name.trim(),i:[...new Map(c.items.filter(t=>typeof t==='string'&&t.trim()).map(t=>[mNorm(t),t.trim()])).entries()].filter(([k])=>k)}));
+ cs.forEach(c=>c.i.forEach(([k])=>cnt[k]=(cnt[k]||0)+1));// an item that fits two categories is dropped from both
+ for(const c of cs){const it=c.i.filter(([k,t])=>cnt[k]===1&&mReads(t)&&k!==mNorm(c.n)).map(x=>x[1]).slice(0,15);if(it.length<8||!c.n||!mReads(c.n)||nm.has(mNorm(c.n)))continue;nm.add(mNorm(c.n));out.push([c.n,'',...it])}
+ return out}
+const MIDEAS=['food and cooking','movies and TV','music','sports','nature','animals','history','science','travel and places','childhood and school','holidays and seasons','around the house','jobs','fashion','games and toys','technology','books and stories','weather and space','cars and transport','famous people','slang and sayings','the 1980s and 1990s','health and the body','money and shopping','art and design','the ocean','outdoor adventures','parties and celebrations','silly and surprising ideas','things found in odd places'];
+async function mMore(){if(mBusy)return;mBusy=true;try{await mAskReady;const have=mPool();if(!mAsk||have.reduce((a,b)=>a+Math.floor(b.length/6),0)>=3)return;
+  const about=shuf(MIDEAS.slice()).slice(0,8).join('; '),not=[...new Set([...have.flat().map(c=>c[0]),...mSeen.c.slice(0,70)])].join('; ');
+  const got=mClean(await mAsk.json(`Write 12 categories for a family card game where players sort items into categories.
+
+Rules:
+- Each category has a short name (1 to 3 words) and exactly 15 items.
+- Every item is well known to most Americans, including kids and grandparents, and factually belongs to its category.
+- All 12 categories are dealt together, so every item must clearly fit ONLY ONE of the 12. Pick categories that don't overlap.
+- Items are 1 to 3 words. No single word longer than 11 letters. Never put the category name inside an item.
+- Family friendly. Mix easy categories with a few clever ones, such as "Things that are sticky".
+- Draw ideas from: ${about}.
+- Don't use these categories, which were played recently: ${not||'none'}.
+
+Reply with only JSON: [{"name":"Dog breeds","items":["Poodle","Beagle"]}]`,{cache:false,fast:false}));
+  if(got.length>=6)LS.set(MKF,[...mPool(),got].slice(-4))}
+ catch(e){if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))mAsk=null}finally{mBusy=false}}
+function mFresh(n){const p=mPool(),k=p.findIndex(b=>b.length>=n);if(k<0)return null;const b=shuf(p[k]),take=b.splice(0,n);if(b.length>=6)p[k]=b;else p.splice(k,1);LS.set(MKF,p);return take}
+function mNote(){mSeen={c:[...new Set([...M.cats.map(c=>c.n),...mSeen.c])].slice(0,Math.floor(SETS.length*.6)),i:[...new Set([...[...M.t.flat(),...M.st].filter(x=>x.k==='item').map(x=>x.t),...mSeen.i])].slice(0,900)};LS.set(MKN,mSeen)}
+function mNew(lv){lv=lv||(M&&M.lv)||'easy';const own=mFresh(MLV[lv].cats);M=mDeal(lv,rnd,own);mNote();if(own)mSay='Brand-new categories, written by Claude';mMore();M.start=JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,cats:M.cats});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
 function mRetry(){const s=JSON.parse(M.start);Object.assign(M,s,{mv:0,h:[],won:false,lost:false,cnt:false,t0:0});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
 function mStart(){if(!M.cnt){M.cnt=true;MS[M.lv].p++;LS.set(MKS,MS)}}
 const mEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function mCardH(x,y,src){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const st=`style="transform:translateY(${y}px)"`;
+/* card text: whole words only, as large as the longest word allows */
+const mCx=document.createElement('canvas').getContext('2d'),mFC={};
+function mFit(t,w,h,max){const key=t+'|'+w+'|'+h+'|'+max;if(mFC[key])return mFC[key];const ws=t.split(' ');mCx.font="700 100px 'Archivo Narrow',Archivo,sans-serif";
+ const wd=x=>mCx.measureText(x).width/100;let f=max,n=1;for(;f>9;f-=.5){let cur=0;n=1;let ok=true;for(const x of ws){const a=wd(x)*f;if(a>w){ok=false;break}const sp=cur?wd(' ')*f:0;if(cur+sp+a>w){n++;cur=a}else cur+=sp+a}if(ok&&n*f*1.08<=h)break}
+ return mFC[key]={f,n}}
+document.fonts&&document.fonts.load("700 16px 'Archivo Narrow'").then(()=>{for(const k in mFC)delete mFC[k];if(location.hash==='#matchup'&&!mDrag)mRender()}).catch(()=>{});
+const mWords=t=>t.split(' ').map(x=>`<i>${mEsc(x)}</i>`).join(' ');
+let mCW=60,mCHh=80;const mTxt=x=>mFit(x.t,mCW-10,mCHh-(x.k==='cat'?32:14),mCW>90?19:17);
+function mCardH(x,y,src,full){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const tf=`transform:translateY(${y}px)`,st=`style="${tf}"`;
  if(!x.up)return`<div class="m bk" data-id="${x.id}" ${st} aria-label="Face-down card"></div>`;
- return`<div class="m${x.k==='cat'?' k':''}" data-id="${x.id}"${sd} ${st}>${mEsc(x.t)}</div>`}
+ const n=mN(x.c);return`<div class="m${x.k==='cat'?' k':''}${full?' full':''}" data-id="${x.id}"${x.k==='cat'?` data-n="${n} items"`:full?` data-n="All ${n}"`:''}${sd} style="font-size:${mTxt(x).f}px;${tf}">${mWords(x.t)}</div>`}
 function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
  if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
  b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
- const W=b.clientWidth||360,cw=(W-6*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(66,Math.min(92,cw*1.12)));b.style.setProperty('--chh',ch+'px');b.style.setProperty('--fs',(cw<64?10.5:12)+'px');
+ const W=b.clientWidth||360,cw=(W-4*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(78,Math.min(100,cw*1.25)));mCW=cw;mCHh=ch;b.style.setProperty('--chh',ch+'px');
  const slots=M.s.map((sl,i)=>{if(mFlash&&mFlash.i===i&&!sl)return`<div class="mp mslot on done" data-p='{"k":"s","i":${i}}'><b>${mEsc(mFlash.n)}</b><em>✓</em></div>`;
   if(!sl)return`<div class="mp mslot" data-p='{"k":"s","i":${i}}'>Open spot</div>`;
-  return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b>${mEsc(M.cats[sl.c].n)}</b><em>${sl.n}/${M.size}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
+  return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b style="font-size:${mFit(M.cats[sl.c].n,(W-4*(M.s.length-1))/M.s.length-16,32,17).f}px">${mWords(M.cats[sl.c].n)}</b><em>${sl.n}/${mN(sl.c)}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
  const wv=M.w.slice(-2),off=cw*.55;
  const mid=`<div class="mp mstk" data-p='{"k":"d"}'><span class="slot2">↻</span>${M.st.length?`<div class="m bk" data-deck="1" style="transform:none"></div>`:''}</div>
-  <div class="mp mwst">${wv.map((x,k)=>{const h=mCardH(x,0,k===wv.length-1?{k:'w'}:null);return h.replace('style="transform:translateY(0px)"',`style="transform:translateX(${k*off}px);width:${cw}px"`)}).join('')}</div>
+  <div class="mp mwst">${wv.map((x,k)=>{const h=mCardH(x,0,k===wv.length-1?{k:'w'}:null);return h.replace('transform:translateY(0px)',`transform:translateX(${(k+2-wv.length)*off}px);width:${cw}px`)}).join('')}</div>
   <div class="mcnt">${M.st.length} in deck</div>`;
  const avail=Math.max(ch*3,innerHeight-160-ch*2.6);
- const cols=M.t.map((col,i)=>{const nd=col.filter(x=>!x.up).length,nu=col.length-nd;let du=Math.max(30,ch*.42),dd=12;
-  if(dd*nd+du*Math.max(0,nu-1)>avail-ch&&nu>1)du=Math.max(22,(avail-ch-dd*nd)/(nu-1));let y=0;
-  return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+dd*nd+du*Math.max(0,nu-1)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null);y+=x.up?du:dd;return h}).join('')}</div>`}).join('');
+ const cols=M.t.map((col,i)=>{const dd=10,full=mFull(i),fs=full?mStart0(i,col.length-1):99;
+  const gap=col.map((x,j)=>j===col.length-1?0:x.up?Math.ceil(mTxt(x).n*mTxt(x).f*1.08+9):dd),up=col.reduce((a,x,j)=>a+(x.up?gap[j]:0),0),down=gap.reduce((a,v)=>a+v,0)-up,room=avail-ch-down;
+  if(up>room)col.forEach((x,j)=>{if(x.up&&gap[j])gap[j]=Math.max(22,gap[j]*room/up)});let y=0;
+  const gone=mFlash&&mFlash.t===i?`<div class="m k gone" data-n="Complete" style="top:${mFlash.y*dd}px;font-size:${mFit(mFlash.n,cw-10,ch-32,17).f}px">${mWords(mFlash.n)}</div>`:'';
+  return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+gap.reduce((a,v)=>a+v,0)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null,full&&j>=fs);y+=gap[j];return h}).join('')}${gone}</div>`}).join('');
  b.innerHTML=`<div class="mrow mslots">${slots}</div><div class="mmid">${mid}</div><div class="mrow mcols">${cols}</div>`;
  if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>{const o=old[e.dataset.id];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;const base=e.style.transform;
   e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,zIndex:40},{transform:base,zIndex:40}],{duration:220,easing:'ease-out'})});
- if(mFlash)setTimeout(()=>{if(mFlash){mFlash=null;mRender()}},900);
+ if(mFlash&&!mFlash.on){const F=mFlash;F.on=1;const end=()=>{if(mFlash!==F)return;if(mDrag){setTimeout(end,150);return}mFlash=null;mRender()};setTimeout(end,900)}
+ if(mSay){toast(mSay);mSay=''}
  $('#mlv').innerHTML=Object.entries(MLV).map(([k,o])=>`<button data-lv="${k}" aria-pressed="${k===M.lv}">${o.n}</button>`).join('');
  const ml=$('#mml');ml.textContent=M.ml;ml.className=M.ml<=5&&!M.won?'low':'';
  $('#mcd').textContent=`${M.cats.filter(c=>c.done).length}/${M.cats.length}`;
@@ -422,7 +560,7 @@ function mPileAt(x,y){for(const p of $('#mb').querySelectorAll('.mp[data-p]')){c
 $('#mb').addEventListener('pointerdown',e=>{if(!M||M.won||M.lost)return;const el=e.target.closest('.m');
  if(!el){const p=e.target.closest('.mp[data-p]');if(p&&JSON.parse(p.dataset.p).k==='d'){mStart();if(mDraw())mAfter()}return}
  if(el.dataset.deck){mStart();if(mDraw())mAfter();return}
- if(!el.dataset.src)return;const src=JSON.parse(el.dataset.src);
+ if(!el.dataset.src)return;const src=mSrc(JSON.parse(el.dataset.src));
  const els=src.k==='t'?[...el.parentNode.querySelectorAll('.m[data-src]')].filter(x=>JSON.parse(x.dataset.src).j>=src.j):[el];
  mDrag={src,els,x0:e.clientX,y0:e.clientY,moved:false,base:els.map(x=>x.style.transform)};try{el.setPointerCapture(e.pointerId)}catch(_){}});
 $('#mb').addEventListener('pointermove',e=>{if(!mDrag)return;const dx=e.clientX-mDrag.x0,dy=e.clientY-mDrag.y0;if(!mDrag.moved&&Math.hypot(dx,dy)<7)return;mDrag.moved=true;
