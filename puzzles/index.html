@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat Check Puzzles</title>
-<meta name="claude:search" content="A matching and puzzle game hub opening with Sudoku. Pick easy to expert, tap a square and fill in numbers with a number pad, pencil in notes, undo, get hints, and track best times. Retro cream poster style with a flame logo and rainbow stripes.">
+<meta name="claude:search" content="A matching and puzzle game hub with Sudoku and Match Up, a solitaire-style game where you sort items like The Bean or Al Capone into categories like Chicago under a move limit. Pick easy to expert, tap a square and fill in numbers with a number pad, pencil in notes, undo, get hints, and track best times. Retro cream poster style with a flame logo and rainbow stripes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 <section id="home">
 <div class="tiles">
 <a class="tile big" href="#sudoku"><b class="t">Sudoku</b><span>Fill every row, column and box with 1 to 9. Easy to expert.</span><small id="sdsum">New puzzle every time</small><span class="mini" aria-hidden="true"><i>5</i><i></i><i class="u">3</i><i></i><i>7</i><i></i><i class="u">8</i><i></i><i>2</i></span></a>
-<div class="tile soon"><b class="t">Something new</b><span>A Heat Check original is on the way.</span><small>Coming soon</small></div>
+<a class="tile mu" href="#matchup"><b class="t">Match Up</b><span>A Heat Check original. Solitaire, but you sort things into categories.</span><small id="musum">Sort it all out</small><span class="mfan" aria-hidden="true"><span class="mc k" style="right:40px;top:0;transform:rotate(-4deg)">Chicago</span><span class="mc" style="right:20px;top:24px">The Bean</span><span class="mc" style="right:0;top:48px;transform:rotate(3deg)">Navy Pier</span></span></a>
 </div>
 </section>
 <style>
@@ -111,6 +111,64 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 <div class="stats" id="stats"></div>
 <p class="rules">Tap a square, then a number. Every row, column and 3×3 box needs 1 to 9 once each. Wrong numbers show in red. Notes lets you pencil in possibilities. Each puzzle has exactly one answer.</p>
 <div id="winbox"></div>
+</section>
+<style>
+.tile.mu{grid-column:1/-1;min-height:170px;background:radial-gradient(ellipse at 70% 20%,#3aa3bb,var(--b) 55%,#1f6b7d);color:var(--bg)}
+.tile.mu b.t{font-size:34px;text-shadow:-3px 3px 0 var(--ink)}
+.tile.mu>span:not(.mfan){max-width:58%}
+.tile.mu small{font-weight:700;margin-top:auto;color:var(--y)}
+.mfan{position:absolute;right:14px;bottom:14px;width:120px;height:96px}
+.mfan .mc{position:absolute;width:74px;height:50px;border:2.5px solid var(--ink);border-radius:9px;background:var(--bg);color:var(--ink);display:flex;justify-content:center;align-items:flex-start;text-align:center;font:700 11px/1.1 Archivo,sans-serif;padding:5px 4px;box-shadow:-3px 3px 0 var(--ink)}
+.mfan .mc.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);font:400 13px "Titan One",sans-serif}
+.mband{margin:6px -16px 0;padding:12px 10px 18px;background:radial-gradient(ellipse at 50% 0,#3aa3bb,var(--b) 50%,#1f6b7d);color:var(--bg);border-block:4px solid var(--ink);position:relative;user-select:none;-webkit-user-select:none}
+.mband::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:12px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
+.mbar{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 4px 10px;font-weight:700;font-size:13px;color:#dff1f5}
+.mbar b{display:block;font:400 26px/1 "Titan One",sans-serif;color:var(--y);text-shadow:-2px 2px 0 var(--ink)}
+.mbar b.low{color:#ffb4a0;animation:pulse2 1s ease-in-out infinite alternate}@keyframes pulse2{to{transform:scale(1.08)}}
+#mb{--gap:6px;position:relative;min-height:420px;touch-action:none}
+.mrow{display:grid;gap:var(--gap)}
+.mslots{grid-template-columns:repeat(var(--ns),minmax(0,1fr))}
+.mmid{display:flex;gap:var(--gap);align-items:flex-start;margin:12px 0}
+.mcols{grid-template-columns:repeat(var(--nc),minmax(0,1fr))}
+.mp{position:relative;border-radius:10px}
+.mslot{height:84px;border:2px dashed rgba(239,229,207,.5);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11px;color:rgba(239,229,207,.6);padding:4px}
+.mslot.on{border:2.5px solid var(--ink);background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);color:var(--ink);flex-direction:column;gap:3px;box-shadow:-3px 3px 0 rgba(0,0,0,.3)}
+.mslot.on b{font:400 13px/1.05 "Titan One",sans-serif}
+.mslot.on em{font:400 20px/1 "Titan One",sans-serif;font-style:normal}
+.mslot.on small{font:700 10px/1.1 Archivo,sans-serif;opacity:.75;max-height:2.2em;overflow:hidden}
+.mslot.done{animation:clr .9s ease-in forwards}@keyframes clr{30%{transform:scale(1.12)}100%{transform:scale(.2) translateY(-30px);opacity:0}}
+.mstk,.mwst{width:calc((100% - var(--gap)*(var(--nc) - 1))/var(--nc));height:var(--chh);flex:none}
+.mwst{width:calc((100% - var(--gap)*(var(--nc) - 1))/var(--nc)*1.6)}
+.mstk .slot2{position:absolute;inset:0;border:2px dashed rgba(239,229,207,.5);border-radius:10px;display:grid;place-items:center;font:400 22px "Titan One",sans-serif;color:rgba(239,229,207,.5)}
+.mcnt{margin-left:auto;align-self:center;text-align:right;font-weight:700;font-size:12px;color:#dff1f5}
+.m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 4px;font:700 12px/1.15 Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;overflow-wrap:anywhere}
+.m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);font:400 13px/1.05 "Titan One",sans-serif}
+.m.k::after{content:"CATEGORY";position:absolute;bottom:5px;left:0;right:0;font:700 8px Archivo,sans-serif;letter-spacing:.12em;opacity:.65}
+.m.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px);color:transparent}
+.m.drag{z-index:50;box-shadow:-6px 8px 0 rgba(0,0,0,.35)}
+.m.hint{animation:hb .5s ease-in-out 3 alternate}@keyframes hb{to{transform:translateY(-6px);box-shadow:0 0 0 3px var(--y),-2px 6px 0 rgba(0,0,0,.3)}}
+.lvm{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 10px}
+.lvm button{min-height:36px;padding:0 12px;font-size:13px;background:var(--bg);color:var(--ink);box-shadow:-2px 2px 0 var(--ink)}
+.lvm button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.mtools .go{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.mwin{position:fixed;inset:0;display:grid;place-items:center;background:rgba(27,26,23,.45);z-index:60;padding:16px}
+.mwin div{background:var(--bg);border:3px solid var(--ink);border-radius:18px;box-shadow:-5px 5px 0 var(--ink);padding:20px 22px;text-align:center;max-width:320px}
+.mwin h2{margin:0 0 6px;font-size:32px;text-shadow:-3px 3px 0 var(--y)}
+.mwin p{margin:0 0 14px;font-weight:700}
+.mwin .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mwin .go{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+</style>
+<section id="mu" hidden>
+<div class="mband">
+ <div class="lvm" id="mlv"></div>
+ <div class="mbar"><div>Moves left<b id="mml">0</b></div><div style="text-align:center">Categories<b id="mcd">0/0</b></div><div style="text-align:right">Cards left<b id="mcl">0</b></div></div>
+ <div id="mb"></div>
+</div>
+<div class="mtools"><button class="go" id="mundo">Undo</button><button class="go" id="mhint">Hint</button><button class="go" id="mnew">New deal</button></div>
+<div class="stats" id="mstats"></div>
+<p class="rules">Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. In the columns, you can stack an item on another item from the same category, and any card can go in an empty column. Tap the deck to deal a card. Every move and every deal uses one move. Clear all the categories before you run out.</p>
+<div id="mwinbox"></div>
 </section>
 <div id="toast" role="status"></div>
 <script>
@@ -204,9 +262,171 @@ addEventListener('keydown',e=>{if(location.hash!=='#sudoku'||!P||P.done)return;c
  else if(k==='n'||k==='N'){noteMode=!noteMode;render()}
  else if(k.startsWith('Arrow')){let i=P.sel<0?40:P.sel;if(k==='ArrowUp')i=(i+72)%81;if(k==='ArrowDown')i=(i+9)%81;if(k==='ArrowLeft')i=R(i)*9+(C(i)+8)%9;if(k==='ArrowRight')i=R(i)*9+(C(i)+1)%9;P.sel=i;render();e.preventDefault()}});
 
+// [name, conflict groups (never dealt together), items...]
+const SETS=[
+['Chicago','chi','The Bean','Al Capone','Wrigley Field','Navy Pier','The L','Willis Tower','Lake Shore Drive','Oprah'],
+['Chicago eats','chi','Italian beef','Deep-dish pizza','Chicago-style hot dog','Garrett popcorn','Jibarito','Rainbow cone','Malört'],
+['Chicago neighborhoods','chi','Wicker Park','Pilsen','Lincoln Park','Hyde Park','Andersonville','Bridgeport','Logan Square'],
+['Pizza toppings','veg','Pepperoni','Mushrooms','Olives','Pineapple','Anchovies','Jalapeños','Sausage'],
+['Fruits','veg','Mango','Kiwi','Pear','Plum','Papaya','Cherry','Grapes'],
+['Vegetables','veg','Carrot','Broccoli','Spinach','Celery','Zucchini','Eggplant','Cauliflower'],
+['Breakfast foods','','Pancakes','Waffles','Omelet','Bagel','Oatmeal','French toast','Hash browns'],
+['Desserts','sweet','Brownie','Cheesecake','Tiramisu','Cupcake','Pudding','Sundae','Apple pie'],
+['Coffee drinks','','Latte','Espresso','Cappuccino','Americano','Cold brew','Macchiato','Flat white'],
+['Pasta shapes','','Penne','Rigatoni','Fusilli','Farfalle','Linguine','Ravioli','Orzo'],
+['Planets','space','Mercury','Venus','Mars','Jupiter','Saturn','Neptune','Uranus'],
+['Things in space','space','Comet','Asteroid','Black hole','Galaxy','Nebula','Meteor','Supernova'],
+['Ocean animals','sea','Octopus','Dolphin','Shark','Jellyfish','Seahorse','Sea turtle','Whale'],
+['At the beach','sea wear','Sandcastle','Sunscreen','Seashell','Beach umbrella','Flip-flops','Surfboard','Lifeguard'],
+['Farm animals','bird','Cow','Pig','Goat','Sheep','Horse','Chicken','Donkey'],
+['Birds','bird','Penguin','Flamingo','Owl','Eagle','Parrot','Robin','Toucan'],
+['Dog breeds','','Poodle','Beagle','Labrador','Pug','Dachshund','Husky','Corgi'],
+['Insects','','Ladybug','Grasshopper','Ant','Butterfly','Beetle','Dragonfly','Firefly'],
+['Board games','chess','Monopoly','Scrabble','Clue','Risk','Sorry!','Candy Land','Battleship'],
+['Chess pieces','chess','King','Queen','Bishop','Knight','Rook','Pawn'],
+['Card games','','Poker','Uno','Go Fish','Rummy','Blackjack','Crazy Eights','Old Maid'],
+['Instruments','','Violin','Trumpet','Drums','Flute','Cello','Saxophone','Harp'],
+['Dances','','Tango','Waltz','Hip-hop','Ballet','Tap','Cha-cha','Polka'],
+['In the kitchen','','Spatula','Toaster','Whisk','Blender','Colander','Oven mitt','Rolling pin'],
+['Tools','','Hammer','Wrench','Screwdriver','Pliers','Saw','Drill','Tape measure'],
+['Weather','cold','Tornado','Hail','Drizzle','Fog','Blizzard','Thunder','Rainbow'],
+['Things that are cold','cold','Igloo','Freezer','Popsicle','Glacier','Snowman','Ice cube','Ice rink'],
+['Winter sports','cold sport','Skiing','Snowboarding','Curling','Bobsled','Ice hockey','Figure skating','Sledding'],
+['Christmas','cold sweet wear','Mistletoe','Reindeer','Stocking','Tinsel','Eggnog','Candy cane','Nutcracker'],
+['Halloween','sweet','Jack-o’-lantern','Broomstick','Cauldron','Costume','Candy corn','Haunted house','Scarecrow'],
+['Shapes','','Triangle','Hexagon','Circle','Square','Octagon','Oval','Pentagon'],
+['Colors','gem','Turquoise','Maroon','Teal','Beige','Magenta','Crimson','Navy'],
+['Gemstones','gem','Ruby','Emerald','Sapphire','Diamond','Opal','Topaz','Amethyst'],
+['Flowers','','Rose','Tulip','Daisy','Sunflower','Orchid','Lily','Daffodil'],
+['Body parts','','Elbow','Ankle','Knee','Wrist','Shoulder','Eyebrow','Kneecap'],
+['Sports gear','sport','Hockey stick','Tennis racket','Baseball bat','Golf club','Shuttlecock','Bowling ball','Catcher’s mitt'],
+['Things with wheels','sport','Skateboard','Wheelbarrow','Bicycle','Tractor','Shopping cart','Roller skates','Stroller'],
+['NBA teams','','Lakers','Celtics','Knicks','Heat','Warriors','Spurs','Nuggets'],
+['Superpowers','','Invisibility','Flight','Teleportation','Super strength','Telepathy','X-ray vision','Shape-shifting'],
+['Jobs','','Firefighter','Dentist','Pilot','Chef','Plumber','Librarian','Electrician'],
+['US states','','Texas','Ohio','Florida','Alaska','Nevada','Maine','Oregon'],
+['Countries','','Japan','Brazil','Egypt','Canada','Italy','Kenya','Peru'],
+['Landmarks','','Eiffel Tower','Great Wall','Big Ben','Colosseum','Taj Mahal','Statue of Liberty','Golden Gate Bridge'],
+['Clothing','wear','Scarf','Hoodie','Overalls','Tuxedo','Poncho','Sweater','Pajamas'],
+['In a classroom','','Chalkboard','Backpack','Pencil sharpener','Globe','Ruler','Stapler','Glue stick'],
+['Fairy tales','','Cinderella','Rapunzel','Pinocchio','Snow White','Goldilocks','Hansel & Gretel','Jack and the Beanstalk'],
+['Camping gear','','Tent','Lantern','Sleeping bag','Compass','Marshmallows','Flashlight','Bug spray'],
+['Things that fly','bird space','Kite','Helicopter','Hot-air balloon','Paper airplane','Frisbee','Drone','Blimp'],
+['Party things','sweet','Balloons','Confetti','Piñata','Streamers','Party hat','Cake','Karaoke'],
+['Bathroom','','Toothbrush','Shower cap','Bath mat','Loofah','Mirror','Rubber duck','Toilet paper']];
+/* ---------- Match Up: rules ---------- */
+const MLV={easy:{n:'Easy',cats:4,size:4,slots:3,cols:4,x:1.45},medium:{n:'Medium',cats:5,size:5,slots:3,cols:5,x:1.3},hard:{n:'Hard',cats:6,size:6,slots:4,cols:5,x:1.2}};
+let M=null;
+function mShuf(a,r){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function mPick(n,r){const order=mShuf([...SETS.keys()],r),used=new Set(),out=[];
+ for(const k of order){const g=SETS[k][1].split(' ').filter(Boolean);if(g.some(x=>used.has(x)))continue;g.forEach(x=>used.add(x));out.push(k);if(out.length===n)break}return out}
+function mDeal(lv,r){const L=MLV[lv],ks=mPick(L.cats,r);let id=0;const cards=[];
+ const cats=ks.map((k,c)=>{const s=SETS[k];cards.push({id:'m'+id++,k:'cat',c,t:s[0],up:false});mShuf(s.slice(2),r).slice(0,L.size).forEach(t=>cards.push({id:'m'+id++,k:'item',c,t,up:false}));return{n:s[0],done:false}});
+ mShuf(cards,r);const t=[];for(let i=0;i<L.cols;i++){t.push([]);for(let j=0;j<=i;j++){const x=cards.pop();x.up=j===i;t[i].push(x)}}
+ const st=cards,min=cats.length*(L.size+1)+st.length;
+ return{lv,cats,size:L.size,s:Array(L.slots).fill(null),t,st,w:[],ml:Math.ceil(min*L.x),mv:0,h:[],won:false,lost:false,cnt:false,t0:0}}
+const mTop=a=>a[a.length-1];
+function mRunOK(i,j){const col=M.t[i],cs=col.slice(j);if(!cs.length||cs.some(x=>!x.up))return false;if(cs.length===1)return true;return cs.every(x=>x.k==='item'&&x.c===cs[0].c)}
+function mCards(src){if(src.k==='w')return M.w.length?[mTop(M.w)]:[];if(src.k==='t')return M.t[src.i].slice(src.j);return[]}
+function mCan(src,dst){const cs=mCards(src);if(!cs.length)return false;if(src.k==='t'&&!mRunOK(src.i,src.j))return false;const f=cs[0];
+ if(dst.k==='s'){const sl=M.s[dst.i];if(f.k==='cat')return cs.length===1&&!sl;return!!sl&&sl.c===f.c&&cs.every(x=>x.k==='item'&&x.c===f.c)}
+ if(dst.k==='t'){if(src.k==='t'&&src.i===dst.i)return false;const top=mTop(M.t[dst.i]);if(!top)return true;return top.up&&top.k==='item'&&f.k==='item'&&top.c===f.c}return false}
+const mSnap=()=>JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,mv:M.mv,cats:M.cats});
+function mPush(){M.h.push(mSnap());if(M.h.length>150)M.h.shift()}
+let mFlash=null;
+function mDo(src,dst){if(!mCan(src,dst))return false;mPush();const cs=src.k==='w'?[M.w.pop()]:M.t[src.i].splice(src.j);
+ if(dst.k==='s'){const f=cs[0];if(f.k==='cat')M.s[dst.i]={c:f.c,n:0,last:''};else{const sl=M.s[dst.i];sl.n+=cs.length;sl.last=mTop(cs).t;
+   if(sl.n>=M.size){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null}}}
+ else M.t[dst.i].push(...cs);
+ M.t.forEach(col=>{const x=mTop(col);if(x&&!x.up)x.up=true});M.ml--;M.mv++;mEnd();return true}
+function mDraw(){if(M.won||M.lost)return false;if(M.st.length){mPush();const x=M.st.pop();x.up=true;M.w.push(x)}else if(M.w.length>1){mPush();M.st=M.w.reverse().map(x=>({...x,up:false}));M.w=[]}else return false;M.ml--;M.mv++;mEnd();return true}
+function mEnd(){if(M.cats.every(c=>c.done))M.won=true;else if(M.ml<=0)M.lost=true}
+function mBest(src){const cs=mCards(src);if(!cs.length)return null;if(src.k==='t'&&!mRunOK(src.i,src.j))return null;const f=cs[0];
+ if(f.k==='cat'){const e=M.s.findIndex(x=>!x);if(e>=0)return{k:'s',i:e}}
+ else{const e=M.s.findIndex(x=>x&&x.c===f.c);if(e>=0&&mCan(src,{k:'s',i:e}))return{k:'s',i:e}}
+ for(let i=0;i<M.t.length;i++){const top=mTop(M.t[i]);if(top&&mCan(src,{k:'t',i}))return{k:'t',i}}
+ if(!(src.k==='t'&&src.j===0))for(let i=0;i<M.t.length;i++)if(!M.t[i].length&&mCan(src,{k:'t',i}))return{k:'t',i};return null}
+function mHint(){const srcs=[];if(M.w.length)srcs.push({k:'w'});M.t.forEach((col,i)=>{for(let j=0;j<col.length;j++)if(mRunOK(i,j))srcs.push({k:'t',i,j})});
+ for(const s of srcs){const d=mBest(s);if(d&&d.k==='s')return s}
+ for(const s of srcs){if(s.k!=='t'||s.j===0||M.t[s.i][s.j-1].up)continue;const d=mBest(s);if(d)return s}
+ for(const s of srcs){if(s.k!=='w')continue;const d=mBest(s);if(d&&mTop(M.t[d.i]))return s}
+ for(const s of srcs){if(s.k!=='w')continue;const d=mBest(s);if(d)return s}
+ return null}
+/* ---------- Match Up: screen ---------- */
+const MK='hc-matchup',MKS='hc-matchup-st';
+let MS=LS.get(MKS)||{};for(const l in MLV)MS[l]=MS[l]||{p:0,w:0,best:0};
+M=LS.get(MK);let mDrag=null,mDeal0=null;
+const mSave=()=>LS.set(MK,M);
+function mNew(lv){M=mDeal(lv||(M&&M.lv)||'easy',rnd);M.start=JSON.stringify({s:M.s,t:M.t,st:M.st,w:M.w,ml:M.ml,cats:M.cats});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
+function mRetry(){const s=JSON.parse(M.start);Object.assign(M,s,{mv:0,h:[],won:false,lost:false,cnt:false,t0:0});mFlash=null;mSave();$('#mwinbox').innerHTML='';mRender()}
+function mStart(){if(!M.cnt){M.cnt=true;MS[M.lv].p++;LS.set(MKS,MS)}}
+const mEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mCardH(x,y,src){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const st=`style="transform:translateY(${y}px)"`;
+ if(!x.up)return`<div class="m bk" data-id="${x.id}" ${st} aria-label="Face-down card"></div>`;
+ return`<div class="m${x.k==='cat'?' k':''}" data-id="${x.id}"${sd} ${st}>${mEsc(x.t)}</div>`}
+function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
+ if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+ b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
+ const W=b.clientWidth||360,cw=(W-6*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(66,Math.min(92,cw*1.12)));b.style.setProperty('--chh',ch+'px');
+ const slots=M.s.map((sl,i)=>{if(mFlash&&mFlash.i===i&&!sl)return`<div class="mp mslot on done" data-p='{"k":"s","i":${i}}'><b>${mEsc(mFlash.n)}</b><em>✓</em></div>`;
+  if(!sl)return`<div class="mp mslot" data-p='{"k":"s","i":${i}}'>Open spot</div>`;
+  return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b>${mEsc(M.cats[sl.c].n)}</b><em>${sl.n}/${M.size}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
+ const wv=M.w.slice(-2),off=cw*.55;
+ const mid=`<div class="mp mstk" data-p='{"k":"d"}'><span class="slot2">↻</span>${M.st.length?`<div class="m bk" data-deck="1" style="transform:none"></div>`:''}</div>
+  <div class="mp mwst">${wv.map((x,k)=>{const h=mCardH(x,0,k===wv.length-1?{k:'w'}:null);return h.replace('style="transform:translateY(0px)"',`style="transform:translateX(${k*off}px);width:${cw}px"`)}).join('')}</div>
+  <div class="mcnt">${M.st.length} in deck</div>`;
+ const avail=Math.max(ch*3,innerHeight-160-ch*2.6);
+ const cols=M.t.map((col,i)=>{const nd=col.filter(x=>!x.up).length,nu=col.length-nd;let du=Math.max(30,ch*.42),dd=12;
+  if(dd*nd+du*Math.max(0,nu-1)>avail-ch&&nu>1)du=Math.max(22,(avail-ch-dd*nd)/(nu-1));let y=0;
+  return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+dd*nd+du*Math.max(0,nu-1)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null);y+=x.up?du:dd;return h}).join('')}</div>`}).join('');
+ b.innerHTML=`<div class="mrow mslots">${slots}</div><div class="mmid">${mid}</div><div class="mrow mcols">${cols}</div>`;
+ if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>{const o=old[e.dataset.id];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;const base=e.style.transform;
+  e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,zIndex:40},{transform:base,zIndex:40}],{duration:220,easing:'ease-out'})});
+ if(mFlash)setTimeout(()=>{if(mFlash){mFlash=null;mRender()}},900);
+ $('#mlv').innerHTML=Object.entries(MLV).map(([k,o])=>`<button data-lv="${k}" aria-pressed="${k===M.lv}">${o.n}</button>`).join('');
+ const ml=$('#mml');ml.textContent=M.ml;ml.className=M.ml<=5&&!M.won?'low':'';
+ $('#mcd').textContent=`${M.cats.filter(c=>c.done).length}/${M.cats.length}`;
+ $('#mcl').textContent=M.st.length+M.w.length+M.t.reduce((a,c)=>a+c.length,0)+M.s.reduce((a,s)=>a+(s?s.n+1:0),0);
+ $('#mundo').disabled=!M.h.length||M.won||M.lost;
+ $('#mstats').innerHTML=Object.entries(MLV).map(([k,o])=>{const x=MS[k];return`<div>${o.n}<b>${x.w}/${x.p}</b>${x.best?'best '+x.best+' left':'won'}</div>`}).join('');
+ const sum=$('#musum');if(sum)sum.textContent=Object.values(MS).some(x=>x.p)?`${Object.values(MS).reduce((a,x)=>a+x.w,0)} boards cleared`:`${SETS.length} categories to sort`;
+ if((M.won||M.lost)&&!$('#mwinbox').innerHTML)setTimeout(mOver,mFlash?950:300)}
+function mOver(){if(!(M.won||M.lost)||$('#mwinbox').innerHTML)return;
+ $('#mwinbox').innerHTML=M.won?`<div class="mwin"><div><h2>Board cleared!</h2><p>${MLV[M.lv].n} with ${M.ml} move${M.ml===1?'':'s'} to spare</p><div class="row2"><button class="go" data-m="new">New deal</button></div></div></div>`
+  :`<div class="mwin"><div><h2>Out of moves</h2><p>${M.cats.filter(c=>c.done).length} of ${M.cats.length} categories cleared</p><div class="row2"><button class="go" data-m="retry">Try this deal again</button><button class="ghost" data-m="new">New deal</button></div></div></div>`}
+function mAfter(){if(M.won){const s=MS[M.lv];s.w++;s.best=Math.max(s.best,M.ml);LS.set(MKS,MS)}mSave();mRender(true)}
+function mPileAt(x,y){for(const p of $('#mb').querySelectorAll('.mp[data-p]')){const r=p.getBoundingClientRect();if(x>=r.left-4&&x<=r.right+4&&y>=r.top-10&&y<=r.bottom+30)return JSON.parse(p.dataset.p)}return null}
+$('#mb').addEventListener('pointerdown',e=>{if(!M||M.won||M.lost)return;const el=e.target.closest('.m');
+ if(!el){const p=e.target.closest('.mp[data-p]');if(p&&JSON.parse(p.dataset.p).k==='d'){mStart();if(mDraw())mAfter()}return}
+ if(el.dataset.deck){mStart();if(mDraw())mAfter();return}
+ if(!el.dataset.src)return;const src=JSON.parse(el.dataset.src);
+ const els=src.k==='t'?[...el.parentNode.querySelectorAll('.m[data-src]')].filter(x=>JSON.parse(x.dataset.src).j>=src.j):[el];
+ mDrag={src,els,x0:e.clientX,y0:e.clientY,moved:false,base:els.map(x=>x.style.transform)};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+$('#mb').addEventListener('pointermove',e=>{if(!mDrag)return;const dx=e.clientX-mDrag.x0,dy=e.clientY-mDrag.y0;if(!mDrag.moved&&Math.hypot(dx,dy)<7)return;mDrag.moved=true;
+ mDrag.els.forEach((x,k)=>{x.classList.add('drag');x.style.transform=`translate(${dx}px,${dy}px) ${mDrag.base[k]}`})});
+function mEndDrag(e){if(!mDrag)return;const d=mDrag;mDrag=null;
+ const back=()=>d.els.forEach((x,k)=>{x.classList.remove('drag');const cur=x.style.transform;x.style.transform=d.base[k];if(!RM())x.animate([{transform:cur},{transform:d.base[k]}],{duration:200,easing:'ease-out'})});
+ const shake=()=>{if(!RM())d.els[0].animate([{transform:d.base[0]},{transform:`translateX(-5px) ${d.base[0]}`},{transform:`translateX(5px) ${d.base[0]}`},{transform:d.base[0]}],{duration:260})};
+ if(!d.moved){const dst=mBest(d.src);if(dst){mStart();mDo(d.src,dst);mAfter()}else shake();return}
+ const dst=mPileAt(e.clientX,e.clientY);
+ if(dst&&dst.k!=='d'&&mCan(d.src,dst)){mStart();mDo(d.src,dst);mAfter();return}
+ back();if(dst&&dst.k==='s')toast("That doesn't go there")}
+$('#mb').addEventListener('pointerup',mEndDrag);$('#mb').addEventListener('pointercancel',mEndDrag);
+$('#mundo').addEventListener('click',()=>{if(!M.h.length||M.won||M.lost)return;Object.assign(M,JSON.parse(M.h.pop()));mFlash=null;mSave();mRender(true)});
+$('#mhint').addEventListener('click',()=>{if(M.won||M.lost)return;const s=mHint();let el=s?[...$('#mb').querySelectorAll('[data-src]')].find(e=>e.dataset.src===JSON.stringify(s)):null;
+ if(!el&&(M.st.length||M.w.length>1))el=$('#mb [data-deck]')||$('#mb .mstk');if(!el){toast('No moves left here. Try Undo or a new deal');return}
+ el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint')});
+$('#mnew').addEventListener('click',e=>{if(M.cnt&&!M.won&&!M.lost&&!confirmTap(e.target,'Tap again'))return;mNew(M.lv)});
+$('#mlv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=b.dataset.lv;if(l===M.lv&&!M.won&&!M.lost)return;if(M.cnt&&!M.won&&!M.lost&&!confirmTap(b,'Tap again'))return;mNew(l)});
+$('#mwinbox').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='retry')mRetry();else mNew(M.lv)});
+addEventListener('resize',()=>{if(location.hash==='#matchup')mRender()});
+
 /* ---------- routing ---------- */
-function route(){const t=location.hash==='#sudoku';document.body.classList.toggle('t',t);$('#home').hidden=t;$('#sd').hidden=!t;$('#hm').hidden=!t;clearInterval(timer);
+function route(){const t=location.hash==='#sudoku',mu=location.hash==='#matchup';document.body.classList.toggle('t',t||mu);$('#home').hidden=t||mu;$('#sd').hidden=!t;$('#mu').hidden=!mu;$('#hm').hidden=!(t||mu);clearInterval(timer);
+ if(mu){if(!M||!M.t||!M.start)mNew('easy');else mRender();scrollTo(0,0);return}
  if(t){if(!P||!P.sol)newGame('easy');else render();timer=setInterval(tick,1000)}else if(P)render();scrollTo(0,0)}
+function muSum(){const e=$('#musum');if(e)e.textContent=Object.values(MS).some(x=>x.p)?`${Object.values(MS).reduce((a,x)=>a+x.w,0)} boards cleared`:`${SETS.length} categories to sort`}
+addEventListener('hashchange',()=>{if(!location.hash)muSum()});muSum();
 $('#hm').href='#';addEventListener('hashchange',route);
 if(P&&P.sol)render();route();
 }
