@@ -194,7 +194,7 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 </div>
 <div class="mtools"><button class="go" id="mundo">Undo</button><button class="go" id="mhint">Hint</button><button class="go" id="mnew">New deal</button></div>
 <div class="stats" id="mstats"></div>
-<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 15 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Drag cards to move them, and tap the deck to deal a new one. Every move and every deal uses one move. Clear all the categories before you run out.</p>
+<p class="rules">Every deal brings a new mix of categories. Gold cards are categories. Play one into an open spot at the top, then send every item that belongs to it there. When a category has all its items it clears and frees the spot. Each category has 3 to 8 items, and its gold card says how many. In the columns, you can stack an item on another item from the same category, and the stack moves together. Once a stack has every item it turns gold: drop the category card on it to clear the whole thing, no open spot needed. Any card can go in an empty column. Drag cards to move them, and tap the deck to deal a new one. Every move and every deal uses one move. Clear all the categories before you run out.</p>
 <div id="mwinbox"></div>
 </section>
 <div id="toast" role="status"></div>
@@ -436,7 +436,7 @@ function mPick(n,r){const mix=mShuf([...SETS.keys()],r),order=[...mix.filter(k=>
  for(const k of order){const g=SETS[k][1].split(' ').filter(Boolean);if(g.some(x=>used.has(x)))continue;g.forEach(x=>used.add(x));out.push(k);if(out.length===n)break}return out}
 const mN=c=>M.cats[c].size||M.size;// items in a category (older saved games keep one size for all)
 function mDeal(lv,r,own){const L=MLV[lv],sets=own||mPick(L.cats,r).map(k=>SETS[k]);let id=0;const cards=[];
- const cats=sets.map((s,c)=>{const size=Math.min(3+r(13),s.length-2);cards.push({id:'m'+id++,k:'cat',c,t:s[0],up:false});(()=>{const m=mShuf(s.slice(2),r);return[...m.filter(t=>!mSeen.i.includes(t)),...m.filter(t=>mSeen.i.includes(t))]})().slice(0,size).forEach(t=>cards.push({id:'m'+id++,k:'item',c,t,up:false}));return{n:s[0],size,done:false}});
+ const cats=sets.map((s,c)=>{const size=Math.min(3+r(6),s.length-2);cards.push({id:'m'+id++,k:'cat',c,t:s[0],up:false});(()=>{const m=mShuf(s.slice(2),r);return[...m.filter(t=>!mSeen.i.includes(t)),...m.filter(t=>mSeen.i.includes(t))]})().slice(0,size).forEach(t=>cards.push({id:'m'+id++,k:'item',c,t,up:false}));return{n:s[0],size,done:false}});
  mShuf(cards,r);const t=[];for(let i=0;i<L.cols;i++){t.push([]);for(let j=0;j<=i;j++){const x=cards.pop();x.up=j===i;t[i].push(x)}}
  const st=cards,min=cats.reduce((a,c)=>a+c.size+1,0)+st.length;
  return{lv,cats,s:Array(L.slots).fill(null),t,st,w:[],ml:Math.ceil(min*L.x),mv:0,h:[],won:false,lost:false,cnt:false,t0:0}}
@@ -495,7 +495,7 @@ async function mMore(){if(mBusy)return;mBusy=true;try{await mAskReady;const have
   const got=mClean(await mAsk.json(`Write 12 categories for a family card game where players sort items into categories.
 
 Rules:
-- Each category has a short name (1 to 3 words) and exactly 15 items.
+- Each category has a short name (1 to 3 words) and exactly 12 items.
 - Every item is well known to most Americans, including kids and grandparents, and factually belongs to its category.
 - All 12 categories are dealt together, so every item must clearly fit ONLY ONE of the 12. Pick categories that don't overlap.
 - Items are 1 to 3 words. No single word longer than 11 letters. Never put the category name inside an item.
