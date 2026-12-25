@@ -184,6 +184,38 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 .mwin p{margin:0 0 14px;font-weight:700}
 .mwin .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .mwin .go{background:var(--y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* ---------- sideways tablet: big board on the left, controls on the right ---------- */
+@media (min-width:960px) and (min-height:560px) and (orientation:landscape){
+body.t main{max-width:1420px;padding:0 20px 0}
+#sd:not([hidden]),#mu:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 352px;grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:24px;height:calc(min(100dvh,1060px) - 78px)}
+#sd>*,#mu>*{grid-column:2}#winbox,#mwinbox{position:absolute}
+#sd>.band,#mu>.mband{grid-column:1;grid-row:1/-1;margin:0;border:4px solid var(--ink);border-radius:24px;display:flex;flex-direction:column;min-height:0;box-shadow:-5px 5px 0 var(--ink)}
+.band::after,.mband::after{display:none}
+body.t .stats{grid-row:1;margin-top:0;gap:8px}body.t .stats div{padding:7px 4px;font-size:12px}body.t .stats b{font-size:21px}
+body.t .rules{grid-row:2;font-size:14px;line-height:1.45;margin-top:14px}
+#toast{font-size:18px}
+.lv button,.lvm button{min-height:44px;padding:0 18px;font-size:15px}
+/* sudoku */
+.band{padding:16px 24px;display:grid!important;grid-template:"l b" auto "g g" minmax(0,1fr)/auto minmax(0,1fr);gap:12px 28px;align-items:center}
+.band .lv{margin:0}.band .sbar{margin:0;font-size:15px}.band .sbar b{font-size:30px}.band #grid{grid-area:g;align-self:center;--s:calc((min(100dvh,1060px) - 214px)/9)}
+#sd .tools{grid-row:3;margin:0 0 14px}#sd .tools button{min-height:58px;font-size:16px}
+#sd .pad{grid-row:4;margin:0 0 8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#sd .pad button{min-height:calc(min(100dvh,1060px)*.093);font-size:36px;border-radius:16px}#sd .pad button small{font-size:13px}
+/* match up */
+.mband{padding:14px 18px}.mband .lvm{position:absolute;margin:0;left:18px;top:14px}
+.mbar{margin:0 4px 12px;font-size:15px;gap:44px;justify-content:flex-end}.mbar div{text-align:right!important}.mbar b{font-size:30px}
+#mb{--gap:10px;flex:1;min-height:0}.mslot{height:var(--sh,110px);border-radius:14px;font-size:17px}.mslot.on em{font-size:26px}.mslot.on small{font-size:16px}
+.mmid{margin:14px 0}.mcnt{font-size:18px}.m{border-radius:14px;border-width:3px;padding-top:7px}.m.k::after,.m.full::after{font-size:16px;line-height:24px;bottom:6px;left:8px;right:8px}
+#mu .mtools{grid-row:4;margin:0 0 8px;grid-template-columns:repeat(2,minmax(0,1fr))}#mu .mtools button{min-height:62px;font-size:18px}#mu #mnew{grid-column:1/-1}
+.win div,.mwin div{max-width:440px}.win>div,.mwin>div{padding:30px 34px}.win h2,.mwin h2{font-size:44px}.win p,.mwin p{font-size:18px}.win button,.mwin button{min-height:56px;font-size:18px}
+/* menu */
+body:not(.t) main{max-width:1240px}
+body:not(.t) .tiles{gap:22px;margin-top:28px}
+body:not(.t) .tile.big,body:not(.t) .tile.mu{grid-column:auto;min-height:calc(min(100dvh,1060px)*.44);padding:28px;font-size:20px}
+body:not(.t) .tile b.t{font-size:54px!important}body:not(.t) .tile>span:not([aria-hidden]){max-width:none!important}body:not(.t) .tile small{font-size:18px;max-width:50%}
+.tile.big .mini,.tile.mu .mfan{zoom:1.8;right:14px!important;bottom:12px!important}
+body:not(.t) .lw{zoom:.8}body:not(.t) .top{padding-top:44px}body:not(.t) .hubbtn{min-height:44px;font-size:16px;padding:0 18px}
+}
 </style>
 <section id="mu" hidden>
 <div class="mband">
@@ -473,6 +505,7 @@ function mHint(){const srcs=[];if(M.w.length)srcs.push({k:'w'});M.t.forEach((col
  for(const s of srcs){if(s.k!=='w')continue;const d=mBest(s);if(d)return s}
  return null}
 /* ---------- Match Up: screen ---------- */
+const WIDE=()=>matchMedia('(min-width:960px) and (min-height:560px) and (orientation:landscape)').matches;
 const MK='hc-matchup',MKS='hc-matchup-st';
 let MS=LS.get(MKS)||{};for(const l in MLV)MS[l]=MS[l]||{p:0,w:0,best:0};
 M=LS.get(MK);let mDrag=null,mDeal0=null;
@@ -519,7 +552,7 @@ function mFit(t,w,h,max){const key=t+'|'+w+'|'+h+'|'+max;if(mFC[key])return mFC[
  const wd=x=>mCx.measureText(x).width/100;let f=max,n=1;for(;f>9;f-=.5){let cur=0;n=1;let ok=true;for(const x of ws){const a=wd(x)*f;if(a>w){ok=false;break}const sp=cur?wd(' ')*f:0;if(cur+sp+a>w){n++;cur=a}else cur+=sp+a}if(ok&&n*f*1.08<=h)break}
  return mFC[key]={f,n}}
 document.fonts&&document.fonts.load("700 16px 'Archivo Narrow'").then(()=>{for(const k in mFC)delete mFC[k];const go=()=>{if(mDealing||mDrag)setTimeout(go,200);else if(location.hash==='#matchup')mRender()};go()}).catch(()=>{});
-const mWords=t=>t.split(' ').map(x=>`<i>${mEsc(x)}</i>`).join(' ');
+const mWords=t=>`<span>${t.split(' ').map(x=>`<i>${mEsc(x)}</i>`).join(' ')}</span>`;
 /* card motion: a turn shows the striped back for the first half, the face for the second */
 let mDealing=0;
 function mTurn(e,dx,dy,dur,delay=0,fly=0){const base=e.style.transform,u=document.createElement('u');e.append(u);
@@ -538,24 +571,25 @@ function mDealIn(){const b=$('#mb'),d=b&&b.querySelector('.mstk');if(!d||RM()||l
  const id=++mDealIn.n;mDealing=id;setTimeout(()=>{if(mDealing===id)mDealing=0},q.length*step+470)}
 mDealIn.n=0;
 const mSettle=()=>{mDealing=0;$('#mb').getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})};
-let mCW=60,mCHh=80;const mTxt=x=>mFit(x.t,mCW-10,mCHh-(x.k==='cat'?32:14),mCW>90?19:17);
+let mCW=60,mCHh=80;const mOne=(t,w)=>{mCx.font="700 100px 'Archivo Narrow',Archivo,sans-serif";return Math.min(28,Math.floor(w*200/mCx.measureText(t).width)/2)};// wide cards: keep the name on one line when it stays large
+const mTxt=x=>mCW>130&&mOne(x.t,mCW-22)>=19?{f:mOne(x.t,mCW-22),n:1}:mFit(x.t,mCW-10,mCHh-(x.k==='cat'?32:14),mCW>150?28:mCW>90?19:17);
 function mCardH(x,y,src,full){const sd=src?` data-src='${JSON.stringify(src)}'`:'';const tf=`transform:translateY(${y}px)`,st=`style="${tf}"`;
  if(!x.up)return`<div class="m bk" data-id="${x.id}" ${st} aria-label="Face-down card"></div>`;
  const n=mN(x.c);return`<div class="m${x.k==='cat'?' k':''}${full?' full':''}" data-id="${x.id}"${x.k==='cat'?` data-n="${full?'Ready':n+' items'}"`:full?` data-n="All ${n}"`:''}${sd} style="font-size:${mTxt(x).f}px;${tf}">${mWords(x.t)}</div>`}
 function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
  const was=new Set(),mov=anim&&!RM();let wOld=null;if(mov){b.querySelectorAll('.m[data-id]').forEach(e=>{old[e.dataset.id]=e.getBoundingClientRect();if(e.classList.contains('bk'))was.add(e.dataset.id)});const e=[...b.querySelectorAll('.mwst .m')].pop();wOld=e&&e.getBoundingClientRect()}
  b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
- const W=b.clientWidth||360,cw=(W-4*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(78,Math.min(100,cw*1.25)));mCW=cw;mCHh=ch;b.style.setProperty('--chh',ch+'px');
+ const W=b.clientWidth||360,big=WIDE(),gp=big?10:4,cw=(W-gp*(M.t.length-1))/M.t.length,ch=big?Math.round(Math.max(96,Math.min(150,cw*.8,innerHeight*.15))):Math.round(Math.max(78,Math.min(100,cw*1.25)));b.style.setProperty('--sh',Math.round(ch*.82)+'px');mCW=cw;mCHh=ch;b.style.setProperty('--chh',ch+'px');
  const slots=M.s.map((sl,i)=>{if(mFlash&&mFlash.i===i&&!sl)return`<div class="mp mslot on done" data-p='{"k":"s","i":${i}}'><b>${mEsc(mFlash.n)}</b><em>✓</em></div>`;
   if(!sl)return`<div class="mp mslot" data-p='{"k":"s","i":${i}}'>Open spot</div>`;
-  return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b style="font-size:${mFit(M.cats[sl.c].n,(W-4*(M.s.length-1))/M.s.length-16,32,17).f}px">${mWords(M.cats[sl.c].n)}</b><em>${sl.n}/${mN(sl.c)}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
+  return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b style="font-size:${mFit(M.cats[sl.c].n,(W-gp*(M.s.length-1))/M.s.length-16,big?40:32,big?24:17).f}px">${mWords(M.cats[sl.c].n)}</b><em>${sl.n}/${mN(sl.c)}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
  const wv=M.w.slice(-2),off=cw*.55;
  const mid=`<div class="mp mstk" data-p='{"k":"d"}'><span class="slot2">↻</span>${M.st.length?`<div class="m bk" data-deck="1" style="transform:none"></div>`:''}</div>
   <div class="mp mwst">${wv.map((x,k)=>{const h=mCardH(x,0,k===wv.length-1?{k:'w'}:null);return h.replace('transform:translateY(0px)',`transform:translateX(${(k+2-wv.length)*off}px);width:${cw}px`)}).join('')}</div>
   <div class="mcnt">${M.st.length} in deck</div>`;
- const avail=Math.max(ch*3,innerHeight-160-ch*2.6);
+ const avail=big?b.clientHeight-ch*1.82-34:Math.max(ch*3,innerHeight-160-ch*2.6);
  const cols=M.t.map((col,i)=>{const dd=10,set=col.length>1&&mTop(col).k==='cat'&&mStart0(i,col.length-1)<col.length-1,full=set||mFull(i),fs=full?mStart0(i,col.length-1):99;
-  const gap=col.map((x,j)=>j===col.length-1?0:x.up?Math.ceil(mTxt(x).n*mTxt(x).f*1.08+9):dd),up=col.reduce((a,x,j)=>a+(x.up?gap[j]:0),0),down=gap.reduce((a,v)=>a+v,0)-up,room=avail-ch-down;
+  const gap=col.map((x,j)=>j===col.length-1?0:x.up?Math.ceil(mTxt(x).n*mTxt(x).f*1.08+(big?13:9)):dd),up=col.reduce((a,x,j)=>a+(x.up?gap[j]:0),0),down=gap.reduce((a,v)=>a+v,0)-up,room=avail-ch-down;
   if(up>room)col.forEach((x,j)=>{if(x.up&&gap[j])gap[j]=Math.max(22,gap[j]*room/up)});let y=0;
   return`<div class="mp" data-p='{"k":"t","i":${i}}' style="height:${ch+gap.reduce((a,v)=>a+v,0)}px">${col.length?'':`<span class="slot2" style="position:absolute;inset:0;height:${ch}px;border:2px dashed rgba(239,229,207,.5);border-radius:10px"></span>`}${col.map((x,j)=>{const h=mCardH(x,y,x.up?{k:'t',i,j}:null,full&&j>=fs);y+=gap[j];return h}).join('')}</div>`}).join('');
  b.innerHTML=`<div class="mrow mslots">${slots}</div><div class="mmid">${mid}</div><div class="mrow mcols">${cols}</div>`;

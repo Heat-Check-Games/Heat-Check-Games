@@ -52,13 +52,23 @@ body.t .top{padding:40px 0 10px}body.t .hc{font-size:clamp(34px,10vw,52px);paddi
 .xm{background:radial-gradient(ellipse at 70% 20%,#e0461f,#b8322a 70%);color:var(--bg)}.xm b{text-shadow:-3px 3px 0 var(--ink)}
 .soon{border-style:dashed;box-shadow:-3px 3px 0 var(--mute);background:var(--pan);color:var(--mute);min-height:96px;grid-template-columns:1fr}
 .soon b{font-size:26px}
+
+/* ---------- sideways tablet ---------- */
+@media (min-width:960px) and (min-height:560px) and (orientation:landscape){
+main{max-width:1280px}
+.lw{zoom:.8}.top{padding-top:44px}
+.hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.hub .g{min-height:calc((min(100dvh,1060px) - 400px)/2);padding:28px}
+.hub .g b{font-size:50px}.hub .g span{font-size:19px}.hub .g small{font-size:17px;margin-top:14px}.hub .g svg{width:150px;height:150px}
+.hub .soon{grid-column:1/-1;min-height:88px;padding:16px 28px}.hub .soon b{font-size:28px;margin-bottom:2px}.hub .soon span{font-size:16px}
+}
 </style>
 <section class="hub">
 <a class="g dr" id="ldarts" href="darts/"><div><b>Darts</b><span>Cricket, 501, Heat Check and six more. Keep score from every phone.</span><small>Online play · bots and ghosts</small></div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1b1a17"/><circle cx="50" cy="50" r="38" fill="#efe5cf"/><circle cx="50" cy="50" r="30" fill="#e0461f"/><circle cx="50" cy="50" r="22" fill="#efe5cf"/><circle cx="50" cy="50" r="14" fill="#2a8ca3"/><circle cx="50" cy="50" r="6" fill="#f2a81d"/></svg></a>
-<a class="g cs" id="lcasino" href="casino/"><div><b>Cards</b><span>The app is the dealer. Blackjack and Solitaire are open, more tables coming.</span><small>Chips saved between visits</small></div>
-<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 40 60)"><rect x="18" y="22" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><text x="40" y="64" text-anchor="middle" font-size="30" fill="#1b1a17">♠</text></g><g transform="rotate(10 62 56)"><rect x="40" y="18" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><text x="62" y="60" text-anchor="middle" font-size="30" fill="#e0461f">♥</text></g></svg></a>
-<a class="g pz" id="lpuzzles" href="puzzles/"><div><b>Puzzles</b><span>Matching and puzzle games. Sudoku is open, a Heat Check original is coming.</span><small>Easy to expert</small></div>
+<a class="g cs" id="lcasino" href="casino/"><div><b>Cards</b><span>The app is the dealer. Blackjack, Solitaire and Texas Hold’em are open.</span><small>Chips saved between visits</small></div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 40 60)"><rect x="18" y="22" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><svg x="27.5" y="40.5" width="25" height="25" viewBox="0 0 100 100"><path fill="#1b1a17" d="M50 4C58 22 93 38 93 62C93 76 83 84 72 84C64 84 58 80 54 73C55 84 59 92 67 96H33C41 92 45 84 46 73C42 80 36 84 28 84C17 84 7 76 7 62C7 38 42 22 50 4Z"/></svg></g><g transform="rotate(10 62 56)"><rect x="40" y="18" width="44" height="62" rx="7" fill="#fffdf6" stroke="#1b1a17" stroke-width="3"/><svg x="49.5" y="36.5" width="25" height="25" viewBox="0 0 100 100"><path fill="#e0461f" d="M50 93C20 68 5 50 5 30C5 15 16 6 29 6C39 6 46 12 50 21C54 12 61 6 71 6C84 6 95 15 95 30C95 50 80 68 50 93Z"/></svg></g></svg></a>
+<a class="g pz" id="lpuzzles" href="puzzles/"><div><b>Puzzles</b><span>Matching and puzzle games. Sudoku and Match Up, a Heat Check original.</span><small>Easy to expert</small></div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="6" fill="#efe5cf" stroke="#1b1a17" stroke-width="5"/><path d="M36 10V90M64 10V90M10 36H90M10 64H90" stroke="#1b1a17" stroke-width="3"/><text x="22" y="31" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#1b1a17">5</text><text x="50" y="58" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#2a8ca3">7</text><text x="78" y="86" text-anchor="middle" font-size="20" font-family="Titan One,sans-serif" fill="#e0461f">9</text></svg></a>
 <a class="g xm" id="lxmas" href="christmas/"><div><b>Christmas</b><span>Family party games with rules, videos and one shopping list.</span><small>Holiday edition</small></div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"><path fill="#f2a81d" d="M8 94L13 66H33L38 94zM35 94L40 66H60L65 94z"/><path fill="#2a8ca3" d="M62 94L67 66H87L92 94z"/><path fill="#1d5b3f" d="M21 64L26 38H46L51 64z"/><path fill="#efe5cf" d="M49 64L54 38H74L79 64z"/><circle cx="50" cy="22" r="14" fill="#efe5cf"/><path fill="#f2a81d" d="M45 3H55V9H45z"/></g></svg></a>
