@@ -296,7 +296,7 @@ function settle(){const rs=[...document.querySelectorAll('#ph .bs')].map(e=>e.ge
   G.bank+=pay;net+=pay-h.bet;h.res={k,t:txt,pay}}
  if(G.ins&&!dBJ)net-=G.ins;
  if(!G.msg||G.msg.startsWith('No dealer'))G.msg=d>21?'Dealer busts!':net>0?'You win '+fmt(net):net<0?'You lose '+fmt(-net):'Push';
- G.st.peak=Math.max(G.st.peak,G.bank);G.ph='done';G.ins=0;save();render();
+ G.st.peak=Math.max(G.st.peak,G.bank);G.ph='done';G.ins=0;save();render();if(window.hcBuzz)hcBuzz(net>0?[25,50,25]:net<0?40:12);
  G.hands.forEach((h,i)=>{const r=rs[i];if(!r||!h.res)return;const won=Math.floor(h.res.pay-h.bet);
   if(h.res.k==='w')fly(dR,r,brk(won)).then(()=>fly(r,'#rack',brk(h.res.pay),false,'#rack'));
   else if(h.res.k==='p')fly(r,'#rack',brk(h.bet),false,'#rack');
@@ -368,7 +368,7 @@ function bestDst(src){const cs=cardsAt(src);if(!cs.length)return null;
  const order=[...Array(7).keys()].sort((a,b)=>(Q.t[a].length?0:1)-(Q.t[b].length?0:1));
  for(const i of order){if(src.k==='t'&&src.i===i)continue;if(!Q.t[i].length&&src.k==='t'&&src.j===0)continue;if(tOK(cs[0],i))return{k:'t',i}}return null}
 function drawStock(){push();if(Q.st.length){const n=Math.min(Q.draw,Q.st.length);for(let k=0;k<n;k++){const c=Q.st.pop();c.up=true;Q.w.push(c)}}else{Q.st=Q.w.reverse().map(c=>({...c,up:false}));Q.w=[]}Q.mv++;sSave()}
-function sCheck(){if(!Q.won&&Q.f.every(f=>f.length===13)){Q.won=true;Q.el=Date.now()-Q.t0;SS.w++;SS.streak++;SS.best=Math.max(SS.best,SS.streak);
+function sCheck(){if(!Q.won&&Q.f.every(f=>f.length===13)){Q.won=true;window.hcBuzz&&hcBuzz([30,60,30,60,60]);Q.el=Date.now()-Q.t0;SS.w++;SS.streak++;SS.best=Math.max(SS.best,SS.streak);
  if(!SS.bt||Q.el<SS.bt)SS.bt=Q.el;if(!SS.bm||Q.mv<SS.bm)SS.bm=Q.mv;LS.set(SST,SS)}}
 const canAuto=()=>!Q.won&&!Q.st.length&&!Q.w.length&&Q.t.every(col=>col.every(c=>c.up));
 const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -452,4 +452,25 @@ $('#hm').href='#';
 addEventListener('hashchange',route);route();
 }
 </script>
-</main></body></html>
+</main>
+<style>
+button,a.tile,a.g,.cd,.m,.c,.chip{transition:scale .08s ease-out}
+button:active,a.tile:active,a.g:active,.cd:active,.m:active,.c:active{scale:.95}
+.m.drag,#sb .cd.drag{scale:1.06}
+@media (prefers-reduced-motion:reduce){button:active,a.tile:active,a.g:active,.cd:active,.m:active,.c:active,.m.drag,#sb .cd.drag{scale:none}}
+</style>
+<script>
+/* Heat Check haptics: a light tap on every press. Uses vibration where the phone allows it (Android),
+   and the iPhone switch-control trick where that works (iOS 18 and later in Safari). */
+{let lab=null;
+ try{const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hc-hap';i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+  const l=document.createElement('label');l.htmlFor='hc-hap';l.setAttribute('aria-hidden','true');
+  for(const e of [i,l])e.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(i,l);lab=l}catch(e){}
+ const tick=()=>{try{lab&&lab.click()}catch(e){}};
+ window.hcBuzz=(p=8)=>{try{if(localStorage.getItem('hc-haptics')==='off')return}catch(e){}
+  try{if(navigator.vibrate&&navigator.vibrate(p))return}catch(e){}
+  tick();if(Array.isArray(p)&&p.length>2)setTimeout(tick,120)};
+ document.addEventListener('pointerdown',e=>{{const t=e.target;if(t.closest&&(t.closest('button:not(:disabled),a,.cd,.m,.c,.pile,.mp,.chip,[data-a],[data-go],[role=button],input,select')||getComputedStyle(t).cursor==='pointer'))window.hcBuzz(8)}},{capture:true,passive:true});}
+</script>
+</body></html>

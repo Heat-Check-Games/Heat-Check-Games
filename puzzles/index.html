@@ -141,7 +141,7 @@ body.t .dt::before,body.t .dt::after{height:8px;width:14px}
 .mwst{width:calc((100% - var(--gap)*(var(--nc) - 1))/var(--nc)*1.6)}
 .mstk .slot2{position:absolute;inset:0;border:2px dashed rgba(239,229,207,.5);border-radius:10px;display:grid;place-items:center;font:400 22px "Titan One",sans-serif;color:rgba(239,229,207,.5)}
 .mcnt{margin-left:auto;align-self:center;text-align:right;font-weight:700;font-size:12px;color:#dff1f5}
-.m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 4px;font:700 12px/1.15 Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;overflow-wrap:anywhere}
+.m{position:absolute;left:0;top:0;width:100%;height:var(--chh);border:2.5px solid var(--ink);border-radius:10px;background:#fffdf6;color:var(--ink);box-shadow:-2px 2px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 4px;font:700 var(--fs,12px)/1.15 Archivo,sans-serif;cursor:pointer;touch-action:none;overflow:hidden;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .m.k{background:linear-gradient(145deg,#fbe39a,#f2a81d 60%,#d48c10);font:400 13px/1.05 "Titan One",sans-serif}
 .m.k::after{content:"CATEGORY";position:absolute;bottom:5px;left:0;right:0;font:700 8px Archivo,sans-serif;letter-spacing:.12em;opacity:.65}
 .m.bk{background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--y) 6px 12px,var(--b) 12px 18px,var(--bg) 18px 24px);color:transparent}
@@ -216,7 +216,7 @@ function snap(i){P.h.push([i,P.v[i],P.n[i],P.n.slice()]);if(P.h.length>300)P.h.s
 function place(d){const i=P.sel;if(i<0||P.done||P.g[i])return;started();
  if(noteMode){if(P.v[i])return;snap(i);P.n[i]^=1<<d;save();render();return}
  if(P.v[i]===d)return;snap(i);P.v[i]=d;P.n[i]=0;
- if(d!==P.sol[i]){P.mk++;}else{for(const j of PEERS[i])P.n[j]&=~(1<<d)}
+ if(d!==P.sol[i]){P.mk++;window.hcBuzz&&hcBuzz([12,45,12])}else{for(const j of PEERS[i])P.n[j]&=~(1<<d)}
  save();render(i);check()}
 function erase(){const i=P.sel;if(i<0||P.done||P.g[i]||(!P.v[i]&&!P.n[i]))return;snap(i);P.v[i]=0;P.n[i]=0;save();render()}
 function undo(){if(P.done||!P.h.length)return;const [i,v,n,all]=P.h.pop();P.v[i]=v;P.n=all;P.sel=i;save();render()}
@@ -226,7 +226,7 @@ function hint(){if(P.done)return;let i=P.sel;if(i<0||P.g[i]||P.v[i]===P.sol[i]){
  started();snap(i);P.v[i]=P.sol[i];P.n[i]=0;for(const j of PEERS[i])P.n[j]&=~(1<<P.sol[i]);P.hn++;save();render(i);check()}
 function opts(i){const used=new Set(PEERS[i].map(j=>P.v[j]===P.sol[j]?P.v[j]:0));let c=0;for(let d=1;d<=9;d++)if(!used.has(d))c++;return c}
 function check(){if(P.v.every((x,i)=>x===P.sol[i])){P.done=true;P.el=Date.now()-(P.t0||Date.now());save();const s=ST[P.lv];s.w++;const nb=!s.bt||P.el<s.bt;if(nb)s.bt=P.el;LS.set(KS,ST);
- render();const cells=[...document.querySelectorAll('#grid .c')];if(!RM())cells.forEach((c,k)=>{c.style.animationDelay=((R(k)+C(k))*45)+'ms';c.classList.add('wave')});
+ render();window.hcBuzz&&hcBuzz([30,60,30,60,60]);const cells=[...document.querySelectorAll('#grid .c')];if(!RM())cells.forEach((c,k)=>{c.style.animationDelay=((R(k)+C(k))*45)+'ms';c.classList.add('wave')});
  setTimeout(()=>{$('#winbox').innerHTML=`<div class="win"><div><h2>Solved!</h2><p>${LEVELS[P.lv].n} in ${mmss(P.el)}${nb?' · new best':''}<br>${P.mk} mistake${P.mk===1?'':'s'} · ${P.hn} hint${P.hn===1?'':'s'}</p><button class="go" id="again">New ${LEVELS[P.lv].n.toLowerCase()} puzzle</button></div></div>`},RM()?0:1100)}}
 
 /* ---------- view ---------- */
@@ -315,7 +315,7 @@ const SETS=[
 ['Party things','sweet','Balloons','Confetti','Piñata','Streamers','Party hat','Cake','Karaoke'],
 ['Bathroom','','Toothbrush','Shower cap','Bath mat','Loofah','Mirror','Rubber duck','Toilet paper']];
 /* ---------- Match Up: rules ---------- */
-const MLV={easy:{n:'Easy',cats:4,size:4,slots:3,cols:4,x:1.45},medium:{n:'Medium',cats:5,size:5,slots:3,cols:5,x:1.3},hard:{n:'Hard',cats:6,size:6,slots:4,cols:5,x:1.2}};
+const MLV={easy:{n:'Easy',cats:6,size:4,slots:3,cols:5,x:1.45},medium:{n:'Medium',cats:8,size:5,slots:4,cols:6,x:1.25},hard:{n:'Hard',cats:10,size:6,slots:4,cols:6,x:1.12}};
 let M=null;
 function mShuf(a,r){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function mPick(n,r){const order=mShuf([...SETS.keys()],r),used=new Set(),out=[];
@@ -336,7 +336,7 @@ function mPush(){M.h.push(mSnap());if(M.h.length>150)M.h.shift()}
 let mFlash=null;
 function mDo(src,dst){if(!mCan(src,dst))return false;mPush();const cs=src.k==='w'?[M.w.pop()]:M.t[src.i].splice(src.j);
  if(dst.k==='s'){const f=cs[0];if(f.k==='cat')M.s[dst.i]={c:f.c,n:0,last:''};else{const sl=M.s[dst.i];sl.n+=cs.length;sl.last=mTop(cs).t;
-   if(sl.n>=M.size){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null}}}
+   if(sl.n>=M.size){M.cats[sl.c].done=true;mFlash={i:dst.i,n:M.cats[sl.c].n};M.s[dst.i]=null;window.hcBuzz&&hcBuzz([18,50,18])}}}
  else M.t[dst.i].push(...cs);
  M.t.forEach(col=>{const x=mTop(col);if(x&&!x.up)x.up=true});M.ml--;M.mv++;mEnd();return true}
 function mDraw(){if(M.won||M.lost)return false;if(M.st.length){mPush();const x=M.st.pop();x.up=true;M.w.push(x)}else if(M.w.length>1){mPush();M.st=M.w.reverse().map(x=>({...x,up:false}));M.w=[]}else return false;M.ml--;M.mv++;mEnd();return true}
@@ -367,7 +367,7 @@ function mCardH(x,y,src){const sd=src?` data-src='${JSON.stringify(src)}'`:'';co
 function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={};
  if(anim&&!RM())b.querySelectorAll('.m[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
  b.style.setProperty('--ns',M.s.length);b.style.setProperty('--nc',M.t.length);
- const W=b.clientWidth||360,cw=(W-6*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(66,Math.min(92,cw*1.12)));b.style.setProperty('--chh',ch+'px');
+ const W=b.clientWidth||360,cw=(W-6*(M.t.length-1))/M.t.length,ch=Math.round(Math.max(66,Math.min(92,cw*1.12)));b.style.setProperty('--chh',ch+'px');b.style.setProperty('--fs',(cw<64?10.5:12)+'px');
  const slots=M.s.map((sl,i)=>{if(mFlash&&mFlash.i===i&&!sl)return`<div class="mp mslot on done" data-p='{"k":"s","i":${i}}'><b>${mEsc(mFlash.n)}</b><em>✓</em></div>`;
   if(!sl)return`<div class="mp mslot" data-p='{"k":"s","i":${i}}'>Open spot</div>`;
   return`<div class="mp mslot on" data-p='{"k":"s","i":${i}}'><b>${mEsc(M.cats[sl.c].n)}</b><em>${sl.n}/${M.size}</em><small>${mEsc(sl.last)}</small></div>`}).join('');
@@ -394,7 +394,7 @@ function mRender(anim){const b=$('#mb');if(!b||!M)return;const L=MLV[M.lv],old={
 function mOver(){if(!(M.won||M.lost)||$('#mwinbox').innerHTML)return;
  $('#mwinbox').innerHTML=M.won?`<div class="mwin"><div><h2>Board cleared!</h2><p>${MLV[M.lv].n} with ${M.ml} move${M.ml===1?'':'s'} to spare</p><div class="row2"><button class="go" data-m="new">New deal</button></div></div></div>`
   :`<div class="mwin"><div><h2>Out of moves</h2><p>${M.cats.filter(c=>c.done).length} of ${M.cats.length} categories cleared</p><div class="row2"><button class="go" data-m="retry">Try this deal again</button><button class="ghost" data-m="new">New deal</button></div></div></div>`}
-function mAfter(){if(M.won){const s=MS[M.lv];s.w++;s.best=Math.max(s.best,M.ml);LS.set(MKS,MS)}mSave();mRender(true)}
+function mAfter(){if(M.won&&window.hcBuzz)hcBuzz([30,60,30,60,60]);else if(M.lost&&window.hcBuzz)hcBuzz(60);if(M.won){const s=MS[M.lv];s.w++;s.best=Math.max(s.best,M.ml);LS.set(MKS,MS)}mSave();mRender(true)}
 function mPileAt(x,y){for(const p of $('#mb').querySelectorAll('.mp[data-p]')){const r=p.getBoundingClientRect();if(x>=r.left-4&&x<=r.right+4&&y>=r.top-10&&y<=r.bottom+30)return JSON.parse(p.dataset.p)}return null}
 $('#mb').addEventListener('pointerdown',e=>{if(!M||M.won||M.lost)return;const el=e.target.closest('.m');
  if(!el){const p=e.target.closest('.mp[data-p]');if(p&&JSON.parse(p.dataset.p).k==='d'){mStart();if(mDraw())mAfter()}return}
@@ -406,11 +406,11 @@ $('#mb').addEventListener('pointermove',e=>{if(!mDrag)return;const dx=e.clientX-
  mDrag.els.forEach((x,k)=>{x.classList.add('drag');x.style.transform=`translate(${dx}px,${dy}px) ${mDrag.base[k]}`})});
 function mEndDrag(e){if(!mDrag)return;const d=mDrag;mDrag=null;
  const back=()=>d.els.forEach((x,k)=>{x.classList.remove('drag');const cur=x.style.transform;x.style.transform=d.base[k];if(!RM())x.animate([{transform:cur},{transform:d.base[k]}],{duration:200,easing:'ease-out'})});
- const shake=()=>{if(!RM())d.els[0].animate([{transform:d.base[0]},{transform:`translateX(-5px) ${d.base[0]}`},{transform:`translateX(5px) ${d.base[0]}`},{transform:d.base[0]}],{duration:260})};
+ const shake=()=>{window.hcBuzz&&hcBuzz([10,40,10]);if(!RM())d.els[0].animate([{transform:d.base[0]},{transform:`translateX(-5px) ${d.base[0]}`},{transform:`translateX(5px) ${d.base[0]}`},{transform:d.base[0]}],{duration:260})};
  if(!d.moved){const dst=mBest(d.src);if(dst){mStart();mDo(d.src,dst);mAfter()}else shake();return}
  const dst=mPileAt(e.clientX,e.clientY);
  if(dst&&dst.k!=='d'&&mCan(d.src,dst)){mStart();mDo(d.src,dst);mAfter();return}
- back();if(dst&&dst.k==='s')toast("That doesn't go there")}
+ back();window.hcBuzz&&hcBuzz([10,40,10]);if(dst&&dst.k==='s')toast("That doesn't go there")}
 $('#mb').addEventListener('pointerup',mEndDrag);$('#mb').addEventListener('pointercancel',mEndDrag);
 $('#mundo').addEventListener('click',()=>{if(!M.h.length||M.won||M.lost)return;Object.assign(M,JSON.parse(M.h.pop()));mFlash=null;mSave();mRender(true)});
 $('#mhint').addEventListener('click',()=>{if(M.won||M.lost)return;const s=mHint();let el=s?[...$('#mb').querySelectorAll('[data-src]')].find(e=>e.dataset.src===JSON.stringify(s)):null;
@@ -431,4 +431,25 @@ $('#hm').href='#';addEventListener('hashchange',route);
 if(P&&P.sol)render();route();
 }
 </script>
-</main></body></html>
+</main>
+<style>
+button,a.tile,a.g,.cd,.m,.c,.chip{transition:scale .08s ease-out}
+button:active,a.tile:active,a.g:active,.cd:active,.m:active,.c:active{scale:.95}
+.m.drag,#sb .cd.drag{scale:1.06}
+@media (prefers-reduced-motion:reduce){button:active,a.tile:active,a.g:active,.cd:active,.m:active,.c:active,.m.drag,#sb .cd.drag{scale:none}}
+</style>
+<script>
+/* Heat Check haptics: a light tap on every press. Uses vibration where the phone allows it (Android),
+   and the iPhone switch-control trick where that works (iOS 18 and later in Safari). */
+{let lab=null;
+ try{const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hc-hap';i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+  const l=document.createElement('label');l.htmlFor='hc-hap';l.setAttribute('aria-hidden','true');
+  for(const e of [i,l])e.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(i,l);lab=l}catch(e){}
+ const tick=()=>{try{lab&&lab.click()}catch(e){}};
+ window.hcBuzz=(p=8)=>{try{if(localStorage.getItem('hc-haptics')==='off')return}catch(e){}
+  try{if(navigator.vibrate&&navigator.vibrate(p))return}catch(e){}
+  tick();if(Array.isArray(p)&&p.length>2)setTimeout(tick,120)};
+ document.addEventListener('pointerdown',e=>{{const t=e.target;if(t.closest&&(t.closest('button:not(:disabled),a,.cd,.m,.c,.pile,.mp,.chip,[data-a],[data-go],[role=button],input,select')||getComputedStyle(t).cursor==='pointer'))window.hcBuzz(8)}},{capture:true,passive:true});}
+</script>
+</body></html>
