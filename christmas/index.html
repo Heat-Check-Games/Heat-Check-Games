@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heat Check Christmas</title>
-<meta name="claude:search" content="The Christmas party edition of Heat Check Games: eight popular family games with short rules, links to videos, and one shopping list. Shuffle names into head-to-head matches or teams, and tick items off as you shop. Also has a running order. Retro cream poster style with a flame logo, rainbow stripes and chunky outlined cards. Also called a game night planner or party checklist.">
+<meta name="claude:search" content="The Christmas party edition of Heat Check Games: eight popular family games with short rules, links to videos, and one shopping list. Each game shows team sizes and points, has a button that makes its teams, and a scoreboard keeps a running total. Shuffle names into head-to-head matches or teams, and tick items off as you shop. Also has a running order. Retro cream poster style with a flame logo, rainbow stripes and chunky outlined cards. Also called a game night planner or party checklist.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#efe5cf;--pan:#f7efdd;--ink:#1b1a17;--mute:#5f5749;--a:#e0461f;--b:#2a8ca3;--y:#f2a81d;--felt:#1d5b3f;--red:#c2371a;--t:"Titan One",Archivo,sans-serif;--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--wear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -34 26.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
@@ -34,7 +34,7 @@ h1,h2,h3,p{margin:0}h2,h3{font-family:var(--t);font-weight:400;line-height:1.08;
 nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}nav::after{content:"";display:block;height:12px;background:linear-gradient(var(--y) 0 33.300%,var(--a) 33.300% 66.600%,var(--b) 66.600%)}nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:12px;font-weight:700;text-decoration:none}nav a:hover{color:var(--y)}
 </style>
 <header class="top"><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div><div class="w"><div class="lw"><svg class="fl" viewBox="0 0 200 260" aria-hidden="true"><path class="o" d="M100 255C45 255 16 215 20 168C23 133 45 113 42 82C61 98 65 120 62 140C74 108 70 66 94 16C99 58 124 74 132 112C137 94 146 82 151 58C172 94 184 130 181 170C178 222 150 255 100 255Z"></path><path class="o" d="M28 124C24 100 36 82 54 64C46 88 40 104 28 124Z"></path><path class="o" d="M166 92C170 76 180 66 194 58C188 78 178 88 166 92Z"></path><path class="o" d="M116 12C130 22 136 34 134 50C128 38 122 26 116 12Z"></path><path class="i" d="M100 252C64 252 46 222 50 188C53 162 70 148 72 124C85 140 87 158 84 174C95 150 99 124 112 96C119 128 139 148 144 176C148 218 132 252 100 252Z"></path><path class="c" d="M100 250C79 250 71 231 74 212C77 195 90 185 94 168C103 187 121 199 123 220C124 239 115 250 100 250Z"></path><circle cx="82" cy="10" r="4"></circle><circle cx="92" cy="4" r="2"></circle><circle cx="158" cy="44" r="3.5"></circle><circle cx="14" cy="150" r="3.5"></circle><circle cx="188" cy="140" r="3"></circle><circle class="r" cx="104" cy="120" r="3"></circle><circle class="r" cx="62" cy="200" r="2.5"></circle><circle class="r" cx="150" cy="210" r="3"></circle></svg><h1 class="logo" aria-label="Heat Check Christmas"><span class="hc"><span>HEAT</span><span>CHECK</span></span><span class="dt">CHRISTMAS</span></h1></div></div><div class="lights" aria-hidden="true"></div></header>
-<nav aria-label="Sections"><div class="w"><a href="#teams">Teams</a><a href="#games">Games</a><a href="#order">Running order</a><a href="#shop">Shopping list</a></div></nav>
+<nav aria-label="Sections"><div class="w"><a href="#teams">Teams</a><a href="#games">Games</a><a href="#score">Scoreboard</a><a href="#order">Running order</a><a href="#shop">Shopping list</a></div></nav>
 <section class="pinkb" id="teams"><div class="lights" aria-hidden="true"></div><div class="w tm"><div class="head" style="margin:0"><h2>Pick teams</h2><button class="tlk" id="edit" aria-expanded="false" aria-controls="addp">Edit names</button></div>
 <div><div class="ppl" id="ppl"></div><p class="sm" id="pnote" style="margin-top:8px"></p></div>
 <form class="addp" id="addp" hidden><input id="nm" maxlength="24" placeholder="Add a name" aria-label="Name to add" autocomplete="off"><button class="lk">Add</button></form>
@@ -53,12 +53,18 @@ section{padding-block:34px}.head{display:flex;align-items:end;justify-content:sp
 .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:28px 26px}.g{display:flex;flex-direction:column;gap:12px;background:var(--pan);border:2.500px solid var(--ink);border-radius:20px;box-shadow:-5px 5px 0 var(--ink);padding:18px}.g ol{margin:0;padding-left:22px;display:grid;gap:5px}.g ol::marker{font-weight:700}.g li::marker{color:var(--red);font-weight:700}.mini{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;margin:7px 0 6px;padding:0 16px 0 12px;border:2.500px solid var(--ink);border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none}.mini:hover{text-decoration:underline}.mini i{flex:none;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
 .watch{margin-top:auto;padding-top:6px;border-top:2px dashed #b9ab8c;font-size:14px;line-height:1.4;color:var(--mute)}.watch a{display:flex;align-items:center;gap:8px;min-height:40px;width:fit-content;font-weight:700;color:var(--red);text-underline-offset:3px}.watch i{border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}.watch span{display:block;margin-top:-6px;padding-left:17px}
 .scene{position:relative;border:2.500px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--b)}.scene>svg{display:block;width:100%;height:auto}.scene .say{font:400 36px var(--t);fill:var(--bg);stroke:var(--ink);stroke-width:9px;stroke-linejoin:round;paint-order:stroke}.pp{position:absolute;right:8px;bottom:8px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:2.500px solid var(--ink);border-radius:50%;background:var(--bg)}.pp svg{width:20px;fill:var(--ink)}.pp:hover{background:var(--y)}
+.how{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;padding:12px 14px;border:2.500px solid var(--ink);border-radius:14px;background:var(--bg);font-size:15px;line-height:1.4}.how dt{font:400 16px/1.35 var(--t);color:var(--red)}.how dd{margin:0}
+.tmk{display:grid;gap:10px}.tmk ol{list-style:none;padding:0;display:grid;gap:8px}.tmk li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 14px 9px 9px;border:2.500px solid var(--ink);border-radius:14px;background:#fffaf0;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.tmk li>b{align-self:start;padding:4px 11px;border-radius:99px;background:var(--c);color:#fff;font:400 15px/1.3 var(--t);white-space:nowrap}.tmk .v{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:9px 12px}.tmk .v>b{align-self:center;background:var(--red)}.tmk .v>:last-child{text-align:right}.tmk .v.odd{grid-template-columns:minmax(0,1fr)}.tmk .v.odd>:last-child{text-align:left}
+.tmk .ordr{display:flex;flex-wrap:wrap;gap:8px}.tmk .ordr li{padding:5px 14px 5px 6px;border-radius:99px}.tmk .ordr b{align-self:center;padding:3px 9px}.tmk.pop li{animation:tmk .32s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*45ms)}@keyframes tmk{from{opacity:0;transform:translateY(10px) scale(.96)}}@media(prefers-reduced-motion:reduce){.tmk.pop li{animation:none}}
+.sc{display:grid;gap:10px}:is(.sc,.tmk)>button{justify-self:start;min-height:44px;padding:0 18px;border:2.500px solid var(--ink);border-radius:99px;background:var(--y);font-weight:700}:is(.sc,.tmk)>button:hover{background:#ffc04a}.tmk>button{background:var(--felt);color:#fff}.tmk>button:hover{background:#2b7a55}.who{display:flex;flex-wrap:wrap;gap:8px}.who button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2.500px solid var(--ink);border-radius:99px;background:#fffaf0;font-weight:700}.who button.on{background:var(--felt);color:#fff;padding-right:7px}.who b{display:grid;place-items:center;min-width:36px;padding:0 6px;height:28px;border-radius:99px;background:var(--y);color:var(--ink);font:400 16px/1 var(--t)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 18px;margin:0;padding:0;list-style:none}.board li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border:2.500px solid var(--ink);border-radius:14px;background:var(--pan);color:var(--ink);font:400 21px/1.15 var(--t);overflow-wrap:anywhere}.board li>:first-child{color:var(--red)}.board li.lead{background:var(--y)}.board li.lead>:first-child{color:var(--ink)}.board .none{display:block;font:500 16px/1.5 Archivo,sans-serif}#wipe{margin-top:12px}#wipe[hidden]{display:none}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ord{display:grid;gap:10px;margin:0;padding:0;list-style:none}.ord li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center}.ord b{font:400 18px var(--t);text-align:right}.ord div{background:var(--y);color:var(--ink);border:2.500px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;min-width:210px}.ord li:nth-child(3n+2) div{background:var(--bg)}.ord li:nth-child(3n) div{background:#f0855f}
 footer{padding-block:30px 44px}footer h2{font-size:24px;margin-bottom:12px}footer ul{margin:10px 0 0;padding-left:20px;columns:2;column-gap:40px}footer .sm{max-width:78ch}@media(max-width:700px){footer ul{columns:1}}
 </style>
 <section id="games" aria-label="Games"><div class="w"><div class="gs" id="gs"></div></div></section>
-<section class="pinkb" id="order"><div class="lights" aria-hidden="true"></div><div class="w"><div class="head"><h2>Running order</h2><span class="sm" id="tot"></span></div><ol class="ord" id="ord"></ol></div></section>
+<section class="pinkb" id="score"><div class="lights" aria-hidden="true"></div><div class="w"><div class="head"><h2>Scoreboard</h2><span class="sm" id="played"></span></div><ol class="board" id="board" aria-live="polite"></ol><button class="tlk" id="wipe">Clear all scores</button></div></section>
+<section id="order"><div class="w"><div class="head"><h2>Running order</h2><span class="sm" id="tot"></span></div><ol class="ord" id="ord"></ol></div></section>
 <section id="shop"><div class="w"><details class="shop" id="shopd"><summary><h2>Shopping list</h2><span id="left" aria-live="polite"></span></summary>
 <div class="cols" id="list"></div><p class="sm">I haven’t checked prices or stock at your store. Look at home first for string, tape, a marker, paper plates and empty beer bottles.</p></details></div></section>
 <footer><div class="w"><h2>Where these came from</h2><p class="sm">Views and likes come from search listings and Convosight’s roundup of Christmas game videos from December 7 to 22, 2026. Where a video gives no written rules, the steps are a simple home version, marked on the game.</p><ul class="sm" id="src"></ul></div></footer>
@@ -68,7 +74,7 @@ const G=[
 {id:'deer',t:'Reindeer cup stack',m:10,v:['https://www.tiktok.com/@obsessedwithceleste/video/7707684169207368974','Watch how it’s played','Grecia Celeste on TikTok'],r:['Build a pyramid of 10 upside-down cups: 4, 3, 2, 1. Balance an ornament on top.','Lift the top cup with the ornament still on it and lower it over another cup.','Keep going until every cup is in one stack.','If the ornament falls, rebuild and start again. First to finish wins.'],tip:''},
 {id:'hoof',t:'Hungry hungry reindeer',m:10,v:['https://www.tiktok.com/@justthebells10/video/7317768560053390623','Watch how it’s played','Just the Bells 10 on TikTok'],r:['Scatter marshmallows over the table and give everyone a plate.','Wear a cup on each hand as hooves.','On “go,” scoop marshmallows onto your plate using only your hooves.','Most after 30 seconds wins.'],tip:''},
 {id:'sack',t:'Santa’s sack stack',m:10,v:['https://www.tiktok.com/@evaneramagic/video/7200453464583916846','Watch how it’s played','Evan Era on TikTok, same game without the Christmas theme'],r:['Give each player a balloon and a set of cups.','Put the balloon in a cup and blow it up until it grips the cup.','Lift the cup, set it on your stack and let the air out. No hands on the cups.','First to stack all their cups wins.'],home:1,tip:''},
-{id:'fish',t:'Candy cane fishing',m:10,r:['Make one cup per person, plus four extra. Tape on a tall ribbon loop for a handle, hide a prize inside, cover the top with tissue paper, and spread the cups on the floor below the balcony.','Tie a long string to the straight end of a candy cane, so the hook hangs down. Make two.','Two people fish from the railing at the same time. Hook a loop and reel the cup up.','You get one catch, and you win whatever’s inside. Then the next two step up.'],tip:'Stand flat on the floor and don’t lean over the rail. Keep everyone out from under the cups, and use light, soft prizes.'},
+{id:'fish',t:'Candy cane fishing',m:20,r:['Tape a tall ribbon loop on 10 empty cups for handles and spread them on the floor below the balcony. Give each player a bucket or a taped-off area, one on each side.','Tie a long string to the straight end of a candy cane, so the hook hangs down. Make two.','Two people fish from the railing at the same time. Hook a cup by its loop, move it into your area, then go back for another.','When all 10 cups are taken, the most in your area wins. Set the cups back out for the next two.'],tip:'Tied 5 to 5? Put one cup in the middle, and the first to land it wins. Stand flat on the floor, don’t lean over the rail, and keep everyone out from below.'},
 {id:'flip',t:'Flip cup tic tac toe',m:10,v:['https://www.tiktok.com/@camilleravida/video/7315656269837126917','Watch how it’s played','Camille Ravida on TikTok. Her rules may differ'],r:['Tape a tic tac toe grid on the table. Split into two teams, each with its own color of cups.','Both teams race. Stand your cup at the table edge and flip it so it lands upside down.','Stuck the landing? Put the cup in any open square, then it’s your teammate’s turn.','First team with three in a row wins.'],tip:'Missed? Keep flipping until it lands. No tape? Draw the grid on wrapping paper.'},
 {id:'money',y:1,t:'Ornament moneyball',m:10,home:1,v:['https://www.tiktok.com/@klemfamily/video/7177554037133413675','Watch how it’s played','Klem Family on TikTok, the original with 1.7 million likes'],r:['Set 10 open cups in a triangle and put a dollar amount or a prize in each.','Take five steps back.','Everyone tosses five plastic ornaments, underhand.','Keep what’s in any cup you land in. Refill the cup for the next player.'],tip:'Tape the cups down so they don’t tip over.'},
 {id:'blow',y:1,t:'Snow blower',m:10,v:['https://www.tiktok.com/@thekwendyhome/video/7577471506842684680','Watch how it’s played','thekwendyhome on TikTok, the first game in the video'],r:['Line up 10 upside-down cups each, with a marshmallow on top of every one.','Everyone gets a party blower.','On “go,” knock the marshmallows off using only the blower.','First to clear all their cups wins.'],tip:'Race up to five at a time. Harder version: stack the cups with one hand once they’re clear.'},
@@ -83,15 +89,14 @@ const L=[
 ['Grocery','cane','Candy canes',(n,s)=>(has(s,'fish')?6:0)+(has(s,'chim')?6:0),s=>has(s,'fish','chim'),'Full size, individually wrapped.'],
 ['Grocery','mall','Marshmallows',n=>Math.ceil(n/4)+1+' bags',s=>has(s,'hoof','blow'),'Large ones. For Hungry hungry reindeer and Snow blower.'],
 ['Grocery','plate','Paper plates',n=>n,s=>has(s,'hoof')&&!has(s,'race'),'Or use plates from home.'],
-['Prizes','small','Small prizes',(n,s)=>(has(s,'wrap')?2*n:0)+(has(s,'bow')?cl(n+4,12,20)-1:0)+(has(s,'tin')?12:0)+(has(s,'fish')?n:0),s=>has(s,'wrap','bow','tin','fish'),'Candy, fun socks, lip balm, hand warmers, hot cocoa packets, lottery tickets.'],
-['Prizes','cash','Small bills',()=>'Your call',s=>has(s,'hand','money','fish'),'Mostly ones, with a five or a ten to chase.'],
+['Prizes','small','Small prizes',(n,s)=>(has(s,'wrap')?2*n:0)+(has(s,'bow')?cl(n+4,12,20)-1:0)+(has(s,'tin')?12:0),s=>has(s,'wrap','bow','tin'),'Candy, fun socks, lip balm, hand warmers, hot cocoa packets, lottery tickets.'],
+['Prizes','cash','Small bills',()=>'Your call',s=>has(s,'hand','money'),'Mostly ones, with a five or a ten to chase.'],
 ['Odds and ends','line','Strong string or yarn',()=>'60 feet',s=>has(s,'fish'),'Two fishing lines, each long enough to reach from the balcony rail to the floor plus a few feet.'],
-['Christmas aisle','tiss','Tissue paper',()=>'1 pack',s=>has(s,'fish'),'Covers the fishing cups so the prizes stay secret.'],
 ['Odds and ends','tin','Empty beer bottles',()=>'1 per team',s=>has(s,'chim'),'For Chimney drop. Check that the long end of a candy cane slides into the neck.'],
 ['Odds and ends','pen','Marker and tape',()=>'1 each',s=>has(s,'bow','tin','money','flip','fish'),'']];
 const S=[['Convosight: viral Christmas party games, 2026','https://www.convosight.com/tools/moments/us/2026-12-16/christmas-family-party-games'],['Living with Lady: 2026 Christmas games','https://livingwithlady.com/2026/12/26740.html'],['Pretty My Party: reindeer cup stacking','https://www.prettymyparty.com/reindeer-cup-stacking-game/'],['TikTok: thekwendyhome’s five holiday games','https://www.tiktok.com/@thekwendyhome/video/7577471506842684680'],['Upworthy: family Christmas Olympics','https://www.upworthy.com/family-shares-christmas-olympics']];
 const NAMES=['Matt','Amy','Marcia','John','Laurie','Cliff','Matthew','Jules','David','Rachel','Christopher'];
-const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',tmode:MODES[v?.tmode]?v.tmode:MODES[v?.mode]?v.mode:'duel',when:Number(v?.when)||0,teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},n:p.length?cl(p.length,3,30):8}};
+const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',tmode:MODES[v?.tmode]?v.tmode:MODES[v?.mode]?v.mode:'duel',when:Number(v?.when)||0,teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},pts:Object.fromEntries(Object.entries(v?.pts||{}).filter(x=>typeof x[1]=='string')),gt:Object.fromEntries(Object.entries(v?.gt||{}).filter(x=>typeof x[1]=='string')),n:p.length?cl(p.length,3,30):8}};
 const MODES={duel:'Best for Candy cane fishing, and for racing in the cup, balloon and marshmallow games.',pair:'Best for Chimney drop.',big:'Best for Flip cup tic tac toe.'};
 let s=clean(),db=null;try{const o={...JSON.parse(localStorage.xmas||'{}')};if(!o.people?.length)delete o.people;s=clean(o)}catch{}
 $('src').innerHTML=S.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('');
@@ -285,12 +290,10 @@ const stk=[0,1,2].filter(i=>i<r.i||(i==act&&r.p>.83)||r.end),sit=[0,1,2].filter(
 // a nested cup sits inside the one below, so later cups are drawn first
 return{art:d.body+d.head+table(352,0,'#b8482a',RD)+bal+sit.map(i=>G(cups[i].x,cups[i].y,cupUp(C[i]))).join('')+stk.reverse().map(i=>G(cups[i].x,cups[i].y,cupUp(C[i]))).join('')+base+puff(SX,272,pf)+d.arms,say,step,win:W}})})();
 
-SCENES.fish=(()=>{const S=.42,A=95,B=262,RY=120,FL=172,W=11.2,Z=.62,CY=378,CXS=[44,92,140,188,236,284],CC2=[RD,CR,GN,YE,TL,RD];
-// each reindeer: where he stands, the cup he ends up with, when he hooks it, when it reaches the rail
-const P={a:{x:A,h:142,k:1,hook:6.3,up:8.6,c:DG,fur:'#a5673c'},b:{x:B,h:215,k:4,hook:5.2,up:7.6,c:RD,fur:'#b97a48'}};
-const hookP=caneP('M0 0V46A11 11 0 0 0 22 46V38'),loop=`<path d="M-15-48C-13-86 13-86 15-48" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-15-48C-13-86 13-86 15-48" fill="none" stroke="${YE}" stroke-width="4.5" stroke-linecap="round"/>`,
-tissue=`<path fill="#fffaf0" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" d="M-25-50L-27-61L-15-56L-9-68L0-57L10-68L15-56L27-61L25-50z"/>`,
-spud=`<path fill="#b98a4e" stroke="${INK}" stroke-width="3.5" d="M-24 3C-26-14-8-19 6-16S27-6 24 7S4 20-8 17S-23 14-24 3z"/><g fill="${INK}"><circle cx="-9" cy="-3" r="2.4"/><circle cx="7" cy="-6" r="2.4"/><circle cx="13" cy="6" r="2"/><circle cx="-4" cy="9" r="2"/></g>`;
+SCENES.fish=(()=>{const S=.42,RY=120,FL=172,T0=3,Z=.5,OX=5.6,OY=63,at=q=>({x:112+q[0]*32,y:q[1]?392:364});
+// each reindeer: spot on the balcony, bucket, how long each cup takes, and which cups he lands
+const P={a:{x:95,h:142,bk:46,c:DG,bc:GN,fur:'#a5673c',D:[2.4,1.9,1.5,1.3,1.1,1.2],q:[[0,1],[0,0],[1,1],[1,0],[2,1],[2,0]]},b:{x:262,h:215,bk:306,c:RD,bc:RD,fur:'#b97a48',D:[2.7,2.2,1.8,1.5],q:[[4,1],[4,0],[3,1],[3,0]]}},W=T0+sum(P.a.D)+.1;
+const hookP=caneP('M0 0V46A11 11 0 0 0 22 46V38'),loop=`<path d="M-15-48C-13-86 13-86 15-48" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-15-48C-13-86 13-86 15-48" fill="none" stroke="${YE}" stroke-width="4.5" stroke-linecap="round"/>`;
 const rail=(()=>{let s='';for(let x=14;x<340;x+=22)s+=`<path d="M${x} ${RY+4}V${FL}" stroke="#fffaf0" stroke-width="5"/>`;for(let x=372;x<620;x+=22){const y=RY+2+(x-350)*.66;s+=`<path d="M${x} ${f1(y)}V${f1(y+50)}" stroke="#fffaf0" stroke-width="5"/>`}return s})();
 const outl=s=>s.replace(/#fffaf0" stroke-width="5"/g,INK+'" stroke-width="9"');
 const house=`<path fill="#d9b878" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M-5 ${FL}H350L610 ${FL+172}V410H-5z"/><path fill="#fffaf0" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M-5 ${FL-2}H352L610 ${FL+168}V${FL+182}L348 ${FL+11}H-5z"/>`,
@@ -298,33 +301,25 @@ room=`<path fill="#c3b49a" stroke="${INK}" stroke-width="4" d="M-5 342H605V410H-
 <g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="428" y="286" width="92" height="54" rx="3" fill="#26303a"/><path d="M440 326L470 294" stroke="#4d5f70" stroke-width="5"/><path fill="#6a2f22" d="M414 340H534V381H414z"/><path fill="#26303a" d="M423 349H453V372H423zM459 349H489V372H459zM495 349H525V372H495z"/><path fill="#6a2f22" d="M418 381V392M530 381V392"/></g>
 <g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path fill="#6b3f2a" d="M338 372V330C338 314 396 314 396 330V372z"/><path fill="#fffaf0" d="M352 317H376V350H352z"/><path fill="#7d4c33" d="M344 356H390V384H344z"/><path fill="#6b3f2a" d="M326 350C326 340 346 340 346 352V388H328zM408 350C408 340 388 340 388 352V388H406z"/></g>`;
 const railing=outl(rail)+`<path fill="none" stroke="${INK}" stroke-width="15" stroke-linejoin="round" d="M-5 ${RY}H350L610 ${RY+172}"/>`+rail+`<path fill="none" stroke="#fffaf0" stroke-width="8" stroke-linejoin="round" d="M-5 ${RY}H350L610 ${RY+172}"/><path fill="#fffaf0" stroke="${INK}" stroke-width="4" d="M342 ${RY-8}H360V${FL}H342z"/><circle cx="351" cy="${RY-13}" r="8" fill="#fffaf0" stroke="${INK}" stroke-width="4"/>`;
-const PR=[sweet(RD),spud,sweet(GN),bill('$1'),bill('$20'),sweet(YE)];
-return scene('fish','#e6bf72','#eecb86',W+2.8,'Cartoon of the game: two reindeer on a balcony lower candy canes on strings to the floor below, hook cups by their ribbon loops, reel them up and keep what is inside.',6.8,(t,gid)=>{
-let say='Fill the cups',step=0;if(t>2.3){say='Lines down!';step=1}if(t>4){say='Hook a loop';step=2}if(t>5.35){say='Reel it in!'}if(t>8.9){say='Open it…';step=3}if(t>9.5){say='A potato?!'}if(t>10.5){say='$20!'}if(t>=W+1.2)say='You win!';
-const fill=CXS.map((x,k)=>{const y=mx(-60,CY,bnc(sg(t,.3+k*.08,.9+k*.08)));return{x,y,r:0,open:t<1.75+k*.07}});
-const go=k=>{const p=P[k],cup=fill[p.k],x0=p.h,down=es(sg(t,2.4,3.9)),L0=CY-78-RY+14,Lf=mx(26,L0,down);let hx=x0+Math.sin(t*1.7+(k=='a'?0:2))*5,hy=RY-14,L=Lf,ang=0,up=0,got=0;
- const tx=CXS[p.k]-7,near=Math.atan2(hx-tx,L0)*180/Math.PI;
- // swing past the loop, then settle on it
- const damp=1-es(sg(t,p.hook-.9,p.hook));ang=mx(near,Math.sin(t*2.6+(k=='a'?0:1.4))*(k=='a'?13:10),damp)*down;
- if(t<p.hook)L=Lf-Math.sin(sg(t,p.hook-1.3,p.hook)*Math.PI)*16;
- else{got=1;up=sg(t,p.hook+.25,p.up);const pulls=6,u=(Math.floor(up*pulls)+es(up*pulls%1))/pulls;L=mx(L0,34,Math.min(1,u));ang=near*(1-up)+Math.sin((t-p.hook)*4)*7*(1-up*.6)*sg(t,p.hook,p.hook+.5)}
- const a=ang*Math.PI/180,tip={x:hx-Math.sin(a)*L,y:hy+Math.cos(a)*L};
- if(got&&up<1){cup.x=tip.x+7;cup.y=tip.y+78;cup.r=ang*.8;cup.held=1}
- const land=es(sg(t,p.up,p.up+.3)),sit={x:p.x+(k=='a'?52:-52),y:RY-7};
- if(got&&up>=1){const y1=hy+34+78;cup.x=mx(hx+7,sit.x,land);cup.y=mx(y1,sit.y,land);cup.held=2;cup.r=0;cup.open=t>9.05}
- const pull=got&&up<1?Math.sin(up*6*Math.PI*2):0,lineOn=t>1.9&&(t<p.up+.12);
- const h1={x:hx,y:hy+pull*7},h2={x:hx+(k=='a'?-9:9),y:hy-15-pull*7},rest1={x:p.x+(k=='a'?32:-32),y:RY-5},rest2={x:p.x+(k=='a'?-34:34),y:RY-5},on=es(sg(t,1.8,2.2))*(1-es(sg(t,p.up,p.up+.35))),mxp=(u,v)=>({x:mx(u.x,v.x,on),y:mx(u.y,v.y,on)});
- let o={x:p.x,y:-13,s:S,gid,c:p.c,fur:p.fur,mood:t>4&&t<p.hook?'focus':'calm',look:lineOn?{x:tip.x,y:tip.y}:{x:cup.x,y:cup.y},hy:Math.sin(t*3+p.x)*2,hr:lineOn&&t>2.6?(k=='a'?3:-3):0};
- const m=mxp(rest1,h1),n=mxp(rest2,h2);if(k=='a'){o.R=m;o.L=n}else{o.L=m;o.R=n}
- const s=lineOn?`<path d="M${f1(hx)} ${f1(hy)}L${f1(tip.x)} ${f1(tip.y)}" stroke="${INK}" stroke-width="5"/><path d="M${f1(hx)} ${f1(hy)}L${f1(tip.x)} ${f1(tip.y)}" stroke="#fffaf0" stroke-width="2"/>`+G(tip.x,tip.y,hookP,ang*.8,Z):'';
- return{o,s,cup,k}};
-const a=go('a'),b=go('b');
-if(t>9.45)a.o={...a.o,mood:t<11.4?'oops':'calm',look:{x:147,y:50}};let bo=b.o;if(t>10.45)bo=cheer(bo,t,10.45);else if(t>9.45)bo={...bo,mood:'joy',look:{x:147,y:50}};
-const da=deer(a.o),db=deer(bo);
-const dc=(q,k)=>G(q.x,q.y,cupUp(CC2[k])+(q.open?'':tissue)+loop,q.r,Z),floor=[],held=[];fill.forEach((q,k)=>(q.held?held:floor).push(dc(q,k)));
-const into=PR.map((g,k)=>{const q=sg(t,1+k*.09,1.5+k*.09);return q>0&&q<1?G(CXS[k],mx(-20,CY-30,q*q),g,q*200,.62):''}).join('');
-const show=(g,x,at)=>{const q=es(sg(t,at,at+.5));return q>0?G(x,mx(RY-34,48,q),g,Math.sin(t*5)*6,mx(.3,1.05,q))+puff(x,48,sg(t,at+.2,at+.75)):''};
-return{art:da.body+db.body+da.head+db.head+house+room+railing+into+floor.join('')+a.s+b.s+held.join('')+da.arms+db.arms+show(spud,147,9.45)+show(bill('$20'),b.cup.x,10.35),say,step,tx:478,win:10.5}})})();
+const cupL=c=>cupUp(c)+loop,back=x=>`<ellipse cx="${x}" cy="342" rx="33" ry="8" fill="#3a332a" stroke="${INK}" stroke-width="3.5"/>`,
+front=(p,n,z)=>`<path fill="${p.bc}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" d="M${p.bk-33} 342Q${p.bk} 358 ${p.bk+33} 342L${p.bk+25} 393Q${p.bk} 400 ${p.bk-25} 393z"/>`+G(p.bk,374,`<text y="12" text-anchor="middle" font-size="32" style="font-family:var(--t)" fill="${CR}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${n}</text>`,0,z);
+return scene('fish','#e6bf72','#eecb86',W+3,'Cartoon of the game: two reindeer on a balcony race to hook ten cups with candy canes on strings and drop them in their own buckets. The most cups wins, 6 to 4.',6.2,(t,gid)=>{
+let say='10 cups';if(t>1.9)say='Lines down!';if(t>T0)say='Hook a cup';if(t>4.1)say='Swing it!';if(t>5)say='Drop it in!';if(t>5.9)say='Go again!';if(t>8.6)say='Hurry!';if(t>W-1.25)say='Last one!';if(t>=W)say='6 to 4!';if(t>=W+1.3)say='You win!';
+const floor=[],held=[];
+const go=k=>{const p=P[k],r=run(t,T0,p.D),rel={x:p.bk-OX,y:272};let tip={x:p.h+Math.sin(t*2)*4*(t<T0),y:mx(RY+14,270,es(sg(t,1.9,T0)))},n=r.i,pop=9,rot=0;
+ if(!r.end){const v=r.p,c=at(p.q[r.i]),g={x:c.x-OX,y:c.y-OY},f=r.i?rel:{x:p.h,y:270};
+  if(t>=T0)tip={x:K(v,[[0,f.x],[.27,g.x-9],[.34,g.x-9],[.4,g.x],[.48,g.x],[.74,rel.x]]),y:K(v,[[0,f.y],[.12,f.y],[.34,g.y+5],[.4,g.y],[.56,250],[.74,250],[.88,306],[.9,306],[1,272]])};
+  rot=v>.48&&v<.8?Math.sin(sg(v,.48,.8)*Math.PI*2)*(k=='a'?-13:13):0;if(v>=.88){n++;pop=(v-.88)*p.D[r.i]}
+  if(t>=T0&&v>=.4&&v<.88)held.push(G(tip.x+OX,tip.y+OY,cupL(CC[(p.q[r.i][0]+p.q[r.i][1])%4]),rot,Z))}
+ else{tip=rel;if(k=='b'){const e=T0+sum(p.D),q=es(sg(t,e,e+.8));tip={x:mx(rel.x,204,q),y:mx(272,292,q)}}}
+ p.q.forEach((q,i)=>{if(i<r.i||(i==r.i&&t>=T0&&r.p>=.4))return;const c=at(q),d=.5+q[0]*.1+q[1]*.15;floor.push([c.y,G(c.x,mx(-60,c.y,bnc(sg(t,d,d+.6))),cupL(CC[(q[0]+q[1])%4]),0,Z)])});
+ const on=es(sg(t,1.5,1.9))*(1-es(sg(t,W,W+.3))),hx=mx(p.h,tip.x,.5),hy=RY-14,dx=(hx-p.h)*.4,d=k=='a'?1:-1,m={x:mx(p.x+d*32,hx,on),y:mx(RY-5,hy,on)},u={x:mx(p.x-d*34,hx-d*9,on),y:mx(RY-5,hy-15,on)};
+ let o={x:p.x+dx,y:-13,s:S,gid,c:p.c,fur:p.fur,mood:t>T0?'focus':'calm',look:tip,hy:Math.sin(t*3+p.x)*2,hr:t>T0?d*3:0};if(k=='a'){o.R=m;o.L=u}else{o.L=m;o.R=u}
+ const line=t>1.7&&t<W+.05?`<path d="M${f1(hx)} ${f1(hy)}L${f1(tip.x)} ${f1(tip.y)}" stroke="${INK}" stroke-width="5"/><path d="M${f1(hx)} ${f1(hy)}L${f1(tip.x)} ${f1(tip.y)}" stroke="#fffaf0" stroke-width="2"/>`+G(tip.x,tip.y,hookP,rot,Z):'';
+ const drop=(1-bnc(sg(t,.15,.7)))*-420;return{o,line,back:G(0,drop,back(p.bk)),front:G(0,drop,front(p,n,1+.35*Math.sin(cl1(pop/.3)*Math.PI)))+puff(p.bk,332,pop/.4)}};
+const a=go('a'),b=go('b');if(t>=W)b.o={...b.o,mood:t<W+1.4?'oops':'calm',look:{x:46,y:360}};
+const da=deer(cheer(a.o,t,W)),db=deer(b.o);
+return{art:da.body+db.body+da.head+db.head+house+room+railing+a.back+b.back+floor.sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')+a.line+b.line+held.join('')+a.front+b.front+da.arms+db.arms,say,tx:478,win:W}})})();
 
 SCENES.money=(()=>{const C=[];[4,3,2,1].forEach((m,r)=>{for(let i=0;i<m;i++)C.push({x:180+(i-(m-1)/2)*70,y:268+r*37,z:.86+r*.06})});const TS=[[3.2,8,'$5'],[5.4,-1],[7.6,1,'$10'],[9.8,9,'$20']],W=11.6;
 const open=c=>`<ellipse cy="-50" rx="29" ry="9" fill="${INK}"/><path fill="${c}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" d="M-29-50L-20 0Q0 6 20 0L29-50A29 9 0 0 1-29-50z"/><path fill="${INK}" opacity=".16" d="M14-42L26-45 18 0 10 3z"/>`,rimB=`<ellipse cy="-50" rx="29" ry="9" fill="#3a332a" stroke="${INK}" stroke-width="3.5"/>`;
@@ -421,24 +416,57 @@ function head(){$('rh').hidden=!s.teams.length;$('rt').textContent={duel:'Head t
 const FB={apiKey:'AIzaSyDkFcbpsu61iWsqzgdm57n3LpEWXT0PnYA',authDomain:'heat-check-darts.firebaseapp.com',databaseURL:'https://heat-check-darts-default-rtdb.firebaseio.com',projectId:'heat-check-darts',appId:'1:313313061677:web:1233bd99b09dfa956581a4'};
 const ON=/github\.io$/.test(location.hostname);let ref=null,lastS='',state='';
 const ld=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(Error('offline'));document.head.append(e)});
-const pack=()=>JSON.stringify({x:'xmas',people:s.people,tmode:s.tmode,when:s.when,teams:s.teams.map(g=>g.join('|'))});
+const pack=()=>JSON.stringify({x:'xmas',people:s.people,tmode:s.tmode,when:s.when,pts:s.pts,gt:s.gt,teams:s.teams.map(g=>g.join('|'))});
 const oops=e=>{state=/permission/i.test((e?.code||'')+(e?.message||''))?'blocked':'off';live()};
 const push=()=>{if(!ref)return;const v=pack();if(v===lastS)return;lastS=v;ref.set({t:'',s:v,at:firebase.database.ServerValue.TIMESTAMP}).then(()=>{state='on';live()},oops)};
 function live(){const b=$('live');b.hidden=!ON;b.className='sm'+(state=='on'?' dot':'');b.textContent={on:'Live. Everyone who opens this page sees the latest shuffle.',off:'Not connected, so other phones won’t see your shuffles yet.',blocked:'Sharing is blocked by the database rules, so shuffles stay on this phone.'}[state]||'Connecting…'}
 function got(x){state='on';const v=x.val();if(!v){lastS='';if(s.people.length)push();return live()}if(v.s===lastS)return live();let d;try{d=clean(JSON.parse(v.s))}catch{return}
-const first=!lastS,fresh=d.when!=s.when;lastS=v.s;const go=()=>{s={...s,people:d.people,tmode:d.tmode,teams:d.teams,when:d.when,n:d.n};try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw()};
+const first=!lastS,fresh=d.when!=s.when;lastS=v.s;const go=()=>{s={...s,people:d.people,tmode:d.tmode,teams:d.teams,when:d.when,pts:d.pts,gt:d.gt,n:d.n};try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw()};
 if(!first&&fresh&&d.teams.length)spinTo(d.teams.flat(),d.tmode,()=>{go();$('res').className='res pop'});else go()}
 async function connect(){try{const V='https://www.gstatic.com/firebasejs/10.12.2/';await ld(V+'firebase-app-compat.js');await Promise.all([ld(V+'firebase-auth-compat.js'),ld(V+'firebase-database-compat.js')]);firebase.initializeApp(FB);await firebase.auth().signInAnonymously();ref=firebase.database().ref('rooms/XMAS');ref.on('value',got,oops)}catch(e){oops(e);setTimeout(()=>{if(!ref)retry()},15000)}}
 const retry=()=>{if(window.firebase?.apps?.length)firebase.auth().signInAnonymously().then(()=>{ref=firebase.database().ref('rooms/XMAS');ref.on('value',got,oops)},()=>setTimeout(retry,15000));else connect()};
+// Team sizes and points. Kept per game as "Name=3|Name=2", and shown times ten (30, 20, 10) so older scores still fit.
+const X=10;
+const grp=n=>{const k=Math.max(1,Math.ceil(n/4));return Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0))},say=a=>a.length<2?''+a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const PLACE='1st gets 30, 2nd gets 20, 3rd gets 10.',VAL={fish:[3,1],flip:[3,1]};
+function plan(id,n){if(n<2)return['Pick at least two players first.',PLACE];const h=grp(n),two=h.length==2;
+if(id=='hoof')return[h.length<2?'Everyone plays at once.':`Groups of ${say(h)}. No final.`,'Count marshmallows across everyone. '+PLACE];
+if(id=='money')return['One at a time, five tosses each.','Most cups hit gets 30, then 20 and 10. You still keep the prizes.'];
+if(id=='fish'){const p=n>>1;return[`${p} pair${p>1?'s':''}${n%2?', plus one person who fishes against a volunteer. The volunteer doesn’t score again':''}.`,'Most cups in your area gets 30. The other person gets 10.']}
+if(id=='flip')return[`Two teams, ${n%2?`${n+1>>1} against ${n>>1}`:`${n/2} each`}. Best of three rounds.`,'Winners get 30 each. Losers get 10 each.'];
+if(id=='chim'){const p=(n>>1)-n%2;return[(p?`${p} pair${p>1?'s':''}`:'')+(n%2?`${p?' and one':'One'} group of three. The three swap who holds the ribbon after each drop`:'')+'.','Everyone on the team scores. '+PLACE]}
+return[h.length<2?'Everyone races at once.':`Heats of ${say(h)}. ${two?'The top two from each heat':'The heat winners'} race in a final.`,(h.length<2?'':'In the final, ')+PLACE]}
+const read=id=>new Map((s.pts[id]||'').split('|').filter(Boolean).map(x=>{const i=x.lastIndexOf('=');return[x.slice(0,i),+x.slice(i+1)||0]}));
+// Teams for one game, in the sizes its Teams line gives. Kept per game as "Matt|Amy||John|Laurie".
+const KIND={fish:'duel',flip:'big',chim:'pair',money:'order'};let popped='';
+const inn=()=>s.people.filter(p=>!p.out).map(p=>p.name),made=id=>(s.gt[id]||'').split('||').filter(Boolean).map(g=>g.split('|'));
+const deal=(id,a)=>{const k=KIND[id];if(k=='order')return a.map(x=>[x]);if(k)return cut(a,k);let i=0;return grp(a.length).map(c=>a.slice(i,i+=c))};
+function build(id){const a=inn();if(a.length<2)return;
+// avoid pairs that already met in any game, and never repeat the last draw
+const was=new Set(Object.keys(s.gt).flatMap(g=>g=='money'?[]:made(g)).filter(g=>g.length<4).map(key)),old=s.gt[id];let best,low=1e9;
+for(let i=0;i<80&&low;i++){const g=deal(id,mix(a)),t=g.map(x=>x.join('|')).join('||'),c=g.filter(x=>x.length>1&&x.length<4&&was.has(key(x))).length+(t==old?50:0);if(c<low){low=c;best=t}}
+popped=id;set({gt:{[id]:best}});popped=''}
+function maker(g){const n=inn(),k=KIND[g.id],t=made(g.id);if(n.length<2||(!k&&n.length<5))return'';const C=['var(--red)','#1f6f84','#25724a','#8a5a00'],word=k?'Team':g.id=='hoof'?'Group':'Heat',old=t.length&&key(t.flat())!=key(n);
+const li=(x,i)=>k=='order'?`<li style="--i:${i};--c:${C[i%4]}"><b>${i+1}</b><span>${esc(x[0])}</span></li>`:k=='duel'?x.length>1?`<li class="v" style="--i:${i}"><span>${esc(x[0])}</span><b>vs</b><span>${esc(x[1])}</span></li>`:`<li class="v odd" style="--i:${i}"><span>${esc(x[0])} fishes against a volunteer</span></li>`:`<li style="--i:${i};--c:${C[i%4]}"><b>${word} ${i+1}</b><span>${x.map(esc).join(', ')}</span></li>`;
+return`<div class="tmk${popped==g.id?' pop':''}" aria-live="polite">${t.length?`<ol${k=='order'?' class="ordr"':''}>${t.map(li).join('')}</ol>`:''}${old?'<p class="sm">Who’s playing has changed since this was made. Shuffle again to update it.</p>':''}<button id="t-${g.id}" data-t="${g.id}">${t.length?'Shuffle again':k=='order'?'Pick the order':'Make teams'}</button></div>`}
+const opened=new Set();let sure=0;
+function scoring(g){const m=read(g.id),v=VAL[g.id]||[3,2,1],[a,b]=plan(g.id,s.people.filter(p=>!p.out).length),o=opened.has(g.id),got=s.people.filter(p=>m.get(p.name)).sort((x,y)=>m.get(y.name)-m.get(x.name));
+return`<dl class="how"><dt>Teams</dt><dd>${a}</dd><dt>Points</dt><dd>${b}</dd></dl>${maker(g)}<div class="sc">${!o&&got.length?`<p class="sm">${got.map(p=>esc(p.name)+' '+m.get(p.name)*X).join(', ')}</p>`:''}${o?`<p class="sm">Tap a name for ${v[0]*X} points. Tap again for ${v.slice(1).map(x=>x*X).join(', then ')}, then none.</p><div class="who">${s.people.map((p,i)=>{const x=m.get(p.name);return p.out&&!x?'':`<button id="s-${g.id}-${i}" data-s="${g.id}" data-i="${i}"${x?' class="on"':''} aria-label="${esc(p.name)}, ${(x||0)*X} points">${esc(p.name)}${x?`<b>${x*X}</b>`:''}</button>`}).join('')}</div>`:''}<button id="o-${g.id}" data-o="${g.id}" aria-expanded="${o}">${o?'Done':got.length?'Edit scores':'Add scores'}</button></div>`}
+function board(){const all=G.map(g=>read(g.id)),t=s.people.map(p=>({name:p.name,out:p.out,x:all.reduce((a,m)=>a+(m.get(p.name)||0),0)})).filter(p=>p.x||!p.out).sort((a,b)=>b.x-a.x),any=t.some(p=>p.x),k=all.filter(m=>[...m.values()].some(x=>x)).length;
+$('played').textContent=any?`${k} of ${G.length} games scored`:'';$('wipe').hidden=!any;$('wipe').textContent=sure?'Tap again to clear everything':'Clear all scores';
+$('board').innerHTML=any?t.map(p=>{const r=t.findIndex(q=>q.x==p.x)+1;return`<li${r==1?' class="lead"':''}><span>${r}</span><span>${esc(p.name)}</span><span>${p.x*X}</span></li>`}).join(''):'<li class="none">No points yet. Finish a game, then tap Add scores on its card.</li>'}
+$('gs').addEventListener('click',e=>{const o=e.target.closest('[data-o]'),b=e.target.closest('[data-s]'),mk=e.target.closest('[data-t]');if(mk)build(mk.dataset.t);else if(o){const k=o.dataset.o;opened.has(k)?opened.delete(k):opened.add(k);draw()}
+else if(b){const k=b.dataset.s,p=s.people[b.dataset.i],m=read(k),c=[0,...(VAL[k]||[3,2,1])];if(!p)return;m.set(p.name,c[(c.indexOf(m.get(p.name)||0)+1)%c.length]);set({pts:{[k]:[...m].filter(x=>x[1]).map(x=>x.join('=')).join('|')}})}});
+$('wipe').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;board()},4000);return board()}clearTimeout(sure);sure=0;set({pts:Object.fromEntries(G.map(g=>[g.id,'']))})};
 function draw(){const f=document.activeElement?.id;teams();const on=L.filter(i=>i[4](s)),a=[...new Set(on.map(i=>i[0]))];
 $('list').innerHTML=a.map(h=>`<div class="aisle"><h3>${h}</h3>${on.filter(i=>i[0]==h).map(i=>row(i[1],i[2],i[5],i[3](s.n,s))).join('')}</div>`).join('');
 const left=on.filter(i=>!s.done[i[1]]).length;$('left').textContent=on.length?left?`${left} of ${on.length} left`:'All set':'';
-const art=g=>`<article class="g"><h3>${g.t}</h3>${SCENES[g.id]?`<div data-scene="${g.id}"></div>`:''}<ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol>${g.tip||g.home?`<p class="sm">${g.tip}${g.home?' <em>Home version of the videos.</em>':''}</p>`:''}${g.v?`<p class="watch"><a href="${g.v[0]}" target="_blank" rel="noopener"><i></i>${g.v[1]}</a><span>${g.v[2]}</span></p>`:''}</article>`;const P=G;
-$('gs').innerHTML=P.map(art).join('');mount();
+const art=g=>`<article class="g"><h3>${g.t}</h3>${SCENES[g.id]?`<div data-scene="${g.id}"></div>`:''}<ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol>${g.tip||g.home?`<p class="sm">${g.tip}${g.home?' <em>Home version of the videos.</em>':''}</p>`:''}${scoring(g)}${g.v?`<p class="watch"><a href="${g.v[0]}" target="_blank" rel="noopener"><i></i>${g.v[1]}</a><span>${g.v[2]}</span></p>`:''}</article>`;const P=G;
+$('gs').innerHTML=P.map(art).join('');mount();board();
 $('ord').innerHTML=P.map(g=>`<li><b>${g.m} min</b><div style="width:${g.m*3.800}%">${g.t}</div></li>`).join('');$('tot').textContent=P.length?`About ${P.reduce((x,g)=>x+g.m,0)} minutes, plus arguing over the rules`:'';
 if(f)document.getElementById(f)?.focus({preventScroll:true})}
-let q=Promise.resolve();function set(d,m){for(const k in d)s[k]=k=='done'?{...s.done,...d.done}:d[k];s.n=s.people.length?cl(s.people.length,3,30):8;try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw();push();if(db)q=q.then(()=>db.doc('plan/state').update(k2(d))).catch(()=>{})}
-const k2=d=>({...d,...(d.done&&{done:{...s.done}}),...(d.teams&&{teams:d.teams.map(g=>g.join('|'))}),...(d.people&&{n:s.n})});
+let q=Promise.resolve();function set(d,m){for(const k in d)s[k]=k=='done'||k=='pts'||k=='gt'?{...s[k],...d[k]}:d[k];s.n=s.people.length?cl(s.people.length,3,30):8;try{localStorage.xmas=JSON.stringify({...s,teams:s.teams.map(g=>g.join('|'))})}catch{}draw();push();if(db)q=q.then(()=>db.doc('plan/state').update(k2(d))).catch(()=>{})}
+const k2=d=>({...d,...(d.done&&{done:{...s.done}}),...(d.pts&&{pts:{...s.pts}}),...(d.gt&&{gt:{...s.gt}}),...(d.teams&&{teams:d.teams.map(g=>g.join('|'))}),...(d.people&&{n:s.n})});
 $('shuf').onclick=shuffle;$('edit').onclick=()=>{editing=!editing;teams();if(editing)$('nm').focus()};
 $('seg').onclick=e=>{const m=e.target.dataset.m;if(m&&m!=s.mode&&!spin)set({mode:m})};
 $('ppl').onclick=e=>{const i=e.target.dataset.p;if(i==null||spin)return;set({people:editing?s.people.filter((_,j)=>j!=i):s.people.map((p,j)=>j==i?{...p,out:!p.out}:p)})};
@@ -461,94 +489,5 @@ let last=0;const hang=()=>{const W=document.documentElement.clientWidth;if(W==la
    for(let k=0;k<m;k++){const t=(k+.5)/m,c=i%5,at=`translate(${(x+len*t).toFixed(1)} ${(4*d*t*(1-t)).toFixed(1)})`;items+=`<g transform="${at} rotate(${((t-.5)*16).toFixed(1)})">${bulb(i,c)}</g>`;halo[c]+=`<circle transform="${at}" cy="14" r="44" fill="url(#glow${c})"/>`;i++}}
   el.innerHTML=`<svg class="halo" width="${W}" height="120">${halo.map((h,j)=>`<g style="animation-delay:${-j*.9}s">${h}</g>`).join('')}</svg><svg width="${W}" height="120"><g><path fill="none" stroke="#12200f" stroke-width="3.200" d="${wire}"/><path fill="none" stroke="#66725a" stroke-width="1.200" stroke-dasharray="3 3.500" d="${wire}"/>${items}</g></svg>`})};
 addEventListener('resize',hang);hang()}
-</script><script>
-/* Heat Check DEV button: shows only to the owner, only inside Claude. On the public site it does nothing.
-   Sends a note about what is on screen to Claude, or saves it as a comment on this page. */
-(async()=>{
- const C=window.claude;if(!C||typeof C.use!=='function')return;
- const errs=[];const log=m=>{errs.push(String(m).slice(0,160));if(errs.length>3)errs.shift()};
- addEventListener('error',e=>log(e.message));addEventListener('unhandledrejection',e=>log(e.reason&&e.reason.message||e.reason));
- let api,user;try{[api,user]=await Promise.all([C.use('comments'),C.use('user')])}catch(e){return}
- if(!api||!user||!(await user.isOwner().catch(()=>false)))return;
- const host=document.createElement('div');host.id='hc-dev';host.setAttribute('data-uncommentable','');
- host.style.cssText='all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none';
- const R=host.attachShadow({mode:'open'});
- R.innerHTML=`<style>
-*{box-sizing:border-box}:host{font:500 16px/1.4 Archivo,system-ui,sans-serif;color:#1b1a17}[hidden]{display:none!important}
-button{font:700 15px Archivo,system-ui,sans-serif;color:#1b1a17;background:#efe5cf;border:2.5px solid #1b1a17;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
-button:focus-visible,textarea:focus-visible{outline:3px solid #2a8ca3;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
-#tab{position:absolute;right:0;top:0;pointer-events:auto;width:44px;height:52px;min-height:0;padding:0;border-radius:12px 0 0 12px;border-right:0;background:#1b1a17;color:#efe5cf;font-size:13px;letter-spacing:.04em;touch-action:none;user-select:none;-webkit-user-select:none}
-#tab.l{right:auto;left:0;border-radius:0 12px 12px 0}
-#panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:92%;overflow:auto;pointer-events:auto;background:#efe5cf;border:2.5px solid #1b1a17;border-bottom:0;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
-.h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.h b{font:400 22px/1.1 "Titan One",Archivo,sans-serif}
-textarea{display:block;width:100%;height:104px;resize:vertical;font:500 16px/1.4 Archivo,system-ui,sans-serif;color:#1b1a17;background:#fffaf0;border:2.5px solid #1b1a17;border-radius:12px;padding:10px 12px}textarea::placeholder{color:#6b6253}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.go{background:#1b1a17;color:#efe5cf;flex:1 1 170px}.sv{flex:1 1 130px}
-p,#tip{font:500 15px/1.4 Archivo,system-ui,sans-serif}p{margin:10px 0 0;color:#4f483c}#msg{color:#1b1a17;font-weight:700}
-#shade{position:absolute;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none}
-#box{position:absolute;border:3px solid #e0461f;border-radius:8px;background:rgba(224,70,31,.14)}
-#tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:94%;background:#1b1a17;color:#efe5cf;border-radius:999px;padding:6px 6px 6px 18px;font-weight:700}
-</style>
-<button id="tab" aria-label="Developer notes. Drag to move.">DEV</button>
-<div id="shade" hidden><div id="box" hidden></div><div id="tip"><span>Tap what you want changed</span><button id="cancel">Cancel</button></div></div>
-<div id="panel" role="dialog" aria-label="Ask Claude for a change" hidden>
-<div class="h"><b>What should change?</b><button id="close">Close</button></div>
-<textarea id="t" maxlength="1500" aria-label="What should change?" placeholder="The chips move too slowly"></textarea>
-<div class="row"><button id="point">Point at something</button><button id="unpoint" hidden>Remove</button></div>
-<p id="ctx"></p>
-<div class="row"><button class="go" id="send">Send to Claude</button><button class="sv" id="save">Save for later</button></div>
-<p id="msg" role="status" hidden></p></div>`;
- document.body.append(host);
- const $=i=>R.getElementById(i),tab=$('tab'),panel=$('panel'),shade=$('shade'),box=$('box'),t=$('t'),msg=$('msg');
- /* typing and tapping in here must never reach the game */
- for(const n of ['keydown','keyup','keypress','pointerdown','pointerup','pointermove','click','touchstart','touchmove','touchend','mousedown','mouseup','wheel'])host.addEventListener(n,e=>e.stopPropagation(),{passive:true});
- /* where the button sits */
- let pos={y:.42,l:false};try{pos=Object.assign(pos,JSON.parse(localStorage.getItem('hc-dev-pos')||'{}'))}catch(e){}
- const place=()=>{tab.classList.toggle('l',!!pos.l);tab.style.top=Math.max(4,Math.min(innerHeight-56,pos.y*innerHeight))+'px'};place();addEventListener('resize',place);
- let d=null,dragged=false;host.addEventListener('dragstart',e=>e.preventDefault());tab.addEventListener('mousedown',e=>e.preventDefault());
- tab.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,top:tab.offsetTop};dragged=false;});
- addEventListener('pointermove',e=>{if(!d)return;e.stopPropagation();if(!dragged&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;dragged=true;pos={y:(d.top+e.clientY-d.y)/innerHeight,l:e.clientX<innerWidth/2};place()},true);
- const drop=()=>{if(d&&dragged)try{localStorage.setItem('hc-dev-pos',JSON.stringify(pos))}catch(e){}d=null;setTimeout(()=>{dragged=false},60)};
- addEventListener('pointerup',drop,true);addEventListener('pointercancel',drop,true);
- /* what is on screen */
- let picked=null;const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
- const seen=e=>e&&e.isConnected&&e.getClientRects().length>0;
- const area=()=>[...document.querySelectorAll('main>section,section')].find(seen)||document.querySelector('main')||document.body;
- const name=()=>{const h=location.hash.replace(/^#/,'').replace(/[-_/]+/g,' ').trim();return document.title+(h?', '+h:'')};
- const label=e=>{const w=clean(e.getAttribute('aria-label')||e.innerText||e.getAttribute('alt')||'').slice(0,40);return w?'“'+w+'”':'this spot'};
- const path=e=>{const o=[];for(let n=e;n&&n.nodeType===1&&n!==document.body&&o.length<4;n=n.parentElement){o.unshift(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(typeof n.className==='string'&&n.className.trim()?'.'+n.className.trim().split(/\s+/).slice(0,2).join('.'):''));if(n.id)break}return o.join(' > ')};
- const text=()=>{const L=[clean(t.value),'','Where: '+name()+(location.hash?' ('+location.hash+')':'')];
-  if(picked)L.push('Pointing at: '+picked.label+' ('+picked.path+')');
-  L.push('Screen: '+innerWidth+' by '+innerHeight,'Showing: '+clean(area().innerText).slice(0,500));
-  if(errs.length)L.push('Errors: '+errs.join(' | '));let s=L.join('\n');
-  while(new TextEncoder().encode(s).length>4000)s=s.slice(0,-100);return s};
- const paint=()=>{$('ctx').textContent='Goes with it: '+name()+(picked?', '+picked.label:'')+', and what’s on screen.';$('unpoint').hidden=!picked;$('point').textContent=picked?'Point at something else':'Point at something'};
- const say=s=>{msg.hidden=!s;msg.textContent=s||''};
- let can='off',busy=false;const btns=()=>{$('send').disabled=busy||can!=='available';$('save').disabled=busy};
- const check=async()=>{try{can=await api.canSendToClaude()}catch(e){can='off'}btns();if(can!=='available'&&!panel.hidden&&msg.hidden)say('Claude can’t pick this up live right now. Save it, then ask Claude in a chat to do your saved notes.')};
- const open=()=>{panel.hidden=false;tab.hidden=true;say('');paint();btns();check();t.focus()};
- const shut=()=>{panel.hidden=true;tab.hidden=false;tab.focus({preventScroll:true})};
- tab.addEventListener('click',()=>{if(dragged)return;open()});$('close').addEventListener('click',shut);
- /* point at a part of the game */
- const under=(x,y)=>document.elementsFromPoint(x,y).find(e=>e!==host&&e!==document.documentElement&&e!==document.body);
- const ring=e=>{if(!e){box.hidden=true;return}const r=e.getBoundingClientRect();box.hidden=false;box.style.cssText=`left:${r.left-3}px;top:${r.top-3}px;width:${r.width+6}px;height:${r.height+6}px`};
- const endPoint=()=>{shade.hidden=true;box.hidden=true;panel.hidden=false;paint();t.focus()};
- $('point').addEventListener('click',()=>{panel.hidden=true;shade.hidden=false});
- $('unpoint').addEventListener('click',()=>{picked=null;paint();t.focus()});$('cancel').addEventListener('click',e=>{e.stopPropagation();endPoint()});
- shade.addEventListener('pointermove',e=>{if(e.target.closest('#tip'))box.hidden=true;else ring(under(e.clientX,e.clientY))});
- shade.addEventListener('click',e=>{if(e.target.closest('#tip'))return;const el=under(e.clientX,e.clientY);if(el){const b=el.closest('button,a,[role=button]')||el;picked={el:b,label:label(b),path:path(b)}}endPoint()});
- host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;shade.hidden?panel.hidden||shut():endPoint()});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!shade.hidden){e.stopPropagation();endPoint()}},true);
- addEventListener('hashchange',()=>{picked=null;if(!panel.hidden)paint()});
- /* send or save */
- const WHY={consent_required:'Not sent. Claude needs your OK to post comments from this page.',claude_unavailable:'Claude can’t pick this up right now. Press Save for later instead.',rate_limited:'That was a lot at once. Wait a moment, then try again.',thread_limit:'This page has too many comments. Clear some old ones first.'};
- const post=async live=>{if(busy)return;if(!clean(t.value)){say('Write what you’d like changed first.');t.focus();return}
-  busy=true;btns();say(live?'Sending…':'Saving…');const body=text();
-  try{const anchor=await api.anchorFor(picked&&seen(picked.el)?picked.el:area());
-   if(live)await api.sendToClaude({anchor,text:body});else await api.create({anchor,text:body});
-   t.value='';picked=null;paint();say(live?'Sent. Claude will answer in this page’s comments.':'Saved in this page’s comments.')}
-  catch(e){say(WHY[e&&e.code]||'That didn’t go through. Your words are still here, so try again.')}
-  busy=false;btns()};
- $('send').addEventListener('click',()=>post(true));$('save').addEventListener('click',()=>post(false));
-})();
 </script>
 </body></html>
