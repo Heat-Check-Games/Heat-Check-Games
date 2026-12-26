@@ -90,7 +90,7 @@ const L=[
 ['Odds and ends','tin','Empty beer bottles',()=>'1 per team',s=>has(s,'chim'),'For Chimney drop. Check that the long end of a candy cane slides into the neck.'],
 ['Odds and ends','pen','Marker and tape',()=>'1 each',s=>has(s,'bow','tin','money','flip','fish'),'']];
 const S=[['Convosight: viral Christmas party games, 2026','https://www.convosight.com/tools/moments/us/2026-12-16/christmas-family-party-games'],['Living with Lady: 2026 Christmas games','https://livingwithlady.com/2026/12/26740.html'],['Pretty My Party: reindeer cup stacking','https://www.prettymyparty.com/reindeer-cup-stacking-game/'],['TikTok: thekwendyhome’s five holiday games','https://www.tiktok.com/@thekwendyhome/video/7577471506842684680'],['Upworthy: family Christmas Olympics','https://www.upworthy.com/family-shares-christmas-olympics']];
-const NAMES=['Matt','Amy','Marcia','John','Lauri','Cliff','Matthew','Jules','David','Rachel'];
+const NAMES=['Matt','Amy','Marcia','John','Laurie','Cliff','Matthew','Jules','David','Rachel','Christopher'];
 const clean=v=>{const p=Array.isArray(v?.people)?v.people.filter(x=>x&&typeof x.name=='string').map(x=>({name:x.name.slice(0,24),out:!!x.out})):NAMES.map(name=>({name,out:false}));return{people:p,mode:MODES[v?.mode]?v.mode:'duel',tmode:MODES[v?.tmode]?v.tmode:MODES[v?.mode]?v.mode:'duel',when:Number(v?.when)||0,teams:Array.isArray(v?.teams)?v.teams.map(g=>String(g).split('|')):[],done:{...v?.done},n:p.length?cl(p.length,3,30):8}};
 const MODES={duel:'Best for Candy cane fishing, and for racing in the cup, balloon and marshmallow games.',pair:'Best for Chimney drop.',big:'Best for Flip cup tic tac toe.'};
 let s=clean(),db=null;try{const o={...JSON.parse(localStorage.xmas||'{}')};if(!o.people?.length)delete o.people;s=clean(o)}catch{}
@@ -461,4 +461,94 @@ let last=0;const hang=()=>{const W=document.documentElement.clientWidth;if(W==la
    for(let k=0;k<m;k++){const t=(k+.5)/m,c=i%5,at=`translate(${(x+len*t).toFixed(1)} ${(4*d*t*(1-t)).toFixed(1)})`;items+=`<g transform="${at} rotate(${((t-.5)*16).toFixed(1)})">${bulb(i,c)}</g>`;halo[c]+=`<circle transform="${at}" cy="14" r="44" fill="url(#glow${c})"/>`;i++}}
   el.innerHTML=`<svg class="halo" width="${W}" height="120">${halo.map((h,j)=>`<g style="animation-delay:${-j*.9}s">${h}</g>`).join('')}</svg><svg width="${W}" height="120"><g><path fill="none" stroke="#12200f" stroke-width="3.200" d="${wire}"/><path fill="none" stroke="#66725a" stroke-width="1.200" stroke-dasharray="3 3.500" d="${wire}"/>${items}</g></svg>`})};
 addEventListener('resize',hang);hang()}
-</script></body></html>
+</script><script>
+/* Heat Check DEV button: shows only to the owner, only inside Claude. On the public site it does nothing.
+   Sends a note about what is on screen to Claude, or saves it as a comment on this page. */
+(async()=>{
+ const C=window.claude;if(!C||typeof C.use!=='function')return;
+ const errs=[];const log=m=>{errs.push(String(m).slice(0,160));if(errs.length>3)errs.shift()};
+ addEventListener('error',e=>log(e.message));addEventListener('unhandledrejection',e=>log(e.reason&&e.reason.message||e.reason));
+ let api,user;try{[api,user]=await Promise.all([C.use('comments'),C.use('user')])}catch(e){return}
+ if(!api||!user||!(await user.isOwner().catch(()=>false)))return;
+ const host=document.createElement('div');host.id='hc-dev';host.setAttribute('data-uncommentable','');
+ host.style.cssText='all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none';
+ const R=host.attachShadow({mode:'open'});
+ R.innerHTML=`<style>
+*{box-sizing:border-box}:host{font:500 16px/1.4 Archivo,system-ui,sans-serif;color:#1b1a17}[hidden]{display:none!important}
+button{font:700 15px Archivo,system-ui,sans-serif;color:#1b1a17;background:#efe5cf;border:2.5px solid #1b1a17;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #2a8ca3;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+#tab{position:absolute;right:0;top:0;pointer-events:auto;width:44px;height:52px;min-height:0;padding:0;border-radius:12px 0 0 12px;border-right:0;background:#1b1a17;color:#efe5cf;font-size:13px;letter-spacing:.04em;touch-action:none;user-select:none;-webkit-user-select:none}
+#tab.l{right:auto;left:0;border-radius:0 12px 12px 0}
+#panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:92%;overflow:auto;pointer-events:auto;background:#efe5cf;border:2.5px solid #1b1a17;border-bottom:0;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.h b{font:400 22px/1.1 "Titan One",Archivo,sans-serif}
+textarea{display:block;width:100%;height:104px;resize:vertical;font:500 16px/1.4 Archivo,system-ui,sans-serif;color:#1b1a17;background:#fffaf0;border:2.5px solid #1b1a17;border-radius:12px;padding:10px 12px}textarea::placeholder{color:#6b6253}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.go{background:#1b1a17;color:#efe5cf;flex:1 1 170px}.sv{flex:1 1 130px}
+p,#tip{font:500 15px/1.4 Archivo,system-ui,sans-serif}p{margin:10px 0 0;color:#4f483c}#msg{color:#1b1a17;font-weight:700}
+#shade{position:absolute;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none}
+#box{position:absolute;border:3px solid #e0461f;border-radius:8px;background:rgba(224,70,31,.14)}
+#tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:94%;background:#1b1a17;color:#efe5cf;border-radius:999px;padding:6px 6px 6px 18px;font-weight:700}
+</style>
+<button id="tab" aria-label="Developer notes. Drag to move.">DEV</button>
+<div id="shade" hidden><div id="box" hidden></div><div id="tip"><span>Tap what you want changed</span><button id="cancel">Cancel</button></div></div>
+<div id="panel" role="dialog" aria-label="Ask Claude for a change" hidden>
+<div class="h"><b>What should change?</b><button id="close">Close</button></div>
+<textarea id="t" maxlength="1500" aria-label="What should change?" placeholder="The chips move too slowly"></textarea>
+<div class="row"><button id="point">Point at something</button><button id="unpoint" hidden>Remove</button></div>
+<p id="ctx"></p>
+<div class="row"><button class="go" id="send">Send to Claude</button><button class="sv" id="save">Save for later</button></div>
+<p id="msg" role="status" hidden></p></div>`;
+ document.body.append(host);
+ const $=i=>R.getElementById(i),tab=$('tab'),panel=$('panel'),shade=$('shade'),box=$('box'),t=$('t'),msg=$('msg');
+ /* typing and tapping in here must never reach the game */
+ for(const n of ['keydown','keyup','keypress','pointerdown','pointerup','pointermove','click','touchstart','touchmove','touchend','mousedown','mouseup','wheel'])host.addEventListener(n,e=>e.stopPropagation(),{passive:true});
+ /* where the button sits */
+ let pos={y:.42,l:false};try{pos=Object.assign(pos,JSON.parse(localStorage.getItem('hc-dev-pos')||'{}'))}catch(e){}
+ const place=()=>{tab.classList.toggle('l',!!pos.l);tab.style.top=Math.max(4,Math.min(innerHeight-56,pos.y*innerHeight))+'px'};place();addEventListener('resize',place);
+ let d=null,dragged=false;host.addEventListener('dragstart',e=>e.preventDefault());tab.addEventListener('mousedown',e=>e.preventDefault());
+ tab.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,top:tab.offsetTop};dragged=false;});
+ addEventListener('pointermove',e=>{if(!d)return;e.stopPropagation();if(!dragged&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;dragged=true;pos={y:(d.top+e.clientY-d.y)/innerHeight,l:e.clientX<innerWidth/2};place()},true);
+ const drop=()=>{if(d&&dragged)try{localStorage.setItem('hc-dev-pos',JSON.stringify(pos))}catch(e){}d=null;setTimeout(()=>{dragged=false},60)};
+ addEventListener('pointerup',drop,true);addEventListener('pointercancel',drop,true);
+ /* what is on screen */
+ let picked=null;const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+ const seen=e=>e&&e.isConnected&&e.getClientRects().length>0;
+ const area=()=>[...document.querySelectorAll('main>section,section')].find(seen)||document.querySelector('main')||document.body;
+ const name=()=>{const h=location.hash.replace(/^#/,'').replace(/[-_/]+/g,' ').trim();return document.title+(h?', '+h:'')};
+ const label=e=>{const w=clean(e.getAttribute('aria-label')||e.innerText||e.getAttribute('alt')||'').slice(0,40);return w?'“'+w+'”':'this spot'};
+ const path=e=>{const o=[];for(let n=e;n&&n.nodeType===1&&n!==document.body&&o.length<4;n=n.parentElement){o.unshift(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(typeof n.className==='string'&&n.className.trim()?'.'+n.className.trim().split(/\s+/).slice(0,2).join('.'):''));if(n.id)break}return o.join(' > ')};
+ const text=()=>{const L=[clean(t.value),'','Where: '+name()+(location.hash?' ('+location.hash+')':'')];
+  if(picked)L.push('Pointing at: '+picked.label+' ('+picked.path+')');
+  L.push('Screen: '+innerWidth+' by '+innerHeight,'Showing: '+clean(area().innerText).slice(0,500));
+  if(errs.length)L.push('Errors: '+errs.join(' | '));let s=L.join('\n');
+  while(new TextEncoder().encode(s).length>4000)s=s.slice(0,-100);return s};
+ const paint=()=>{$('ctx').textContent='Goes with it: '+name()+(picked?', '+picked.label:'')+', and what’s on screen.';$('unpoint').hidden=!picked;$('point').textContent=picked?'Point at something else':'Point at something'};
+ const say=s=>{msg.hidden=!s;msg.textContent=s||''};
+ let can='off',busy=false;const btns=()=>{$('send').disabled=busy||can!=='available';$('save').disabled=busy};
+ const check=async()=>{try{can=await api.canSendToClaude()}catch(e){can='off'}btns();if(can!=='available'&&!panel.hidden&&msg.hidden)say('Claude can’t pick this up live right now. Save it, then ask Claude in a chat to do your saved notes.')};
+ const open=()=>{panel.hidden=false;tab.hidden=true;say('');paint();btns();check();t.focus()};
+ const shut=()=>{panel.hidden=true;tab.hidden=false;tab.focus({preventScroll:true})};
+ tab.addEventListener('click',()=>{if(dragged)return;open()});$('close').addEventListener('click',shut);
+ /* point at a part of the game */
+ const under=(x,y)=>document.elementsFromPoint(x,y).find(e=>e!==host&&e!==document.documentElement&&e!==document.body);
+ const ring=e=>{if(!e){box.hidden=true;return}const r=e.getBoundingClientRect();box.hidden=false;box.style.cssText=`left:${r.left-3}px;top:${r.top-3}px;width:${r.width+6}px;height:${r.height+6}px`};
+ const endPoint=()=>{shade.hidden=true;box.hidden=true;panel.hidden=false;paint();t.focus()};
+ $('point').addEventListener('click',()=>{panel.hidden=true;shade.hidden=false});
+ $('unpoint').addEventListener('click',()=>{picked=null;paint();t.focus()});$('cancel').addEventListener('click',e=>{e.stopPropagation();endPoint()});
+ shade.addEventListener('pointermove',e=>{if(e.target.closest('#tip'))box.hidden=true;else ring(under(e.clientX,e.clientY))});
+ shade.addEventListener('click',e=>{if(e.target.closest('#tip'))return;const el=under(e.clientX,e.clientY);if(el){const b=el.closest('button,a,[role=button]')||el;picked={el:b,label:label(b),path:path(b)}}endPoint()});
+ host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;shade.hidden?panel.hidden||shut():endPoint()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!shade.hidden){e.stopPropagation();endPoint()}},true);
+ addEventListener('hashchange',()=>{picked=null;if(!panel.hidden)paint()});
+ /* send or save */
+ const WHY={consent_required:'Not sent. Claude needs your OK to post comments from this page.',claude_unavailable:'Claude can’t pick this up right now. Press Save for later instead.',rate_limited:'That was a lot at once. Wait a moment, then try again.',thread_limit:'This page has too many comments. Clear some old ones first.'};
+ const post=async live=>{if(busy)return;if(!clean(t.value)){say('Write what you’d like changed first.');t.focus();return}
+  busy=true;btns();say(live?'Sending…':'Saving…');const body=text();
+  try{const anchor=await api.anchorFor(picked&&seen(picked.el)?picked.el:area());
+   if(live)await api.sendToClaude({anchor,text:body});else await api.create({anchor,text:body});
+   t.value='';picked=null;paint();say(live?'Sent. Claude will answer in this page’s comments.':'Saved in this page’s comments.')}
+  catch(e){say(WHY[e&&e.code]||'That didn’t go through. Your words are still here, so try again.')}
+  busy=false;btns()};
+ $('send').addEventListener('click',()=>post(true));$('save').addEventListener('click',()=>post(false));
+})();
+</script>
+</body></html>
