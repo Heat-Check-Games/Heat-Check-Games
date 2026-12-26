@@ -208,6 +208,8 @@ body.t .hubbtn{top:50%;transform:translateY(-50%);min-height:30px;padding:0 10px
 <style>
 .tile.big.pk{background:radial-gradient(ellipse at 70% 20%,#d2513a,#a8321f 55%,#7c2416)}
 .tile.big.pk>span:not(.fan){max-width:62%}
+.knock{position:fixed;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:4px solid var(--y);pointer-events:none;z-index:70;animation:knock .45s ease-out forwards}@keyframes knock{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+#ptable{touch-action:manipulation}
 .pfelt{margin:6px -16px 0;padding:12px 10px 16px;background:radial-gradient(ellipse at 50% 45%,#c84a33,#9a2e1c 55%,#6f2014);color:var(--bg);border-block:4px solid var(--ink);position:relative}
 .pfelt::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:12px;background:linear-gradient(var(--y) 0 24%,transparent 24% 38%,var(--a) 38% 62%,transparent 62% 76%,var(--b) 76%)}
 .pinfo{display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:#f6d7cf;margin:0 4px 8px}
@@ -387,8 +389,12 @@ body:not(.t) .lw{zoom:.8}body:not(.t) .top{padding-top:44px}body:not(.t) .hubbtn
 </div>
 <div class="pctl" id="pctl"></div>
 <div id="psetup"></div>
+<button id="pmoreb" aria-expanded="false" aria-controls="pmore">Stats</button>
+<div id="pshade"></div>
+<div id="pmore"><div class="pmh"><b>Stats and rules</b><button id="pmorex">Close</button></div>
 <div class="stats" id="pstats"></div>
-<p class="rules">No-limit Texas Hold’em tournament. Everyone starts with the same stack; blinds go up every 8 hands. Make the best five-card hand from your two cards and the five on the table, or make everyone else fold. Last player with chips wins. To fold, tap Fold or flick your cards over the line. If you go out early, you can let the others play on until one is left.</p>
+<p class="rules">No-limit Texas Hold’em tournament. Everyone starts with the same stack; blinds go up every 8 hands. Make the best five-card hand from your two cards and the five on the table, or make everyone else fold. Last player with chips wins. Tap the table twice to check, or three times to call. To fold, tap Fold or flick your cards over the line. If you go out early, you can let the others play on until one is left.</p>
+</div>
 <div id="poverbox"></div>
 </section>
 <style>
@@ -401,6 +407,39 @@ body:not(.t) .lw{zoom:.8}body:not(.t) .top{padding-top:44px}body:not(.t) .hubbtn
 #sb .cd i{gap:.07em}
 @media (min-width:960px) and (min-height:560px) and (orientation:landscape){.pfelt .mini .cd.ace>em{margin-top:calc(2*var(--v))!important}.pfelt .board .cd.ace em{font-size:calc(5.4*var(--v))}}
 @media (min-width:960px) and (min-height:560px) and (max-height:840px) and (orientation:landscape){.pfelt .me .cds .cd{font-size:calc(7*var(--v))}.pfelt .me .cds .cd i{font-size:calc(3.7*var(--v))}.pfelt .me .cds .cd.ace em{font-size:calc(7.6*var(--v))}}
+#pmore{display:contents}#pmoreb,#pshade,.pmh{display:none}
+/* tablet, during a hand: the table takes the screen and the buttons fit a rail under an inch wide (an inch is 132px on an iPad) */
+@media (min-width:960px) and (min-height:560px) and (orientation:landscape){
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])){--h:min(100dvh,1100px);--v:calc((var(--h) - 26px)/100);--rail:112px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) main{max-width:1560px;padding:0 12px 0 18px;position:relative}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pk{grid-template-columns:minmax(0,1fr) var(--rail);grid-template-rows:minmax(0,1fr);column-gap:14px;height:calc(var(--h) - 22px);margin-top:9px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .top{position:absolute;z-index:4;right:12px;top:9px;width:var(--rail);padding:0;display:block}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .top .hz,body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .top .lw,body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .top .stripes{display:none}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])){padding-bottom:0;overflow:hidden}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) main{padding-bottom:0;margin-bottom:0;height:var(--h);overflow:hidden}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board{gap:12px}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .cd,body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .slt{width:calc(12*var(--v));height:calc(17*var(--v));border-radius:14px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .cd{font-size:calc(6.75*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .cd i{font-size:calc(3.75*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .cd.ace em{font-size:calc(6.75*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .board .cd.ace i small{font-size:calc(2.35*var(--v))}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .potv{margin-bottom:9px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .ptip{max-width:none;bottom:4px;font-size:15px}
+@media (min-height:841px){body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .me .cds .cd,body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .me .cds .gone{width:calc(17*var(--v));height:calc(24*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .me .cds .cd{font-size:calc(8.8*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .me .cds .cd i{font-size:calc(4.6*var(--v))}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pfelt .me .cds .cd.ace em{font-size:calc(9.6*var(--v))}}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .hubbtn{position:static;transform:none;width:100%;justify-content:center;min-height:44px;font-size:15px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pmoreb{display:block;position:absolute;z-index:4;right:12px;top:61px;width:var(--rail);min-height:44px;padding:0;font-size:15px;background:var(--bg);color:var(--ink);box-shadow:-2px 2px 0 var(--ink)}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pk .pctl{grid-row:1;margin:104px 0 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:0}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pctl .pacts{order:2;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pctl .pacts .go{min-height:68px;font-size:17px;line-height:1.15;padding:0 6px;white-space:normal;border-radius:20px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pctl .pacts .amt{order:-1;font-size:15px}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pctl .pacts .amt b{font-size:22px}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pctl .pacts .fold{order:3}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pstat{font-size:15px;line-height:1.3;margin:0}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz{flex:1;min-height:0;max-height:560px;display:flex;flex-direction:column;margin:0;padding:8px 6px;gap:8px;border-radius:20px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .rv{flex-direction:column;align-items:center;font-size:14px;line-height:1.15;text-align:center}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .rv b{font-size:25px;line-height:1.1}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .rs{flex:1;min-height:0;flex-direction:column-reverse;margin:0;gap:4px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .rs button{width:100%;min-height:44px}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .rs input{writing-mode:vertical-lr;direction:rtl;width:44px;height:auto;flex:1;min-height:0;touch-action:none}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .pre{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .rz .pre button{min-height:44px;padding:0;font-size:14px;line-height:1.05;white-space:normal}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pmore{position:fixed;z-index:58;right:0;top:0;bottom:0;width:380px;display:block;overflow:auto;padding:20px 22px;background:var(--bg);border-left:3px solid var(--ink);translate:100% 0;visibility:hidden;transition:translate .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pmore.on{translate:0 0;visibility:visible;transition:translate .26s cubic-bezier(.2,.8,.2,1)}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) #pshade.on{display:block;position:fixed;inset:0;z-index:57;background:rgba(27,26,23,.35)}
+body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.pmh b{font:400 26px "Titan One",sans-serif}body.t:has(#pk:not([hidden])>#ptable:not([hidden])) .pmh button{min-height:44px;background:var(--bg);color:var(--ink);box-shadow:-2px 2px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){#pmore{transition:none!important}}
 </style>
 <div id="toast" role="status"></div>
 <script>
@@ -872,6 +911,18 @@ async function pkGo(nx,dealt0){const run=++pkRun,off=()=>run!==pkRun;pkBusy=true
   pkEnd(T.show?2900:1400);
   LS.set(PKS,PS);return}}
 function pkUser(type,to){if(pkBusy||!T||T.phase!=='bet'||T.to!==0)return;const nx=pkAct(T.p[0],type,to);pkGo(nx)}
+/* tapping the felt: twice to check, like knocking on the table; three times to call. Only taps made in your own turn count */
+{const tb=$('#ptable');let n=0,last=0,lx=0,ly=0;
+ const knock=(x,y)=>{if(RM())return;const k=document.createElement('span');k.className='knock';k.style.left=x+'px';k.style.top=y+'px';document.body.append(k);setTimeout(()=>k.remove(),500)};
+ if(tb)tb.addEventListener('pointerup',e=>{if(e.target.closest('button,a,input'))return;
+  if(pkBusy||!T||T.phase!=='bet'||T.to!==0||(pkFl&&Math.hypot(e.clientX-pkFl.x,e.clientY-pkFl.y)>12)){n=0;return}
+  const t=Date.now();n=n&&t-last<(n===2?800:400)&&Math.hypot(e.clientX-lx,e.clientY-ly)<70?n+1:1;last=t;lx=e.clientX;ly=e.clientY;if(n<2)return;
+  const o=pkOpts(T.p[0]);knock(lx,ly);
+  if(o.canCheck){n=0;window.hcBuzz&&hcBuzz([14,40,14]);pkUser('check');return}
+  if(n===2){toast(o.call>=T.p[0].chips?'Tap again to go all in with '+fmt(o.call):'Tap again to call '+fmt(o.call));window.hcBuzz&&hcBuzz(10);return}
+  n=0;$('#toast').classList.remove('on');window.hcBuzz&&hcBuzz([14,40,14,40,14]);pkUser('call')})}
+{const m=$('#pmore'),b=$('#pmoreb'),h=$('#pshade'),set=v=>{m.classList.toggle('on',v);h.classList.toggle('on',v);b.setAttribute('aria-expanded',v);if(v)$('#pmorex').focus()};
+ b.addEventListener('click',()=>set(true));$('#pmorex').addEventListener('click',()=>{set(false);b.focus()});h.addEventListener('click',()=>set(false));addEventListener('hashchange',()=>set(false));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 function pkDeal(){if(!pkVis)pkVis={h:-1,n:0,show:false};pkStart();T.msg='';pkGo(pkNx(),true)}
 $('#pctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.p==='fold')pkFold();else if(b.dataset.p==='call')pkUser('call');
@@ -902,7 +953,7 @@ function pkPush(d){if(T.p[0].bet+pkSum()+d>pkCap()){toast(pkOpts(T.p[0]).canRais
 function pkPull(d){const i=pkPut.indexOf(d);if(i<0)return;pkPut.splice(i,1);pkAfterChip()}
 const pkPile=(d,n,w)=>`<button class="tp" data-chip="${d}" data-at="${w}" aria-label="${w==='tray'?'Bet a':'Take back a'} ${d} chip">${Array.from({length:Math.max(1,n)},(_,i)=>`<span class="tk c${d}" style="bottom:${i*5}px">${i===Math.max(1,n)-1?d:''}</span>`).join('')}</button>`;
 function pkZone(){const z=$('#pzone'),t=$('#ptray');if(!z||!T||!T.p)return;const me=T.p[0],turn=T.phase==='bet'&&T.to===0&&!pkBusy;
- $('#ptip').textContent=turn&&me.cards.length?'Flick your cards over the line to fold':'';
+ $('#ptip').textContent=turn&&me.cards.length?(WIDE()?(pkOpts(me).canCheck?'Tap twice to check. ':'Tap three times to call. ')+'Flick your cards over the line to fold.':'Flick your cards over the line to fold'):'';
  if(!WIDE()){z.innerHTML=t.innerHTML='';return}
  let left=me.out?0:me.chips-(turn?pkSum():0);const show={};let n=left;for(const d of [5,25,100]){const k=Math.min(6,Math.floor(n/d));show[d]=k;n-=k*d}show[500]=Math.min(7,Math.floor(n/500))||(left>=500?1:0);
  t.innerHTML=me.out?'':[5,25,100,500].map(d=>pkPile(d,Math.max(show[d],left>=d?1:0),'tray')).join('');
@@ -1006,4 +1057,5 @@ button:active,a.tile:active,a.g:active,.cd:active,.m:active,.c:active{scale:.95}
  return c}
 (async()=>{try{await document.fonts.load('400 100px "Titan One"');if(!document.fonts.check('400 100px "Titan One"'))return;const u=logoIcon(180,'"Titan One"','CARDS').toDataURL('image/png');document.querySelectorAll('link[rel=apple-touch-icon],link[rel=icon]').forEach(l=>l.href=u)}catch(e){}})();}
 </script>
+
 </body></html>
